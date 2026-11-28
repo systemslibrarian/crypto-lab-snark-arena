@@ -9,8 +9,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: pages-${{ github.ref }}
-  cancel-in-progress: true
+  group: reviewed-ceremony-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   reviewed-build:
