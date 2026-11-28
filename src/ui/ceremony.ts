@@ -119,7 +119,7 @@ export function initCeremony(): void {
     if (report.secure) {
       const honest = report.steps.filter((s) => s.deleted).map((s) => `P${s.index + 1}`).join(', ');
       verdict!.className = 'play-verdict pv-ok';
-      verdict!.innerHTML = `<strong>✓ Secure.</strong> ${honest} deleted their factor, so no one knows all of τ. The combined secret is unrecoverable even though g<sup>τ</sup> is public — that is the discrete-log wall. <span class="muted">(We can print τ = ${report.finalTau} only because this toy group is tiny.)</span>`;
+      verdict!.innerHTML = `<strong>✓ One-honest-participant assumption satisfied in this model.</strong> ${honest} ${honest.includes(',') ? 'were' : 'was'} marked as deleting a factor. If at least one marked participant really contributed honestly and erased that secret, no real-world participant would know all of τ. The checkboxes are scenario inputs, not evidence of erasure or setup safety. <span class="muted">In this tiny teaching group, τ = ${report.finalTau} can also be recovered by enumerating all 17 exponents; the discrete-log protection applies only to real-sized groups.</span>`;
     } else {
       verdict!.className = 'play-verdict pv-bad';
       verdict!.innerHTML = `<strong>✗ Compromised.</strong> Every participant kept their factor, so anyone colluding can reconstruct τ = ${report.finalTau}. With τ in hand, soundness is broken — see the forgery demo below.`;

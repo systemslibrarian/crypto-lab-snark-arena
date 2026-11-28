@@ -42,6 +42,13 @@ describe('encoding group F_103, generator 64', () => {
     expect(enc(1)).toBe(64);
     expect(enc(8)).toBe(13);
   });
+
+  it('makes the toy public exponent exhaustively recoverable', () => {
+    const publicElement = enc(TAU);
+    const recovered = Array.from({ length: SCALAR_R }, (_, candidate) => candidate)
+      .find((candidate) => enc(candidate) === publicElement);
+    expect(recovered).toBe(TAU);
+  });
 });
 
 describe('powersOfTau SRS', () => {

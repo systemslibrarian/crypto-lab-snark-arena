@@ -357,8 +357,8 @@
             <div class="controls">
               <button class="bs" id="groth16-chain-run">Run ceremony simulation</button>
             </div>
-            <p id="groth16-chain-status" class="hint" role="status" aria-live="polite">Security holds if at least one participant destroys toxic waste.</p>
-            <div class="vl" style="margin-top:10px"><strong>One honest participant:</strong> the ceremony is secure if even one participant honestly deletes their randomness. No one can retroactively extract another participant's contribution from the final SRS. <a href="#exhibit-5">See the real math in Exhibit 05 ↓</a></div>
+            <p id="groth16-chain-status" class="hint" role="status" aria-live="polite">The security model requires at least one honest contribution followed by real secret erasure; this animation cannot verify either event.</p>
+            <div class="vl" style="margin-top:10px"><strong>One honest participant assumption:</strong> if even one participant contributes honestly and really deletes their randomness, no real-world participant can retroactively extract that contribution from a final SRS in a suitably large group. A drawn state is a scenario, not ceremony evidence. <a href="#exhibit-5">See the toy math and its limits in Exhibit 05 ↓</a></div>
             <p class="hint">Examples: Zcash&rsquo;s two-phase ceremony — Powers of Tau (phase 1, 87 contributions, Nov 2017&ndash;Apr 2018) followed by the Sapling MPC (phase 2, over 90 contributions, May&ndash;Aug 2018); Hermez (214 participants, 2021); Semaphore (open participation, thousands of contributors).</p>
           </div>
         </div>
@@ -504,7 +504,7 @@
         <div class="panel" id="ceremony" role="region" aria-labelledby="ceremony-h">
           <h3 class="ph" id="ceremony-h">Live: Powers-of-Tau Ceremony (real arithmetic)</h3>
           <div class="pb">
-            <p class="hint">Five participants each contribute a secret factor <span class="mono-inline">τᵢ</span>. The combined secret is the running product, and the public SRS element is <span class="mono-inline">g<sup>τ</sup></span>. Toggle who deletes their waste, then run.</p>
+            <p class="hint">Five participants each contribute a secret factor <span class="mono-inline">τᵢ</span>. The combined secret is the running product, and the public SRS element is <span class="mono-inline">g<sup>τ</sup></span>. Toggle the scenario's claimed deletion states, then run. A checked box does not prove that erasure occurred.</p>
             <div class="participant-toggles" id="ceremony-toggles" role="group" aria-label="Per-participant waste deletion"></div>
             <div class="ceremony-chain" id="ceremony-chain"></div>
             <div class="controls">
@@ -546,7 +546,7 @@
         <div class="vl">
           <strong>Why this matters:</strong> trusted setup is an operational security cornerstone. If it fails, proof security fails completely.
         </div>
-        <div class="takeaway"><span class="takeaway-tag">Key takeaway</span> <span class="mono-inline">τ</span> is the keys to the kingdom. The ceremony survives if <em>one</em> participant deletes their factor; it dies the instant <em>anyone</em> can reconstruct <span class="mono-inline">τ</span> — then any lie verifies.</div>
+        <div class="takeaway"><span class="takeaway-tag">Key takeaway</span> <span class="mono-inline">τ</span> is the keys to the kingdom. Under the one-honest-participant assumption, one genuinely erased contribution protects a real-sized setup; participant counts or checkboxes do not prove erasure. If anyone reconstructs <span class="mono-inline">τ</span>, soundness fails.</div>
       </section>
 
       <!-- ════════════════ EXHIBIT 06 ════════════════ -->

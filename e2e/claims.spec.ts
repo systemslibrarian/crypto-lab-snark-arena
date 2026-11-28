@@ -384,7 +384,7 @@ test('constraint-gap lesson exposes its exact paper mapping, adaptation, and cir
 async function runLegacyChain(page: Page): Promise<string> {
   const status = page.locator('#groth16-chain-status');
   await page.locator('#groth16-chain-run').click();
-  await expect(status).toHaveText(/^(Secure|Compromised):/, { timeout: 20_000 });
+  await expect(status).toHaveText(/^(Assumption satisfied|Compromised):/, { timeout: 20_000 });
   return status.innerText();
 }
 
@@ -397,12 +397,13 @@ test('ceremony visualizer: the headline verdict agrees with the participant stat
     const deleted = await page.locator('#groth16-chain .chain-node.safe').count();
     expect(kept + deleted, 'every node must settle to one state or the other').toBe(5);
 
-    if (text.startsWith('Secure')) {
-      expect(deleted, 'a secure ceremony needs at least one deleter').toBeGreaterThan(0);
+    if (text.startsWith('Assumption satisfied')) {
+      expect(deleted, 'the one-honest-participant model needs at least one marked deleter').toBeGreaterThan(0);
       const [claimed, total] = nums(text);
       expect(claimed, 'the counter must be the number of nodes that deleted').toBe(deleted);
       expect(total).toBe(5);
-      expect(text).toContain('unrecoverable');
+      expect(text).toContain('does not verify erasure');
+      expect(text).toContain('does not');
     } else {
       expect(deleted, 'a compromised ceremony means nobody deleted').toBe(0);
       expect(text).toContain('Soundness is broken');
@@ -425,7 +426,7 @@ test('ceremony visualizer: both outcomes are reachable, with the draw pinned', a
   await page.addInitScript(() => { Math.random = () => 0.1; });
   await page.reload();
   const good = await runLegacyChain(page);
-  expect(good).toContain('Secure');
+  expect(good).toContain('Assumption satisfied');
   await expect(page.locator('#groth16-chain .chain-node.safe')).toHaveCount(5);
   expect(nums(good).slice(0, 2)).toEqual([5, 5]);
 });
@@ -483,9 +484,12 @@ test('powers-of-tau: the combined secret is the product of the contributions, an
   const { calc, verdict } = await runCeremonyPanel(page);
   const tau = await assertCeremonyArithmetic(page, calc);
 
-  // One participant deletes by default, so the ceremony is secure and says who.
+  // One participant is marked as deleting by default, so the model assumption
+  // is satisfied without claiming that erasure was independently verified.
   await expect(page.locator('#ceremony-verdict')).toHaveClass(/pv-ok/);
-  expect(verdict).toContain('Secure');
+  expect(verdict).toContain('assumption satisfied in this model');
+  expect(verdict).toContain('scenario inputs, not evidence');
+  expect(verdict).toContain('recovered by enumerating all 17 exponents');
   const deleters = await page.locator('#ceremony-chain .chain-node.safe .cn-p').allInnerTexts();
   expect(deleters.length).toBeGreaterThan(0);
   for (const p of deleters) expect(verdict, `${p} deleted, so the verdict must credit them`).toContain(p);
@@ -518,7 +522,7 @@ test('powers-of-tau: one honest deleter out of five is enough', async ({ page })
   const { calc, verdict } = await runCeremonyPanel(page);
   await assertCeremonyArithmetic(page, calc);
   await expect(page.locator('#ceremony-verdict')).toHaveClass(/pv-ok/);
-  expect(verdict).toContain('Secure');
+  expect(verdict).toContain('assumption satisfied in this model');
   expect(verdict).toContain(`P${n}`);
   await expect(page.locator('#ceremony-chain .chain-node.safe')).toHaveCount(1);
 });
