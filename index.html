@@ -254,7 +254,7 @@
             <div class="trust-banner trust-real"><strong>Not simulated:</strong> <span class="mono-inline">snarkjs.groth16.fullProve</span> runs the real proving algorithm on the shipped WASM and proving key. <strong>Demo-only keys: unverified ceremony provenance.</strong> Published entropy alone establishes neither leaked toxic waste nor secret destruction. Verification of a test proof does not certify setup soundness. The bundled prover can use independent Web Workers. Shared-memory workers have separate cross-origin isolation requirements.</div>
           </div>
         </div>
-        <div class="vl"><strong>Why this matters:</strong> The same high-level stages of compiling, proving and verifying apply to larger circuits. Production also requires audited constraints, supported parameters, and trustworthy setup evidence where the proof system requires it.</div>
+        <div class="vl"><strong>Why this matters:</strong> The same high-level stages of compiling, proving and verifying scale from this 3-constraint circuit to the 98,777 of Zcash’s Sapling Spend circuit. Production also requires audited constraints, supported parameters, and trustworthy setup evidence where the proof system requires it.</div>
         <div class="takeaway"><span class="takeaway-tag">Key takeaway</span> This demo proves and verifies locally after loading static artifacts. Its three BN254 group elements occupy <strong>256 bytes</strong> in a fixed-width uncompressed affine encoding, or <strong>128 bytes</strong> in the compressed convention shown in Exhibit 02. The snarkjs API returns a structured proof object, and its CLI writes JSON. Verification includes work per public signal, and elapsed time depends on the implementation and device.</div>
       </section>
 

@@ -718,7 +718,9 @@ test("the Sapling constraint counts are Zcash's own, and the two places quoting 
   // and must start from the cubic circuit this page actually proves.
   const realproof = await page.locator('#exhibit-realproof').innerText();
   expect(grouped(realproof, /scale from this ([\d,]+)-constraint circuit/)).toBe(3);
-  expect(grouped(realproof, /to the ([\d,]+) of Zcash's Sapling Spend circuit/)).toBe(SPEND);
+  // Apostrophe-agnostic: the page sets typographic quotes, and the exact
+  // character is a typography choice, not the claim under test.
+  expect(grouped(realproof, /to the ([\d,]+) of Zcash[\u2019']s Sapling Spend circuit/)).toBe(SPEND);
 });
 
 test('the universal-SRS examples grow linearly with the constraint bound', async ({ page }) => {
