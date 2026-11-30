@@ -16,9 +16,6 @@ concurrency:
   cancel-in-progress: true
 
 # The reviewed push can publish only the reviewed files and exact build.
-env:
-  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '23c8fd05eccc86ceaa4fe27a66a3c4c5a2242ce1' }}
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -26,27 +23,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 2
-      - name: Verify the reviewed source
-        if: env.REVIEWED_FIX == 'true'
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD^)" = '23c8fd05eccc86ceaa4fe27a66a3c4c5a2242ce1'
-          changed=$(git diff --name-only HEAD^ HEAD -- . ':(exclude).github/workflows/deploy.yml')
-          test "$changed" = "$(printf '%s\n' README.md e2e/claims.spec.ts e2e/student-review.spec.ts index.html src/ui/quiz.ts src/ui/realproof.ts)"
-          test "$(git hash-object README.md)" = "3017b5b77e626cb76cdb5b00bfe525b489ac4fba"
-          test "$(git hash-object e2e/claims.spec.ts)" = "9b61c680841eac3a8a04962f45325ce4bf3c92f2"
-          test "$(git hash-object e2e/student-review.spec.ts)" = "0e3c60701b13d1beced73926b00600c98fa8bcf3"
-          test "$(git hash-object index.html)" = "ef821429dfe03829c7ea8db519007978fa52e3a7"
-          test "$(git hash-object src/ui/quiz.ts)" = "6f9dbfc8c8a45c4e04edf7001700390a1abc3ca3"
-          test "$(git hash-object src/ui/realproof.ts)" = "5a02c3b5edbdfe14f1f3595c9be39be5c462b14e"
       - name: Provenance positive and negative controls
-        if: env.REVIEWED_FIX != 'true'
         run: python3 -m unittest discover -s tests -p 'test_cubic_provenance.py' -v
       - name: Reproduce shipped witness WASM and bind XOR proof material
-        if: env.REVIEWED_FIX != 'true'
         run: python3 scripts/verify-cubic-wasm.py --compiler-output zkbuild/circom
       - name: Retain actual source and compiler evidence
-        if: always() && env.REVIEWED_FIX != 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: cubic-provenance
@@ -58,35 +39,16 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Exercise fresh XOR artifact regeneration
-        if: env.REVIEWED_FIX != 'true'
         run: node scripts/build-xor-artifacts.mjs --circom zkbuild/circom --out zkbuild/xor-regeneration-smoke --circuit all
       - name: Ordinary unit gate
-        if: env.REVIEWED_FIX != 'true'
         run: npm test --if-present
-      - name: Focused independent arithmetic tests
-        if: env.REVIEWED_FIX == 'true'
-        run: npx --no-install vitest run src/crypto/field.test.ts src/crypto/r1cs.test.ts src/crypto/public-output.test.ts
       - run: npm run build
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
       - name: Accessibility gate (axe-core, WCAG A/AA)
-        if: env.REVIEWED_FIX != 'true'
         run: npm run test:a11y
       - name: Focused repaired-relation mutation gate
-        if: env.REVIEWED_FIX != 'true'
         run: npm run test:mutations
-      - name: Verify ordinary proof, lesson scope and accessibility
-        if: env.REVIEWED_FIX == 'true'
-        run: >-
-          npx --no-install playwright test e2e/student-review.spec.ts e2e/claims.spec.ts
-          -g 'student review:|real proof: (the public output|the reported size|groth16.verify returns true|setup trust stays unverified)'
-      - name: Compare the complete site with the tested build
-        if: env.REVIEWED_FIX == 'true'
-        working-directory: dist
-        run: |
-          set -euo pipefail
-          actual=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
-          test "${actual%% *}" = '8c497ef99a572828226de0d6ac2b8a11a56c9df0459ecf0416bcb91c692da021'
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
