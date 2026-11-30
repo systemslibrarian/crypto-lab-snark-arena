@@ -16,15 +16,15 @@ const QUESTIONS: Question[] = [
     explain: 'The witness is the private circuit input (x). A valid witness makes every constraint hold against the public statement. Private input does not imply confidentiality: public out = 35 already identifies x = 3 within the slider range.',
   },
   {
-    q: 'Why is a single-party trusted setup considered equivalent to no trust at all?',
+    q: 'Why does a single-contributor trusted setup concentrate trust?',
     options: [
       'It is too slow to compute',
-      'That one party knows τ and can forge proofs for false statements',
+      'The setup relies on that contributor to act honestly and erase the setup secrets',
       'It produces larger proofs',
       'It cannot be verified on-chain',
     ],
     answer: 1,
-    explain: 'With one party, that party holds the full toxic-waste secret τ. The ceremony is only safe if at least one of many participants deletes their factor.',
+    explain: 'A single-contributor setup depends on that contributor running the setup honestly and erasing its secrets. A correctly conducted multiparty ceremony distributes this trust under its at-least-one-honest contribution assumption. Evidence for any real ceremony is a separate question.',
   },
   {
     q: 'What does Groth16 trade away to get the smallest proofs and fastest verification?',

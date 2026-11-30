@@ -6,7 +6,7 @@ BN254’s 254-bit field does not provide 128-bit security. The draft summarizes 
 
 ## What It Is
 
-SNARK Arena demonstrates the two most deployed zk-SNARK proving systems: Groth16 (Groth, EUROCRYPT 2016) and PLONK (Gabizon et al., 2019). Both are succinct non-interactive arguments of knowledge: under their security assumptions, they prove knowledge of a witness satisfying a circuit without disclosing additional information beyond the public statement, in small proofs. That statement can itself reveal the witness. Groth16 produces 128-byte proofs on BN254 with per-circuit trusted setup — that is the compressed encoding; the same three group elements are 256 bytes uncompressed, which is what snarkjs writes and what the live-proof panel reports. PLONK produces approximately 400-byte proofs with a universal trusted setup reusable across circuits. Both rely on pairing-based assumptions and are not post-quantum secure.
+SNARK Arena runs genuine Groth16 proving and verification (Groth, EUROCRYPT 2016) and compares original PLONK (Gabizon et al., 2019) in conceptual panels. The setup visualizers use illustrative finite-field arithmetic. Both are succinct non-interactive arguments of knowledge: under their security assumptions, they prove knowledge of a witness satisfying a circuit without disclosing additional information beyond the public statement, in small proofs. That statement can itself reveal the witness. Groth16 produces 128-byte proofs on BN254 with per-circuit trusted setup — that is the compressed encoding; the same three group elements occupy 256 bytes in a fixed-width uncompressed affine encoding. The browser API returns an object and the snarkjs CLI writes JSON. Groth16 verification also does work per public signal. The original PLONK comparison uses an illustrative size and a universal trusted setup reusable within its circuit-size bound. Both rely on pairing-based assumptions and are not post-quantum secure.
 
 ## When to Use It
 
@@ -70,7 +70,7 @@ npm run build && npm run test:a11y   # production build + WCAG a11y gate
 2. **Groth16** with per-circuit trusted setup and a ceremony visualizer.
 3. **PLONK** with a universal SRS and circuit flexibility.
 4. **Head-to-head** comparison on the same circuit, with a decision tree.
-5. **The trusted-setup problem in depth** — a **live powers-of-tau ceremony** showing the combined secret `τ = τ₁·τ₂·…·τₙ` as a running product (toggle who deletes their toxic waste), and a **live KZG forgery demo** proving that an honest prover cannot open a commitment to a lie, while an attacker who keeps `τ` can.
+5. **The trusted-setup problem in depth** — a **small-field powers-of-tau model** showing the combined secret `τ = τ₁·τ₂·…·τₙ` as a running product (toggle who deletes their toxic waste), and a **live KZG forgery demo** proving that an honest prover cannot open a commitment to a lie, while an attacker who keeps `τ` can.
 6. **Production deployments** in Zcash, WorldID/Semaphore, and zkLogin, with Polygon zkEVM kept as a historical case (wound down in 2026).
 
 ## Real math, not mock-ups
@@ -83,7 +83,7 @@ The **Real proof** and **Constraint gap** panels go one step further and run the
 
 ## Real SNARKs on GitHub Pages
 
-A real SNARK needs no server: proving and verifying are pure client-side computation. The circuit artifacts are generated once and shipped as static files in `public/zk/` (witness-generator WASM, proving key, verification key, plus the XOR lesson's phase-2 PTAU), with snarkjs vendored in `public/vendor/`. The only real constraint is that GitHub Pages can't send the COOP/COEP headers needed for multi-threaded WASM, so proving runs single-threaded — fine for small-to-medium circuits; large circuits (hundreds-of-MB proving keys) hit the 100 MB per-file limit.
+A real SNARK needs no server: proving and verifying are pure client-side computation. The circuit artifacts are generated once and shipped as static files in `public/zk/` (witness-generator WASM, proving key, verification key, plus the XOR lesson's phase-2 PTAU), with snarkjs vendored in `public/vendor/`. The bundled snarkjs can use independent Web Workers on the served page. Shared-memory execution has separate cross-origin isolation requirements. Circuit artifacts and runtime costs grow with the circuit.
 
 **On the trust in those artifacts.** The cubic recipe below documents a local two-phase snarkjs setup with one contribution in each phase and published entropy strings. Those strings alone do not establish public toxic waste: [snarkjs mixes fresh random bytes with the supplied entropy](https://github.com/iden3/snarkjs/blob/9a8f1c0083d18b9b5e18f526cfd729e7259423be/src/misc.js). The XOR regeneration helper likewise creates single-party teaching keys. The original setup execution records, contribution transcripts and secret destruction are not authenticated. The page performs genuine Groth16 proving and verification, but passing examples do not certify setup soundness. These are demo-only keys with **unverified ceremony provenance**, not production trust material. The featured panels and trust banners state the same limit.
 

@@ -140,7 +140,7 @@
       <div class="cl-hero-main">
         <h1 class="cl-hero-title">SNARK Arena</h1>
         <p class="cl-hero-sub">zk-SNARKs · Groth16 &amp; PLONK</p>
-        <p class="cl-hero-desc">Drive R1CS circuits and witnesses through both proving systems, run a real in-browser trusted-setup ceremony, and watch a leaked toxic-waste τ forge a proof.</p>
+        <p class="cl-hero-desc">Generate and verify a real Groth16 proof, compare PLONK conceptually, and explore trusted-setup assumptions with small-field arithmetic.</p>
       </div>
       <aside class="cl-hero-why" aria-label="Why it matters">
         <span class="cl-hero-why-label">WHY IT MATTERS</span>
@@ -164,7 +164,7 @@
     <main class="wrap" id="main-content">
       <section class="hero-panel">
         <p class="hero-lead">ZK Proof Lab introduces Schnorr and Fiat-Shamir. SNARK Arena goes deeper into the two systems that power production zero-knowledge systems.</p>
-        <p class="hero-note">Groth16 (Groth 2016) and PLONK (Gabizon, Williamson, Ciobotaru 2019) are shown side by side with setup assumptions, proof sizes, and verification behavior. The interactive panels run <strong>real finite-field arithmetic in your browser</strong> — every number is computed live and small enough to check by hand.</p>
+        <p class="hero-note">Groth16 (Groth 2016) and PLONK (Gabizon, Williamson, Ciobotaru 2019) are shown side by side with setup assumptions, proof sizes, and verification behavior. The small-field panels run <strong>finite-field arithmetic in your browser</strong>. The comparison panels label their illustrative figures, and live Groth16 uses BN254.</p>
         <div class="hero-actions">
           <a class="resource-link" href="https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/" target="_blank" rel="noopener noreferrer">ZK Proof Lab Fundamentals</a>
           <a class="resource-link" href="https://eprint.iacr.org/2016/260" target="_blank" rel="noopener noreferrer">Groth16 Paper</a>
@@ -251,11 +251,11 @@
               <button class="bs" id="rp-tamper" type="button">Tamper &amp; verify</button>
             </div>
             <div id="rp-out" class="calc-box" aria-live="polite"></div>
-            <div class="trust-banner trust-real"><strong>Not simulated:</strong> <span class="mono-inline">snarkjs.groth16.fullProve</span> runs the real proving algorithm on the shipped WASM and proving key. <strong>Demo-only keys: unverified ceremony provenance.</strong> Published entropy alone establishes neither leaked toxic waste nor secret destruction. Verification of a test proof does not certify setup soundness. It runs single-threaded — GitHub Pages can't send the COOP/COEP headers that multi-threaded WASM needs — which is still plenty fast for a circuit this size.</div>
+            <div class="trust-banner trust-real"><strong>Not simulated:</strong> <span class="mono-inline">snarkjs.groth16.fullProve</span> runs the real proving algorithm on the shipped WASM and proving key. <strong>Demo-only keys: unverified ceremony provenance.</strong> Published entropy alone establishes neither leaked toxic waste nor secret destruction. Verification of a test proof does not certify setup soundness. The bundled prover can use independent Web Workers. Shared-memory workers have separate cross-origin isolation requirements.</div>
           </div>
         </div>
-        <div class="vl"><strong>Why this matters:</strong> the gap between "toy demo" and "production zk" is mostly artifact size and ceremony rigor, not architecture. The same three calls — compile, prove, verify — scale from this 3-constraint circuit to the 98,777 of Zcash's Sapling Spend circuit.</div>
-        <div class="takeaway"><span class="takeaway-tag">Key takeaway</span> Real client-side SNARKs need no server — only static artifacts. The proof above is <strong>256 bytes uncompressed</strong> — the serialization snarkjs emits, three BN254 group elements at 32 bytes per coordinate. Compressed to one coordinate plus a sign bit per element it is the <strong>128 bytes</strong> quoted in Exhibit 02. Same proof, two encodings. Either way it verifies in milliseconds no matter how large the circuit.</div>
+        <div class="vl"><strong>Why this matters:</strong> The same high-level stages of compiling, proving and verifying apply to larger circuits. Production also requires audited constraints, supported parameters, and trustworthy setup evidence where the proof system requires it.</div>
+        <div class="takeaway"><span class="takeaway-tag">Key takeaway</span> This demo proves and verifies locally after loading static artifacts. Its three BN254 group elements occupy <strong>256 bytes</strong> in a fixed-width uncompressed affine encoding, or <strong>128 bytes</strong> in the compressed convention shown in Exhibit 02. The snarkjs API returns a structured proof object, and its CLI writes JSON. Verification includes work per public signal, and elapsed time depends on the implementation and device.</div>
       </section>
 
       <!-- ════════════════ CASE STUDY: COMPUTATION / CONSTRAINT GAP ════════════════ -->
@@ -363,14 +363,14 @@
           </div>
         </div>
         <div class="vl">
-          <strong>Why this matters:</strong> Groth16's tiny proofs and fast verification are ideal when every byte and millisecond matters, but each circuit needs its own phase-2 ceremony.
+          <strong>Why this matters:</strong> Groth16 offers compact proofs and a fixed-size pairing check. The verifier also does work per public signal, and each circuit needs its own phase-2 setup.
         </div>
-        <div class="takeaway"><span class="takeaway-tag">Key takeaway</span> Smallest proof + fastest verify in production, paid for by a per-circuit trusted setup. Change the circuit, run a new ceremony.</div>
+        <div class="takeaway"><span class="takeaway-tag">Key takeaway</span> Compact proof and verification work that depends on the public input count. A changed circuit needs a new phase-2 setup.</div>
       </section>
 
       <!-- ════════════════ EXHIBIT 03 ════════════════ -->
       <section class="exhibit" id="exhibit-3" aria-labelledby="ex3-title">
-        <div class="ex-row"><span class="ex-num">EXHIBIT 03</span><span class="badge badge-real">PLONK Universal Setup</span></div>
+        <div class="ex-row"><span class="ex-num">EXHIBIT 03</span><span class="badge">PLONK concept</span></div>
         <h2 class="ex-title" id="ex3-title">PLONK: Universal Trusted Setup</h2>
         <p class="objective"><strong>You'll learn:</strong> how one universal setup serves many circuits, trading a few hundred extra proof bytes for deployment freedom.</p>
         <div class="prose">
@@ -479,13 +479,13 @@
             <p>I need smallest proof for fixed circuit → <strong>Groth16</strong>.</p>
             <p>I need circuit flexibility without new ceremonies → <strong>PLONK</strong>.</p>
             <p>I need recursive composition → <strong>Halo2</strong>.</p>
-            <p>I cannot run trusted setup → <strong>Halo2 or STARKs</strong>.</p>
-            <p>I need post-quantum security → <strong>STARKs</strong>.</p>
+            <p>I need transparent setup → <strong>Zcash Halo2 with IPA, or a transparent STARK</strong>. Halo2 with KZG uses a structured reference string.</p>
+            <p>I need a post-quantum design → <strong>consider a suitable hash-based STARK</strong>. Halo2 with IPA still relies on elliptic-curve assumptions.</p>
             <div class="vl" style="margin-top:10px"><strong>Cross-link:</strong> Neither Groth16 nor PLONK is post-quantum secure — both rely on pairing-based assumptions. For the post-quantum alternative, see STARK Tower.</div>
             <a class="resource-link" href="https://systemslibrarian.github.io/crypto-lab-stark-tower/" target="_blank" rel="noopener noreferrer">STARK Tower (post-quantum alternative)</a>
           </div>
         </div>
-        <div class="takeaway"><span class="takeaway-tag">Key takeaway</span> Fixed circuit, every byte counts → Groth16. Evolving circuits, no new ceremonies → PLONK. No setup or post-quantum → Halo2 / STARKs.</div>
+        <div class="takeaway"><span class="takeaway-tag">Key takeaway</span> Groth16 offers compact proofs for a fixed circuit. Original PLONK can reuse its setup within the supported bound. IPA-based Halo2 offers transparent setup. A suitable hash-based STARK can address both transparent setup and post-quantum goals.</div>
       </section>
 
       <!-- ════════════════ EXHIBIT 05 ════════════════ -->
@@ -502,7 +502,7 @@
 
         <!-- Real ceremony with running product (built by src/ui/ceremony.ts) -->
         <div class="panel" id="ceremony" role="region" aria-labelledby="ceremony-h">
-          <h3 class="ph" id="ceremony-h">Live: Powers-of-Tau Ceremony (real arithmetic)</h3>
+          <h3 class="ph" id="ceremony-h">Toy Powers-of-Tau Ceremony (live arithmetic)</h3>
           <div class="pb">
             <p class="hint">Five participants each contribute a secret factor <span class="mono-inline">τᵢ</span>. The combined secret is the running product, and the public SRS element is <span class="mono-inline">g<sup>τ</sup></span>. Toggle the scenario's claimed deletion states, then run. A checked box does not prove that erasure occurred.</p>
             <div class="participant-toggles" id="ceremony-toggles" role="group" aria-label="Per-participant waste deletion"></div>

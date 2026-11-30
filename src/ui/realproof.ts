@@ -16,8 +16,8 @@ const VKEY_URL = artifactUrl('verification_key.json');
 // The panel used to print the 256 literal beside a genuinely measured proving
 // time, which reads as a measurement of the object on screen. Count the field
 // elements in the proof snarkjs actually returned instead: snarkjs appends a
-// projective coordinate (pi_a[2], pi_b[2]) that is not serialized, so the
-// affine element count is what determines the wire size.
+// projective coordinate to each point. Count only the coordinates used by
+// the fixed-width affine encoding. The API object and JSON have other sizes.
 const FIELD_ELEMENT_BYTES = 32; // one BN254 base-field coordinate
 
 function uncompressedProofBytes(proof: { pi_a: unknown[]; pi_b: unknown[][]; pi_c: unknown[] }): number {
@@ -62,7 +62,11 @@ export function initRealProof(): void {
   if (!xInput || !proveBtn || !verifyBtn || !tamperBtn || !out) return;
 
   let evidenceVersion = 0;
-  const lockVerify = (disabled: boolean) => { verifyBtn.disabled = disabled; tamperBtn.disabled = disabled; };
+  const lockVerify = (disabled: boolean) => {
+    verifyBtn.removeAttribute('aria-disabled');
+    verifyBtn.disabled = disabled;
+    tamperBtn.disabled = disabled;
+  };
   const syncX = () => { if (xVal) xVal.textContent = xInput.value; };
   const retireProof = () => {
     evidenceVersion += 1;
@@ -102,7 +106,7 @@ export function initRealProof(): void {
         <div class="calc-line"><strong>Proof generated in ${ms} ms</strong> — a genuine Groth16 proof on BN254.</div>
         <div class="calc-line">Public output the proof commits to: <strong>out = ${publicSignals[0]}</strong> &nbsp;<span class="muted">(this public output identifies x in the slider range 0–20)</span></div>
         <div class="calc-line">x is a private circuit input, not an additional public signal. This example shows proof mechanics; it does not keep that small witness confidential.</div>
-        <div class="calc-line">Proof size: <strong>${proofBytes} bytes</strong> &mdash; counted from the proof object above (${proofBytes / FIELD_ELEMENT_BYTES} BN254 base-field coordinates &times; ${FIELD_ELEMENT_BYTES} B, uncompressed), independent of circuit size.</div>
+        <div class="calc-line">Proof size: <strong>${proofBytes} bytes</strong> &mdash; counted from the proof object above (${proofBytes / FIELD_ELEMENT_BYTES} BN254 base-field coordinates &times; ${FIELD_ELEMENT_BYTES} B, uncompressed affine encoding). This is the binary coordinate size, not the JSON length.</div>
         <div class="rp-proof"><div class="muted">proof.A (G1):</div>${fmtPt(proof.pi_a)}<div class="muted">proof.B (G2):</div>${fmtPt(proof.pi_b)}<div class="muted">proof.C (G1):</div>${fmtPt(proof.pi_c)}</div>
         <div class="calc-line">Now verify it against the verification key — or tamper with the public output and watch it fail.</div>`;
       lockVerify(false);
@@ -122,10 +126,12 @@ export function initRealProof(): void {
   }
 
   verifyBtn.addEventListener('click', async () => {
-    if (!last) return;
-    const snap = last; // pin the proof in case a new Prove resolves mid-await
+    if (!last || verifyBtn.disabled || verifyBtn.getAttribute('aria-disabled') === 'true') return;
+    const snap = last;
     const requestVersion = evidenceVersion;
-    lockVerify(true);
+    // Keep keyboard focus visible while blocking duplicate activations.
+    verifyBtn.setAttribute('aria-disabled', 'true');
+    tamperBtn.disabled = true;
     setBusy(out, 'Verifying the proof against the verification key… ');
     try {
       const snarkjs = await loadSnarkjs();
@@ -140,7 +146,7 @@ export function initRealProof(): void {
       out.className = 'calc-box cb-bad';
       out.innerHTML = `<div class="calc-line">Verification error: ${String(err)}</div>`;
     } finally {
-      lockVerify(requestVersion !== evidenceVersion || last !== snap);
+      if (requestVersion === evidenceVersion && last === snap) lockVerify(false);
     }
   });
 

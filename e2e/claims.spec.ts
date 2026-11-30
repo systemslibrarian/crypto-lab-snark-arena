@@ -289,6 +289,8 @@ test('real proof: the reported size is counted from the proof object and matches
   expect(coords * perCoord, 'size must be the coordinate count times the coordinate width').toBe(bytes);
   expect(perCoord, 'one BN254 base-field element').toBe(32);
   expect(bytes, 'Groth16 A + B + C, uncompressed').toBe(256);
+  expect(text).toContain('uncompressed affine encoding');
+  expect(text).toContain('not the JSON length');
 
   // Exhibit 02 quotes the same uncompressed figure in prose; they must agree.
   expect(await page.locator('#exhibit-2').innerText()).toContain(`${bytes} bytes uncompressed`);
@@ -299,8 +301,12 @@ test('real proof: groth16.verify returns true for the honest proof', async ({ pa
   const out = page.locator('#rp-out');
 
   await resetOut(page);
-  await page.locator('#rp-verify').click();
+  const verify = page.locator('#rp-verify');
+  await verify.focus();
+  await page.keyboard.press('Enter');
   await expect(out).toContainText('groth16.verify', { timeout: 60_000 });
+  await expect(verify).toBeFocused();
+  await expect(verify).toBeEnabled();
 
   const text = await out.innerText();
   expect(text).toContain('groth16.verify → true');
@@ -389,7 +395,7 @@ async function runLegacyChain(page: Page): Promise<string> {
 }
 
 test('ceremony visualizer: the headline verdict agrees with the participant states it drew', async ({ page }) => {
-  await expect(page.locator('#groth16-chain-status')).toContainText('at least one participant');
+  await expect(page.locator('#groth16-chain-status')).toContainText('at least one honest contribution followed by real secret erasure');
 
   for (let run = 0; run < 4; run += 1) {
     const text = await runLegacyChain(page);
@@ -494,7 +500,7 @@ test('powers-of-tau: the combined secret is the product of the contributions, an
   expect(deleters.length).toBeGreaterThan(0);
   for (const p of deleters) expect(verdict, `${p} deleted, so the verdict must credit them`).toContain(p);
   expect(numAfter(verdict, 'τ =')).toBe(tau);
-  expect(verdict).toContain('discrete-log wall');
+  expect(verdict).toContain('discrete-log protection applies only to real-sized groups');
 });
 
 test('powers-of-tau: with nobody deleting, the ceremony is compromised and prints the recoverable tau', async ({ page }) => {
