@@ -84,10 +84,12 @@ export function initRealProof(): void {
   lockVerify(true);
 
   proveBtn.addEventListener('click', async () => {
+    if (proveBtn.getAttribute('aria-busy') === 'true') return;
     const x = Number(xInput.value);
     const requestVersion = ++evidenceVersion;
     last = null;
-    proveBtn.disabled = true;
+    proveBtn.setAttribute('aria-busy', 'true');
+    proveBtn.setAttribute('aria-disabled', 'true');
     lockVerify(true);
     setBusy(out, `Loading snarkjs and generating a real Groth16 proof for x = ${x}… `);
     try {
@@ -115,8 +117,8 @@ export function initRealProof(): void {
       out.className = 'calc-box cb-bad';
       out.innerHTML = `<div class="calc-line">Proving failed: ${String(err)}. If you are offline, the snarkjs library or artifacts could not load; the transparent-math panels still work.</div>`;
     } finally {
-      proveBtn.disabled = false;
-      if (requestVersion !== evidenceVersion) lockVerify(true);
+      proveBtn.removeAttribute('aria-busy');
+      proveBtn.removeAttribute('aria-disabled');
     }
   });
 
@@ -164,14 +166,17 @@ export function initRealProof(): void {
       const ok = await snarkjs.groth16.verify(vk, [faked], snap.proof);
       if (requestVersion !== evidenceVersion) return;
       out.className = 'calc-box cb-bad';
+      const outcome = ok
+        ? 'The verifier unexpectedly accepted the changed public output. Treat this check as failed.'
+        : 'The pairing check rejects the proof for this changed output. That rejection gives no evidence of secret destruction or trustworthy setup for these demo keys.';
       out.innerHTML = `<div class="calc-verdict pv-bad">✗ groth16.verify → ${ok}</div>
-        <div class="calc-line">We submitted the real proof but lied about the public output (${faked} ≠ ${realOut}). The pairing check rejects this altered proof. That rejection does not establish secret destruction or trustworthy setup for these demo keys — contrast with the explicit leaked-secret forgery model in Exhibit 05.</div>`;
+        <div class="calc-line">We submitted the original proof with a changed public output (${faked} ≠ ${realOut}). ${outcome}</div>`;
     } catch (err) {
       if (requestVersion !== evidenceVersion) return;
       out.className = 'calc-box cb-bad';
       out.innerHTML = `<div class="calc-line">Verification error: ${String(err)}</div>`;
     } finally {
-      lockVerify(requestVersion !== evidenceVersion || last !== snap);
+      if (requestVersion === evidenceVersion && last === snap) lockVerify(false);
     }
   });
 }

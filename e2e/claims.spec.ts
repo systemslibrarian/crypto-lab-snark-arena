@@ -331,11 +331,11 @@ test('real proof: a tampered public output is rejected, and the panel states why
   await expect(page.locator('#rp-out .calc-verdict')).toHaveClass(/pv-bad/);
 
   // The reason, with the substituted statement spelled out: faked = real + 1.
-  const [faked, real] = nums(text.split('lied about the public output')[1]);
+  const [faked, real] = nums(text.split('with a changed public output')[1]);
   expect(real).toBe(trueOut);
   expect(faked).toBe(trueOut + 1);
-  expect(text).toContain('pairing check rejects this altered proof');
-  expect(text).toContain('does not establish secret destruction or trustworthy setup');
+  expect(text).toContain('pairing check rejects the proof for this changed output');
+  expect(text).toContain('gives no evidence of secret destruction or trustworthy setup');
   expect(text).not.toContain('No toxic waste was leaked');
 });
 

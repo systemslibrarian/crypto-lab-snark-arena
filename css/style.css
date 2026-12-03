@@ -220,6 +220,7 @@ button { font-family: var(--mono); font-size: 12px; padding: 10px 15px; border-r
   border-color: color-mix(in srgb, var(--acc) 85%, #000);
 }
 .bp:disabled { opacity: 0.4; cursor: not-allowed; }
+#rp-prove[aria-busy="true"] { cursor: wait; }
 .bs { background: none; color: var(--tx); border: 1px solid var(--bord); }
 .bs:hover { border-color: var(--tx2); color: var(--tx); }
 .bs:disabled { opacity: 0.4; cursor: not-allowed; }

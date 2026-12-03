@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 
 for (const width of [1280, 380, 320]) {
   test(`proof mechanics disclose small-witness inference at ${width}px`, async ({ page }) => {
@@ -9,15 +10,24 @@ for (const width of [1280, 380, 320]) {
     await expect(page.locator('#rp-x')).toHaveAttribute('max', '20');
     await expect(page.locator('#realproof .hint')).toContainText('public output identifies x');
     await expect(page.locator('#play-verdict')).toContainText('public statement already identifies x');
-    await page.locator('#rp-prove').click();
+    const generate = page.locator('#rp-prove');
+    await generate.focus();
+    await page.keyboard.press('Enter');
     const out = page.locator('#rp-out');
     await expect(out).toContainText('Proof generated in', { timeout: 90_000 });
     await expect(out).toContainText('out = 35');
     await expect(out).toContainText('public output identifies x');
     await expect(out).not.toContainText('x stays secret');
+    await expect(generate).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.locator('#rp-verify')).toBeFocused();
     await page.locator('#rp-verify').click();
     await expect(out).toContainText('groth16.verify → true', { timeout: 60_000 });
     await expect(out).toContainText('public output still identifies x');
+    if (width === 380) {
+      const scan = await new AxeBuilder({ page }).include('#realproof').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+      expect(scan.violations).toEqual([]);
+    }
 
     await page.locator('#rp-x').fill('4');
     await expect(page.locator('#rp-x-val')).toHaveText('4');
@@ -64,4 +74,42 @@ test('changing the witness while proving cannot publish the stale result', async
   await expect(out).not.toContainText('Proof generated');
   await expect(page.locator('#rp-verify')).toBeDisabled();
   await expect(page.locator('#rp-tamper')).toBeDisabled();
+});
+
+test('a superseded verification cannot disable the current proof controls', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'snarkjs', {
+      configurable: true,
+      value: {
+        groth16: {
+          fullProve: async ({ x }: { x: number }) => ({
+            proof: { pi_a: ['1', '2', '1'], pi_b: [['1', '2'], ['3', '4'], ['1', '0']], pi_c: ['5', '6', '1'] },
+            publicSignals: [String(x ** 3 + x + 5)],
+          }),
+          verify: () => new Promise<boolean>((resolve) => {
+            document.addEventListener('finish-mock-verifier', () => resolve(false), { once: true });
+          }),
+        },
+      },
+    });
+  });
+  await page.route('**/zk/verification_key.json', route => route.fulfill({ json: {} }));
+  await page.goto('.');
+  const out = page.locator('#rp-out');
+  const generate = page.locator('#rp-prove');
+  await generate.click();
+  await expect(out).toContainText('out = 35');
+  const keyRequested = page.waitForResponse('**/zk/verification_key.json');
+  await page.locator('#rp-tamper').click();
+  await keyRequested;
+
+  await page.locator('#rp-x').fill('5');
+  await generate.click();
+  await expect(out).toContainText('out = 135');
+  await page.evaluate(async () => {
+    document.dispatchEvent(new Event('finish-mock-verifier'));
+    await new Promise(requestAnimationFrame);
+  });
+  await expect(out).toContainText('out = 135');
+  await expect(page.locator('#rp-verify')).toBeEnabled();
 });
