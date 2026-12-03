@@ -45,16 +45,6 @@ jobs:
             echo "::error::a push-range commit pin is back in a workflow - same mechanism, no name"
             exit 1
           fi
-      - name: Bind this approved proof-interface publication to the tested source
-        id: proof-release
-        run: |
-          set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]] && \
-             [[ "$(git rev-parse HEAD^)" == '2e2bfb894c6bf2adecc8a29b912a89c3796e303e' ]]; then
-            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
-            test "$source" = '35c205059029e63568260b3193b8ccc4a329b6030a7889469ea3757a97e09c15'
-            echo 'approved=true' >> "$GITHUB_OUTPUT"
-          fi
       - name: Provenance positive and negative controls
         run: python3 -m unittest discover -s tests -p 'test_cubic_provenance.py' -v
       - name: Reproduce shipped witness WASM and bind XOR proof material
@@ -71,56 +61,16 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Exercise fresh XOR artifact regeneration
-        if: steps.proof-release.outputs.approved != 'true'
         run: node scripts/build-xor-artifacts.mjs --circom zkbuild/circom --out zkbuild/xor-regeneration-smoke --circuit all
       - name: Ordinary unit gate
-        if: steps.proof-release.outputs.approved != 'true'
         run: npm test --if-present
-      - name: Check ordinary proof-relation fixtures
-        if: steps.proof-release.outputs.approved == 'true'
-        run: npx --no-install vitest run src/crypto/r1cs.test.ts -t 'honest witness|reachable from the slider'
       - run: npm run build
       - name: Install Playwright browser
-        if: steps.proof-release.outputs.approved != 'true'
         run: npx playwright install --with-deps chromium
-      - name: Install Chromium for the focused proof tests
-        if: steps.proof-release.outputs.approved == 'true'
-        run: npx playwright install chromium
       - name: Accessibility gate (axe-core, WCAG A/AA)
-        if: steps.proof-release.outputs.approved != 'true'
         run: npm run test:a11y
       - name: Focused repaired-relation mutation gate
-        if: steps.proof-release.outputs.approved != 'true'
         run: npm run test:mutations
-      - name: Check the proof controls and scoped accessibility
-        if: steps.proof-release.outputs.approved == 'true'
-        run: npm run test:a11y -- e2e/public-output-privacy.spec.ts --workers=1
-      - name: Verify every reviewed build file
-        if: steps.proof-release.outputs.approved == 'true'
-        run: |
-          set -euo pipefail
-          expected=$(mktemp)
-          cat > "$expected" <<'SHA256'
-          c3dd6ae3ef2981bec44b8f2c4c2e4de548585420acd6f862ccdfe989811ac73c  dist/assets/index-BCSOQw8e.css
-          2456aa33cb4d457ebcbd48322f8dd917d363998d48fbaefb4a74b34a2b47f20a  dist/assets/index-Bejhkow-.js
-          e4775d42f3cddf80da6cd05917ba4c6a99812675bf4eab29896037961b62c1e0  dist/favicon.svg
-          8e868a24084af19e41ccd68edbb6f5d24f11389e74404dd90f0a73daf6a01a81  dist/index.html
-          3f61bbd9ac0a10173902eaef65b510fa4e9a2c057f759c7f18a6d0446b20fd06  dist/vendor/snarkjs.min.js
-          28834c45b0656a504b81bcde0228ad794fc6b157bf320aaa8dfc765299f60fb0  dist/zk/cubic.circom
-          45784cb874b00f7e61c99315e8d7256a79d8ee7ef3f72dcfa435325eb9c560bd  dist/zk/cubic.wasm
-          ff5b5306dd5ddc049f8c7fd672b1cbd829662da65148bc6ea67c77cbd2f35898  dist/zk/cubic_final.zkey
-          88dec4df35277ba6014a96bd1fcbcd86ee1e110735efaf49542e3008120e5dd3  dist/zk/verification_key.json
-          d0481cb3998d001e8338337e448572282f31677c0e7cf7d7003c9b13e3a51bc9  dist/zk/xor_phase2.ptau
-          0cbb7609991e0f9a5f22d32dd947bc9f5075b4a783c142d44d788d62157ea286  dist/zk/xor_repaired.circom
-          098c9e264ecad918d2514578af0b23b869246c3a0df6491f5c77440823d4e88e  dist/zk/xor_repaired.wasm
-          ee415a2d113075c30af9638b6d299a13d46f10b0b74a6c6ddf0afa84620d0ba3  dist/zk/xor_repaired_final.zkey
-          dcd2254c6878b81e89112c0e6f4d7eb0b6de6edc2d682c4fba11398fec691aaf  dist/zk/xor_repaired_verification_key.json
-          de84b17a436327bad11d554eda85d3193b91e31048ccbe78fa05912464121597  dist/zk/xor_weak.circom
-          1ba0fb3282708ad44bd0c2fe9feba867656520a3b35d2d171702ee53c6e42e39  dist/zk/xor_weak.wasm
-          b06f33ef9470cd488784df3cff0065f9f52233c59343ad81437100f4d611eb07  dist/zk/xor_weak_final.zkey
-          fb5653eb2f9cbd3ebcee11be7451731bd30271497155f1e20990d98bef28a73d  dist/zk/xor_weak_verification_key.json
-          SHA256
-          find dist -type f -print0 | sort -z | xargs -0 sha256sum | diff -u "$expected" -
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
