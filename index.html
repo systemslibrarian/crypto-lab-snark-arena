@@ -595,7 +595,7 @@
           <div class="gl-item"><dt>Toxic waste (<span class="mono-inline">τ</span>)</dt><dd>The secret exponent behind the SRS. Must be destroyed; whoever keeps it can forge proofs.</dd></div>
           <div class="gl-item"><dt>KZG commitment</dt><dd>A constant-size commitment <span class="mono-inline">g<sup>f(τ)</sup></span> to a polynomial, with succinct opening proofs. The core of PLONK.</dd></div>
           <div class="gl-item"><dt>Pairing</dt><dd>A bilinear map <span class="mono-inline">e(g<sup>a</sup>, g<sup>b</sup>) = e(g,g)<sup>ab</sup></span> that lets a verifier check products "in the exponent" without learning <span class="mono-inline">a</span> or <span class="mono-inline">b</span>.</dd></div>
-          <div class="gl-item"><dt>Succinct</dt><dd>Proof size and verification time stay small (often constant) no matter how large the computation is.</dd></div>
+          <div class="gl-item"><dt>Succinct</dt><dd>A succinct proof stays short as the computation grows, and verification avoids redoing the full computation. Groth16 uses three group elements and a fixed number of pairing terms. Its verifier also processes each public input.</dd></div>
           <div class="gl-item"><dt>Soundness</dt><dd>A prover without a valid witness is rejected except with negligible probability.</dd></div>
         </dl>
       </section>
