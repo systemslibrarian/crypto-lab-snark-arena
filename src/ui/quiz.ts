@@ -27,15 +27,15 @@ const QUESTIONS: Question[] = [
     explain: 'A single-contributor setup depends on that contributor running the setup honestly and erasing its secrets. A correctly conducted multiparty ceremony distributes this trust under its at-least-one-honest contribution assumption. Evidence for any real ceremony is a separate question.',
   },
   {
-    q: 'What does Groth16 trade away to get the smallest proofs and fastest verification?',
+    q: 'Which setup trade-off distinguishes Groth16 from the original PLONK construction?',
     options: [
       'Zero-knowledge',
       'Completeness',
-      'A universal setup — it needs a fresh ceremony per circuit',
+      'A reusable universal setup — Groth16 uses circuit-specific setup material',
       'Finite-field arithmetic',
     ],
     answer: 2,
-    explain: 'Groth16 is per-circuit: every new circuit needs its own phase-2 ceremony. PLONK uses one universal setup at the cost of slightly larger proofs.',
+    explain: 'Groth16 needs circuit-specific setup material. The original KZG-based PLONK uses an updatable universal setup reusable within its supported degree bound. Proof size and verification cost depend on the schemes and encodings being compared.',
   },
   {
     q: 'In the forgery demo, why can an honest prover NOT open the commitment to a false value?',
@@ -49,7 +49,7 @@ const QUESTIONS: Question[] = [
     explain: 'A genuine opening needs (f − y) to be divisible by (x − z), which only happens when y = f(z). For a lie the remainder is nonzero, so no SRS combination yields the proof — unless you know τ and divide in the exponent directly.',
   },
   {
-    q: 'Neither Groth16 nor PLONK is post-quantum secure. Why?',
+    q: 'Why are Groth16 and the original KZG-based PLONK comparison vulnerable to quantum computers?',
     options: [
       'They use hash functions',
       'They rely on pairing-based (discrete-log) assumptions a quantum computer could break',
@@ -57,7 +57,7 @@ const QUESTIONS: Question[] = [
       'They require interaction',
     ],
     answer: 1,
-    explain: 'Both rest on elliptic-curve pairing assumptions, which Shor-style quantum attacks defeat. STARKs, which rely only on hashes, are the post-quantum alternative.',
+    explain: 'Both rely on pairing-based elliptic-curve assumptions. PLONK-style variants can use other commitments, so their assumptions depend on the chosen backend. Hash-based STARKs are one family designed for post-quantum security.',
   },
 ];
 
@@ -86,7 +86,7 @@ export function initQuiz(): void {
     return `<div class="quiz-q" id="quiz-q-${qi}">
       <p class="quiz-prompt"><span class="quiz-n">Q${qi + 1}</span> ${item.q}</p>
       <div class="quiz-opts">${opts}</div>
-      <p class="quiz-explain" id="quiz-ex-${qi}" role="status" aria-live="polite" hidden></p>
+      <p class="quiz-explain" id="quiz-ex-${qi}" role="status" aria-live="polite" tabindex="-1" hidden></p>
     </div>`;
   }).join('');
 
@@ -98,6 +98,7 @@ export function initQuiz(): void {
       const group = root.querySelectorAll<HTMLButtonElement>(`.quiz-opt[data-q="${qi}"]`);
       const explain = document.getElementById(`quiz-ex-${qi}`);
       const isCorrect = oi === item.answer;
+      const moveFocusToFeedback = document.activeElement === btn;
 
       if (!answered[qi]) {
         answered[qi] = true;
@@ -113,6 +114,7 @@ export function initQuiz(): void {
         explain.hidden = false;
         explain.className = `quiz-explain ${isCorrect ? 'qx-ok' : 'qx-bad'}`;
         explain.innerHTML = `${isCorrect ? '✓ Correct. ' : '✗ Not quite. '}${item.explain}`;
+        if (moveFocusToFeedback) explain.focus();
       }
       updateScore();
     });

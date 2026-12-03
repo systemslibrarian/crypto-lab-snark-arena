@@ -10,10 +10,10 @@ SNARK Arena runs genuine Groth16 proving and verification (Groth, EUROCRYPT 2016
 
 ## When to Use It
 
-- ✅ Groth16: fixed circuits requiring minimal proof size and fastest verification, such as Zcash and Semaphore-style deployments where proof bytes matter.
+- ✅ Groth16: stable circuits where compact proofs and low verification cost matter, such as Zcash and Semaphore-style deployments.
 - ✅ PLONK: circuits that evolve or where avoiding a new per-circuit ceremony is important, such as Aztec-style workflows and, until its 2026 wind-down, Polygon zkEVM.
 - ✅ Halo2 (PLONK variant): when recursive proof composition or no trusted setup is needed — but "no trusted setup" is a property of the IPA backend that upstream (Zcash) halo2 uses, not of halo2 as such. The PSE fork swaps IPA for KZG for cheaper L1 verification, and KZG needs a ceremony.
-- ❌ Neither Groth16 nor PLONK is post-quantum secure; use STARK systems for long-term quantum resistance targets.
+- ❌ Groth16 and original KZG-based PLONK rely on pairing-based assumptions. Assess other PLONK-style variants by their commitment backend. Hash-based STARKs are a separate option when post-quantum resistance is required.
 - ❌ A single-party setup requires trusting that one participant generated and destroyed the setup secrets correctly. A verified multi-party ceremony reduces that trust to at least one honest participant; these demo artifacts have no authenticated ceremony evidence.
 - ❌ Do not treat this as production proving infrastructure — it is a teaching demo, and the interactive panels use toy fields — `F₈₁₉₁` in the R1CS playground, `F₁₇` in the ceremony and KZG exhibits (real systems use 254-bit curves and audited libraries).
 
@@ -29,7 +29,7 @@ Six numbered exhibits, a focused constraint-gap case study, a glossary, and a se
 
 - **Trusted-setup toxic waste** — anyone who retains the secret `τ` from the setup ceremony can forge proofs for false statements; the powers-of-tau and KZG-forgery exhibits demonstrate exactly this.
 - **Single-party setup** — trust rests entirely on that participant's honest generation and secret destruction. Multi-party setup distributes that trust: at least one honest participant must destroy their contribution. Participant count, a checkbox, or a generated scenario does not prove destruction or soundness. In this lab's 17-element teaching group the public SRS can be exhaustively inverted; the one-honest-participant protection is a model of real-sized groups, not a security claim about the toy parameters.
-- **Not post-quantum** — Groth16 and PLONK rest on pairing-based assumptions and fall to a quantum adversary; use STARKs where long-term quantum resistance is required.
+- **Not post-quantum** — the Groth16 and original KZG-based PLONK constructions covered here rest on pairing-based assumptions. A different PLONK-style backend can change the assumptions.
 - **Under-constrained relations** — proof validity establishes only the relation actually encoded. The constraint-gap case study makes this concrete: a weak relation accepts a genuine, unmodified Groth16 proof for public inputs `(2,2)` and output `−4 mod r`, even though the intended Boolean-XOR computation rejects non-bits. The repair is `a(a−1)=0` and `b(b−1)=0` inside the circuit, followed by circuit-specific artifact regeneration; a browser input check is not a proof-relation repair.
 - **Toy-field intuition** — the interactive panels use small fields so values verify by hand, and there is more than one: the R1CS circuit playground runs over `F₈₁₉₁` (2¹³ − 1), while the powers-of-tau ceremony and KZG-forgery exhibits use `F₁₇`. Both are toy and both are labeled in-app; real deployments need 254-bit curves, and the demo's proof-size/timing figures in Exhibits 02–04 are labeled illustrative.
 

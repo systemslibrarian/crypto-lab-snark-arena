@@ -320,7 +320,7 @@
       <section class="exhibit" id="exhibit-2" aria-labelledby="ex2-title">
         <div class="ex-row"><span class="ex-num">EXHIBIT 02</span><span class="badge badge-real">Groth16 Per-Circuit Setup</span></div>
         <h2 class="ex-title" id="ex2-title">Groth16: Per-Circuit Trusted Setup</h2>
-        <p class="objective"><strong>You'll learn:</strong> why Groth16's proofs are the smallest in production — and the price it pays: a fresh ceremony for every circuit.</p>
+        <p class="objective"><strong>You'll learn:</strong> how Groth16 gets a compact three-element proof and why it uses circuit-specific setup material.</p>
         <div class="prose">
           <p>Groth16 is a pairing-based SNARK over curves like BN254 and BLS12-381 using QAP-style encodings (Groth, EUROCRYPT 2016).</p>
           <p>Setup has Powers of Tau plus a circuit-specific phase 2 that emits proving key and verification key.</p>
@@ -481,7 +481,7 @@
             <p>I need recursive composition → <strong>Halo2</strong>.</p>
             <p>I need transparent setup → <strong>Zcash Halo2 with IPA, or a transparent STARK</strong>. Halo2 with KZG uses a structured reference string.</p>
             <p>I need a post-quantum design → <strong>consider a suitable hash-based STARK</strong>. Halo2 with IPA still relies on elliptic-curve assumptions.</p>
-            <div class="vl" style="margin-top:10px"><strong>Cross-link:</strong> Neither Groth16 nor PLONK is post-quantum secure — both rely on pairing-based assumptions. For the post-quantum alternative, see STARK Tower.</div>
+            <div class="vl" style="margin-top:10px"><strong>Cross-link:</strong> Groth16 and the original KZG-based PLONK shown here rely on pairing-based assumptions. Other PLONK-style variants depend on their choice of commitment scheme. For a hash-based design, see STARK Tower.</div>
             <a class="resource-link" href="https://systemslibrarian.github.io/crypto-lab-stark-tower/" target="_blank" rel="noopener noreferrer">STARK Tower (post-quantum alternative)</a>
           </div>
         </div>

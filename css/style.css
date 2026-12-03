@@ -134,6 +134,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 .resource-link:focus-visible,
+.quiz-explain:focus-visible,
 .card:focus-visible {
   outline: 3px solid var(--acc2);
   outline-offset: 3px;
