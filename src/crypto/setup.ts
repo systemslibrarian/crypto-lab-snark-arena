@@ -9,8 +9,9 @@
 //   • scalar field F_r where the exponents (τ, polynomials) live, r = 17
 //   • a cyclic group of order r, elements written g^a, encoded as g^a mod P
 //   • base P = 103, generator g = 64 (order exactly 17 in F_103*)
-// The numbers are toy-sized so you can verify every step; real systems use the
-// same construction on 254-bit elliptic curves where discrete log is infeasible.
+// The numbers are toy-sized so you can verify each step. A production pairing
+// system chooses parameters for its target security level in both the curve
+// groups and the pairing target group.
 
 import { Field, polyEval, polyDivLinear, type Poly } from './field';
 
