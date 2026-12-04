@@ -144,7 +144,7 @@
       </div>
       <aside class="cl-hero-why" aria-label="Why it matters">
         <span class="cl-hero-why-label">WHY IT MATTERS</span>
-        <p class="cl-hero-why-text">SNARKs secure Zcash, zkEVM rollups, and private identity — billions of dollars of value ride on soundness. If a ceremony's secret τ is ever leaked, anyone can mint proofs of false statements and the whole system silently breaks.</p>
+        <p class="cl-hero-why-text">SNARKs secure Zcash, zkEVM rollups, and private identity — billions of dollars of value ride on soundness. Leaking sensitive setup material can undermine soundness for circuits that depend on it. Which secrets matter depends on the proof system.</p>
       </aside>
     </header>
 
@@ -182,9 +182,9 @@
           <p><strong>SNARK</strong> means Succinct Non-interactive ARgument of Knowledge.</p>
           <p><strong>Succinct:</strong> proof is small (often hundreds of bytes) regardless of computation size.</p>
           <p><strong>Non-interactive:</strong> prover sends one message; no back-and-forth transcript.</p>
-          <p><strong>Argument of Knowledge:</strong> verifier is convinced prover knows a witness satisfying the circuit.</p>
+          <p><strong>Argument of knowledge:</strong> the security definition requires that a valid witness could be extracted from an efficient prover that produces accepting proofs with non-negligible probability. The ordinary verifier checks the proof without extracting the witness.</p>
           <p><strong>Completeness:</strong> honest prover with valid witness is accepted.</p>
-          <p><strong>Soundness:</strong> cheating prover without witness is rejected except negligible probability.</p>
+          <p><strong>Computational soundness:</strong> an efficient cheating prover can convince the verifier of a false statement only with negligible probability. A false statement has no valid witness. A true statement has a valid witness, but that alone says nothing about whether a particular prover knows it. <a href="https://doi.org/10.1007/978-3-662-49896-5_11">Groth (2016), §2.2, Definitions 1–2</a> distinguishes these guarantees.</p>
           <p><strong>Zero-knowledge:</strong> the proof reveals no additional witness information beyond what the public statement already implies. A public statement can itself identify a small witness.</p>
           <p>A circuit is an arithmetic constraint system over a finite field. The classic teaching example proves knowledge of <span class="mono-inline">x</span> such that <span class="mono-inline">x³ + x + 5 = 35</span>. It compiles to three rank-1 constraints over the field, with witness wires <span class="mono-inline">v1 = x·x</span> and <span class="mono-inline">v2 = v1·x</span>.</p>
         </div>
@@ -588,8 +588,8 @@
         <div class="ex-row"><span class="ex-num">REFERENCE</span><span class="badge badge-real">Glossary</span></div>
         <h2 class="ex-title" id="glossary-title">Glossary of Terms</h2>
         <dl class="glossary">
-          <div class="gl-item"><dt>Witness</dt><dd>The secret input the prover knows (here, <span class="mono-inline">x</span>). A valid witness makes every constraint hold.</dd></div>
-          <div class="gl-item"><dt>Circuit</dt><dd>A computation expressed as arithmetic constraints over a finite field. The statement to prove.</dd></div>
+          <div class="gl-item"><dt>Witness</dt><dd>Values that make the constraints hold for the public inputs. Here the learner supplies <span class="mono-inline">x</span> and computes the intermediate wires.</dd></div>
+          <div class="gl-item"><dt>Circuit</dt><dd>A computation expressed as arithmetic constraints over a finite field. The public inputs and these constraints determine the statement.</dd></div>
           <div class="gl-item"><dt>R1CS</dt><dd>Rank-1 Constraint System: each constraint has the shape <span class="mono-inline">(A·s)(B·s) = (C·s)</span> — one multiplication per constraint.</dd></div>
           <div class="gl-item"><dt>Finite field <span class="mono-inline">F<sub>p</sub></span></dt><dd>Arithmetic mod a prime <span class="mono-inline">p</span>. All SNARK values live here. Division means multiplying by a modular inverse.</dd></div>
           <div class="gl-item"><dt>Trusted setup / SRS</dt><dd>A Structured Reference String of group elements <span class="mono-inline">g<sup>τⁱ</sup></span> generated once, needed by pairing-based SNARKs.</dd></div>
@@ -597,7 +597,8 @@
           <div class="gl-item"><dt>KZG commitment</dt><dd>A constant-size commitment <span class="mono-inline">g<sup>f(τ)</sup></span> to a polynomial, with succinct opening proofs. The core of PLONK.</dd></div>
           <div class="gl-item"><dt>Pairing</dt><dd>A bilinear map <span class="mono-inline">e(g<sup>a</sup>, g<sup>b</sup>) = e(g,g)<sup>ab</sup></span> that lets a verifier check products "in the exponent" without learning <span class="mono-inline">a</span> or <span class="mono-inline">b</span>.</dd></div>
           <div class="gl-item"><dt>Succinct</dt><dd>A succinct proof stays short as the computation grows, and verification avoids redoing the full computation. Groth16 uses three group elements and a fixed number of pairing terms. Its verifier also processes each public input.</dd></div>
-          <div class="gl-item"><dt>Soundness</dt><dd>A prover without a valid witness is rejected except with negligible probability.</dd></div>
+          <div class="gl-item"><dt>Computational soundness</dt><dd>An efficient prover has only a negligible chance of proving a false statement.</dd></div>
+          <div class="gl-item"><dt>Knowledge soundness</dt><dd>The security definition requires witness extraction from a prover that succeeds sufficiently often. The verifier does not perform the extraction.</dd></div>
         </dl>
       </section>
 

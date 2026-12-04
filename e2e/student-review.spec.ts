@@ -28,3 +28,18 @@ test('student review: the lesson scopes production proofs, setup, and timings', 
   await expect(page.locator('#quiz-q-4')).toContainText('original KZG-based PLONK');
   await scan(page, 'student review at 390px');
 });
+
+test('soundness and knowledge name different guarantees', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./');
+  const definition = page.locator('#exhibit-1');
+  await expect(definition).toContainText('A false statement has no valid witness.');
+  await expect(definition).toContainText('checks the proof without extracting the witness');
+  await expect(definition.getByRole('link', { name: 'Groth (2016), §2.2, Definitions 1–2' }))
+    .toHaveAttribute('href', 'https://doi.org/10.1007/978-3-662-49896-5_11');
+  const glossary = page.locator('#glossary');
+  await expect(glossary).toContainText('proving a false statement');
+  await expect(glossary).toContainText('Knowledge soundness');
+  await expect(glossary).toContainText('The verifier does not perform the extraction.');
+  await scan(page, 'soundness and knowledge definitions at 390px');
+});
