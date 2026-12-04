@@ -42,8 +42,7 @@ function showProofHexes() {
 // NOTE: Exhibits 02 and 03 used to carry "Verify proof" buttons that printed
 // "✓ Verified (simulated verifier path, N ms)" with N = Math.random(). No proof
 // object existed in either panel, so nothing was verified and nothing was timed.
-// Both buttons are gone. The comparison figures those panels quote are now
-// labelled as published benchmark numbers. The featured proof and constraint-
+// The comparison counts bytes in specified proof layouts. The featured proof and constraint-
 // gap panels are the verification affordances: both run snarkjs against real
 // artifacts and print the result that groth16.verify actually returned.
 

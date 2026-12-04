@@ -325,7 +325,7 @@
         <div class="prose">
           <p>Groth16 is a pairing-based SNARK over curves like BN254 and BLS12-381 using QAP-style encodings (Groth, EUROCRYPT 2016).</p>
           <p>Setup has Powers of Tau plus a circuit-specific phase 2 that emits proving key and verification key.</p>
-          <p>Proof has three group elements (A, B, C). Sizes below are <strong>compressed</strong> — one field coordinate plus a sign bit per element. On BN254 this is 128 bytes; on BLS12-381 this is 192 bytes. Uncompressed (both coordinates, which is what snarkjs writes and what the featured live-proof panel reports) BN254 is 256 bytes.</p>
+          <p>A Groth16 proof has two G1 points and one G2 point. With 32-byte BN254 base-field coordinates, these use <strong>256 bytes</strong> in an uncompressed affine encoding. A packed encoding that stores one coordinate and a sign uses 128 bytes. The live panel counts coordinates from the snarkjs object. Its JSON text has a separate, variable length.</p>
         </div>
         <div class="demo-grid">
           <div class="panel">
@@ -341,13 +341,10 @@
           <div class="panel">
             <h3 class="ph">Sample Parameters: x² = 9</h3>
             <div class="pb">
-              <p>Constraint count: 2</p>
-              <p>Proving key size: 42 KB (simulated educational profile)</p>
-              <p>Verification key size: 1.6 KB (simulated educational profile)</p>
-              <p>Proof size: <strong>128 bytes (BN254, compressed)</strong> &mdash; 256 bytes uncompressed</p>
-              <p>Proof bytes (hex, truncated): <span id="groth16-proof-hex" class="hash-box"></span></p>
-              <p>Verification time: <span id="groth16-time">~1.4 ms</span> <span class="muted">(published snarkjs BN254 figure &mdash; not measured in this panel)</span></p>
-              <div class="trust-banner trust-conceptual"><strong>Nothing is computed in this panel.</strong> The proof bytes are random filler for visualization, and the sizes and timing are published snarkjs benchmark figures for a circuit this size. There is no proof object here to verify, so this panel has no Verify button. For a real measurement, use <a href="#exhibit-realproof">Now Prove It For Real</a> &mdash; it generates a genuine BN254 proof and prints whatever <span class="mono-inline">groth16.verify</span> returns.</div>
+              <p>Proof size: <strong>256 bytes (BN254, uncompressed)</strong> in this coordinate count.</p>
+              <p>Illustrative hex: <span id="groth16-proof-hex" class="hash-box"></span></p>
+              <p>This panel does not time verification.</p>
+              <div class="trust-banner trust-conceptual"><strong>Nothing is computed in this panel.</strong> The hex is random filler. Proof size comes from counting group element coordinates. There is no proof object here to verify, so this panel has no Verify button. For a real measurement, use <a href="#exhibit-realproof">Now Prove It For Real</a> &mdash; it generates a genuine BN254 proof and prints whatever <span class="mono-inline">groth16.verify</span> returns.</div>
             </div>
           </div>
         </div>
@@ -373,11 +370,11 @@
       <section class="exhibit" id="exhibit-3" aria-labelledby="ex3-title">
         <div class="ex-row"><span class="ex-num">EXHIBIT 03</span><span class="badge">PLONK concept</span></div>
         <h2 class="ex-title" id="ex3-title">PLONK: Universal Trusted Setup</h2>
-        <p class="objective"><strong>You'll learn:</strong> how one universal setup serves many circuits, trading a few hundred extra proof bytes for deployment freedom.</p>
+        <p class="objective"><strong>You'll learn:</strong> how one universal setup serves circuits within its supported size bound.</p>
         <div class="prose">
           <p>PLONK uses polynomial commitments and a permutation argument in Lagrange form (ePrint 2019/953).</p>
           <p>One universal setup (Powers of Tau) can support many circuits up to a maximum size.</p>
-          <p>Proofs are larger than Groth16 (typically around 400-500 bytes) with still-fast verification.</p>
+          <p>Proof encodings vary. The example counts the BN254 proof argument produced by the snarkjs Solidity exporter.</p>
         </div>
         <div class="demo-grid">
           <div class="panel">
@@ -386,16 +383,16 @@
               <div class="workflow">Powers of Tau (once)</div>
               <div class="workflow">Any circuit under SRS bound</div>
               <div class="workflow">prove → verify</div>
-              <div class="trust-banner trust-conceptual"><strong>Simulated:</strong> Parameters from snarkjs benchmark data.</div>
+              <div class="trust-banner trust-conceptual"><strong>Conceptual:</strong> This diagram shows the setup and proving stages.</div>
             </div>
           </div>
           <div class="panel">
             <h3 class="ph">Sample Parameters: x² = 9</h3>
             <div class="pb">
-              <p>Proof size: <strong>448 bytes</strong></p>
-              <p>Proof bytes (hex, truncated): <span id="plonk-proof-hex" class="hash-box"></span></p>
-              <p>Verification time: <span id="plonk-time">~3.8 ms</span> <span class="muted">(published snarkjs figure &mdash; not measured in this panel)</span></p>
-              <div class="trust-banner trust-conceptual"><strong>Nothing is computed in this panel.</strong> This build ships no PLONK circuit artifacts, so no PLONK proof exists in your browser; the hex is random filler and the figures are published benchmark numbers. The only live proving and verifying on this page is Groth16, in <a href="#exhibit-realproof">Now Prove It For Real</a>.</div>
+              <p>Proof size: <strong>768 bytes (BN254, uncompressed)</strong>. Nine G1 points contribute 18 coordinate words. Six scalar evaluations bring the total to 24 words of 32 bytes each. This counts the proof argument, excluding public inputs, JSON text and ABI framing. <a href="https://github.com/iden3/snarkjs/blob/v0.7.5/src/plonk_exportsoliditycalldata.js">snarkjs v0.7.5 exporter</a>.</p>
+              <p>Illustrative hex: <span id="plonk-proof-hex" class="hash-box"></span></p>
+              <p>This panel does not time verification.</p>
+              <div class="trust-banner trust-conceptual"><strong>Nothing is computed in this panel.</strong> This build ships no PLONK circuit artifacts, so no PLONK proof exists in your browser; the hex is random filler. The only live proving and verifying on this page is Groth16, in <a href="#exhibit-realproof">Now Prove It For Real</a>.</div>
             </div>
           </div>
         </div>
@@ -428,30 +425,28 @@
 
       <!-- ════════════════ EXHIBIT 04 ════════════════ -->
       <section class="exhibit" id="exhibit-4" aria-labelledby="ex4-title">
-        <div class="ex-row"><span class="ex-num">EXHIBIT 04</span><span class="badge badge-real">Head-to-Head</span></div>
-        <h2 class="ex-title" id="ex4-title">Groth16 vs PLONK on the Same Circuit</h2>
-        <p class="objective"><strong>You'll learn:</strong> how to choose between the two — and where each one wins.</p>
+        <div class="ex-row"><span class="ex-num">EXHIBIT 04</span><span class="badge">Format comparison</span></div>
+        <h2 class="ex-title" id="ex4-title">Groth16 and PLONK Proof Formats</h2>
+        <p class="objective"><strong>You'll learn:</strong> how proof formats and setup assumptions differ.</p>
         <div class="demo-grid">
           <div class="panel">
             <h3 class="ph">Groth16: x² = y</h3>
             <div class="pb">
-              <p>Proof bytes: <span id="head-groth16" class="hash-box"></span></p>
-              <p>Proof size: 128 bytes (BN254, compressed)</p>
-              <p>Verification time: 1.5 ms</p>
+              <p>Illustrative hex: <span id="head-groth16" class="hash-box"></span></p>
+              <p>Proof size: 256 bytes (BN254, uncompressed)</p>
               <p>Setup type: per-circuit</p>
             </div>
           </div>
           <div class="panel">
             <h3 class="ph">PLONK: x² = y</h3>
             <div class="pb">
-              <p>Proof bytes: <span id="head-plonk" class="hash-box"></span></p>
-              <p>Proof size: 448 bytes</p>
-              <p>Verification time: 3.9 ms</p>
+              <p>Illustrative hex: <span id="head-plonk" class="hash-box"></span></p>
+              <p>Proof size: 768 bytes (BN254, uncompressed)</p>
               <p>Setup type: universal</p>
             </div>
           </div>
         </div>
-        <div class="trust-banner trust-conceptual"><strong>Simulated:</strong> byte strings are generated for visualization, with size and timing ranges aligned to snarkjs benchmark conventions.</div>
+        <div class="trust-banner trust-conceptual"><strong>Format comparison:</strong> Both sizes count coordinates and scalar words in the proof. The displayed hex is illustrative filler. This panel runs no proving or timing comparison.</div>
         <div class="table-wrap panel" role="region" aria-label="Groth16 vs PLONK comparison table (scrollable)" tabindex="0">
           <h3 class="ph">Comparison Table</h3>
           <div class="pb">
@@ -462,9 +457,8 @@
               </thead>
               <tbody>
                 <tr><th scope="row">Setup type</th><td>Per-circuit</td><td>Universal (once)</td></tr>
-                <tr><th scope="row">Proof size</th><td>128 bytes (BN254, compressed; 256 uncompressed)</td><td>~400-500 bytes</td></tr>
-                <tr><th scope="row">Verification time</th><td>~1-2ms</td><td>~3-5ms</td></tr>
-                <tr><th scope="row">Proving time</th><td>Fast</td><td>Slightly slower</td></tr>
+                <tr><th scope="row">Proof size (BN254, uncompressed)</th><td>256 bytes of affine coordinates</td><td>768 bytes in the snarkjs exporter’s proof argument</td></tr>
+                <tr><th scope="row">Runtime</th><td colspan="2">Depends on the circuit, public inputs and verifier implementation.</td></tr>
                 <tr><th scope="row">Circuit language</th><td>R1CS / circom</td><td>PLONKish / Halo2</td></tr>
                 <tr><th scope="row">Trusted setup risk</th><td>Circuit-specific</td><td>Universal SRS</td></tr>
                 <tr><th scope="row">Recursive SNARKs</th><td>Complex</td><td>Native in Halo2 variants</td></tr>

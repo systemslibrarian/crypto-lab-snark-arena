@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 /**
@@ -293,7 +294,7 @@ test('real proof: the reported size is counted from the proof object and matches
   expect(text).toContain('not the JSON length');
 
   // Exhibit 02 quotes the same uncompressed figure in prose; they must agree.
-  expect(await page.locator('#exhibit-2').innerText()).toContain(`${bytes} bytes uncompressed`);
+  expect(await page.locator('#exhibit-2').innerText()).toContain(`${bytes} bytes (BN254, uncompressed)`);
 });
 
 test('real proof: groth16.verify returns true for the honest proof', async ({ page }) => {
@@ -685,17 +686,21 @@ test('quoted proof sizes agree across Exhibits 02, 03, 04 and the comparison tab
 
   const groth = numAfter(ex2, 'Proof size:');
   const plonk = numAfter(ex3, 'Proof size:');
-  expect(groth).toBe(128); // BN254, compressed
-  expect(plonk).toBe(448);
-  expect(groth, 'the headline trade-off').toBeLessThan(plonk);
+  expect(groth).toBe((2 + 4 + 2) * 32);
+  expect(plonk).toBe((9 * 2 + 6) * 32);
+  expect(ex3).toContain('excluding public inputs, JSON text and ABI framing');
+  expect(groth, 'the headline format difference').toBeLessThan(plonk);
 
-  expect(ex4).toContain(`${groth} bytes (BN254, compressed)`);
-  expect(ex4).toContain(`${plonk} bytes`);
-  // The comparison table's PLONK range must bracket the figure quoted above it.
-  const range = /~(\d+)-(\d+) bytes/.exec(ex4)!;
-  expect(plonk).toBeGreaterThanOrEqual(Number(range[1]));
-  expect(plonk).toBeLessThanOrEqual(Number(range[2]));
+  expect(ex4).toContain(`${groth} bytes (BN254, uncompressed)`);
+  expect(ex4).toContain(`${plonk} bytes (BN254, uncompressed)`);
+  expect(ex4).toContain('runs no proving or timing comparison');
+  await expect(page.getByRole('link', { name: 'snarkjs v0.7.5 exporter' }))
+    .toHaveAttribute('href', /v0\.7\.5\/src\/plonk_exportsoliditycalldata\.js$/);
   expect(ex4, 'neither system is post-quantum').toContain('No (pairing-based)');
+  const scan = await new AxeBuilder({ page }).include('#exhibit-2').include('#exhibit-3').include('#exhibit-4')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
+
 });
 
 test("the Sapling constraint counts are Zcash's own, and the two places quoting them agree", async ({ page }) => {
@@ -766,7 +771,7 @@ test('the simulated panels declare that they compute nothing, and carry no verif
   expect(plonk).toBe(await page.locator('#head-plonk').innerText());
   expect(groth).toMatch(/^[0-9a-f]{32}\.\.\.[0-9a-f]{32}$/);
   expect(plonk).toMatch(/^[0-9a-f]{48}\.\.\.[0-9a-f]{48}$/);
-  expect(plonk.length, 'the filler widths mirror 448 > 128').toBeGreaterThan(groth.length);
+  expect(plonk.length, 'the illustrative excerpts have different widths').toBeGreaterThan(groth.length);
 });
 
 // ════════════ Self-check quiz ════════════
