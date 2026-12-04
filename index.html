@@ -241,10 +241,11 @@
           <div class="pb">
             <div class="play-control">
               <label for="rp-x" class="play-label">Private input witness <span class="mono-inline">x</span> =</label>
-              <input type="range" id="rp-x" min="0" max="20" step="1" value="3" />
+              <input type="range" id="rp-x" min="0" max="20" step="1" value="3" aria-describedby="rp-range-scope" />
               <output id="rp-x-val" class="play-xval" for="rp-x">3</output>
             </div>
-            <p class="hint">Pick a private circuit input <span class="mono-inline">x</span>. The prover computes <span class="mono-inline">out = x³ + x + 5</span> and proves knowledge of an input producing it. Here the public output identifies x over the slider range 0–20: all 21 outputs are distinct, and out = 35 identifies x = 3. This teaches proof mechanics, not witness confidentiality. Zero knowledge cannot hide information already implied by the public statement. First proof loads the ~0.7 MB snarkjs library.</p>
+            <p class="hint">Pick a private circuit input <span class="mono-inline">x</span>. The prover computes <span class="mono-inline">out = x³ + x + 5</span> and proves knowledge of an input producing it. Here the public output identifies x over the slider range 0–20: all 21 slider outputs are distinct, and out = 35 corresponds to x = 3. First proof loads the ~0.7 MB snarkjs library.</p>
+            <p class="hint" id="rp-range-scope">The slider limits your choice. The circuit checks the cubic equation over the BN254 scalar field and has no constraint for the range 0–20. For example, out = 5 comes from x = 0 in the slider, and also from the field elements satisfying x² = −1. A verifier that knows the input was in the slider range can infer its value. Zero knowledge cannot hide information already implied by that statement.</p>
             <div class="controls">
               <button class="bp" id="rp-prove" type="button">Generate real proof</button>
               <button class="bp" id="rp-verify" type="button">Verify</button>

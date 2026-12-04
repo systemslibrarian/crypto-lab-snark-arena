@@ -8,7 +8,9 @@ for (const width of [1280, 380, 320]) {
     await page.goto('.');
     await expect(page.locator('#rp-x')).toHaveAttribute('min', '0');
     await expect(page.locator('#rp-x')).toHaveAttribute('max', '20');
-    await expect(page.locator('#realproof .hint')).toContainText('public output identifies x');
+    await expect(page.locator('#realproof .hint').filter({ hasText: 'public output identifies x' })).toBeVisible();
+    await expect(page.locator('#rp-range-scope')).toContainText('has no constraint for the range 0–20');
+    await expect(page.locator('#rp-range-scope')).toContainText('out = 5 comes from x = 0');
     await expect(page.locator('#play-verdict')).toContainText('public statement already identifies x');
     const generate = page.locator('#rp-prove');
     await generate.focus();
@@ -36,6 +38,13 @@ for (const width of [1280, 380, 320]) {
     await expect(page.locator('#rp-verify')).toBeDisabled();
     await expect(page.locator('#rp-tamper')).toBeDisabled();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    if (width === 380) {
+      await page.locator('#rp-x').fill('0');
+      await generate.click();
+      await expect(out).toContainText('out = 5', { timeout: 90_000 });
+      await page.locator('#rp-verify').click();
+      await expect(out).toContainText('groth16.verify → true', { timeout: 60_000 });
+    }
   });
 }
 
