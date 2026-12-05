@@ -463,7 +463,7 @@
                 <tr><th scope="row">Trusted setup risk</th><td>Circuit-specific</td><td>Universal SRS</td></tr>
                 <tr><th scope="row">Recursive SNARKs</th><td>Complex</td><td>Native in Halo2 variants</td></tr>
                 <tr><th scope="row">Post-quantum safe</th><td>No (pairing-based)</td><td>No (pairing-based)</td></tr>
-                <tr><th scope="row">Used in</th><td>Zcash, Semaphore</td><td>Aztec; Polygon zkEVM (2023–2026, wound down)</td></tr>
+                <tr><th scope="row">Used in</th><td>Zcash Sapling, Semaphore</td><td>Aztec; Polygon zkEVM (2023–2026, wound down)</td></tr>
               </tbody>
             </table>
           </div>
@@ -551,9 +551,9 @@
         <p class="objective"><strong>You'll learn:</strong> where these proving systems run today — one of them, Polygon zkEVM, has since been wound down — and what statement each one proves.</p>
         <div class="cards-4">
           <article class="card">
-            <h3 class="card-title">A. Zcash Shielded Transactions (Groth16)</h3>
-            <p class="card-desc">Every shielded transaction proves: "I know a spending key and note commitment that authorizes spending this amount" without revealing either.</p>
-            <p class="hint">Circuits: Sapling <strong>Spend, 98,777 constraints</strong>; Output, <strong>7,827</strong> — the counts Zcash's own circuit tests assert (<a href="https://github.com/zcash/sapling-crypto/blob/main/src/circuit.rs" target="_blank" rel="noopener noreferrer">zcash/sapling-crypto</a>, <span class="mono-inline">src/circuit.rs</span>). Proof: 192 bytes (BLS12-381), generated in ~2–3 seconds on mobile. Verification: ~10 ms on a full node. Same circuit since 2018 Sapling upgrade.</p>
+            <h3 class="card-title">A. Zcash Sapling (Groth16)</h3>
+            <p class="card-desc">Sapling uses Groth16 proofs for Spend and Output descriptions. Orchard uses Halo 2 for Action descriptions. See the <a href="https://zips.z.cash/protocol/protocol.pdf#page=112">Zcash protocol specification, §§5.4.10.2–5.4.10.3</a>.</p>
+            <p class="hint">Circuits: Sapling <strong>Spend, 98,777 constraints</strong>; Output, <strong>7,827</strong> — the counts Zcash's own circuit tests assert (<a href="https://github.com/zcash/sapling-crypto/blob/main/src/circuit.rs" target="_blank" rel="noopener noreferrer">zcash/sapling-crypto</a>, <span class="mono-inline">src/circuit.rs</span>). The specified BLS12-381 Groth16 proof encoding is 192 bytes per proof. Timing depends on the implementation and hardware.</p>
           </article>
           <article class="card">
             <h3 class="card-title">B. Polygon zkEVM (PLONK/FFLONK) — wound down 2026</h3>
@@ -561,9 +561,9 @@
             <p class="hint">Circuit: millions of constraints for EVM opcode coverage. FFLONK (Fast PLONK variant): ~800 byte proofs, ~200 ms verification on-chain.</p>
           </article>
           <article class="card">
-            <h3 class="card-title">C. WorldID / Semaphore (Groth16)</h3>
-            <p class="card-desc">Proves: "I am a unique human who has not already voted in this poll" without revealing which human. Uses Groth16 with the Semaphore ceremony.</p>
-            <p class="hint">Enables anonymous, sybil-resistant voting and credential systems.</p>
+            <h3 class="card-title">C. Anonymous membership and voting</h3>
+            <p class="card-desc"><a href="https://docs.semaphore.pse.dev/technical-reference/circuits">Semaphore</a> proves anonymous membership in a particular group and produces a nullifier for that identity and scope. The application can store the nullifier to reject a repeat submission in that scope.</p>
+            <p class="hint">One vote per person additionally depends on how the group admits members. <a href="https://worldcoin.github.io/world-id-protocol/world-id-4-specs/">World ID 4.0</a> likewise distinguishes uniqueness per account from the assurances of the chosen credential.</p>
           </article>
           <article class="card">
             <h3 class="card-title">D. zkLogin (Sui Network, Groth16)</h3>
@@ -574,7 +574,7 @@
         <div class="vl">
           <strong>Why this matters:</strong> SNARKs are deployed infrastructure for privacy, identity, and scaling, not only research artifacts.
         </div>
-        <div class="takeaway"><span class="takeaway-tag">Key takeaway</span> Every deployment is one sentence — "I know X without revealing X" — compiled to a circuit and proven succinctly.</div>
+        <div class="takeaway"><span class="takeaway-tag">Key takeaway</span> Read each circuit’s actual statement and public inputs. A proof establishes the checked relation under its assumptions. Application policy supplies any separate eligibility or uniqueness guarantees.</div>
       </section>
 
       <!-- ════════════════ GLOSSARY ════════════════ -->

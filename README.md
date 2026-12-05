@@ -10,7 +10,7 @@ SNARK Arena runs genuine Groth16 proving and verification (Groth, EUROCRYPT 2016
 
 ## When to Use It
 
-- ✅ Groth16: stable circuits where compact proofs and low verification cost matter, such as Zcash and Semaphore-style deployments.
+- ✅ Groth16: stable circuits where compact proofs and low verification cost matter, such as Zcash Sapling and Semaphore-style deployments.
 - ✅ PLONK: circuits that evolve or where avoiding a new per-circuit ceremony is important, such as Aztec-style workflows and, until its 2026 wind-down, Polygon zkEVM.
 - ✅ Halo2 (PLONK variant): when recursive proof composition or no trusted setup is needed — but "no trusted setup" is a property of the IPA backend that upstream (Zcash) halo2 uses, not of halo2 as such. The PSE fork swaps IPA for KZG for cheaper L1 verification, and KZG needs a ceremony.
 - ❌ Groth16 and original KZG-based PLONK rely on pairing-based assumptions. Assess other PLONK-style variants by their commitment backend. Hash-based STARKs are a separate option when post-quantum resistance is required.
@@ -35,9 +35,9 @@ Six numbered exhibits, a focused constraint-gap case study, a glossary, and a se
 
 ## Real-World Usage
 
-- **Zcash** — Groth16 proofs authorize shielded transactions without revealing sender, receiver, or amount.
+- **Zcash** — Sapling uses Groth16 for Spend and Output proofs. Orchard uses Halo 2 for Action proofs. See the [Zcash protocol specification, §§5.4.10.2–5.4.10.3](https://zips.z.cash/protocol/protocol.pdf#page=112).
 - **zkEVM rollups** — Aztec uses PLONK-family systems to prove correct execution off-chain, as did Polygon zkEVM (mainnet beta launched 27 March 2023; Polygon announced on 11 June 2025 that it would be deprecated in 2026, and its sequencer was sunset on 3 July 2026).
-- **Identity / anti-Sybil** — WorldID and Semaphore use Groth16 proofs for private set membership and one-person-one-action guarantees.
+- **Anonymous membership** — [Semaphore](https://docs.semaphore.pse.dev/technical-reference/circuits) checks group membership and derives a scoped nullifier. The application checks for duplicate nullifiers. One identity per person depends on admission or credential checks. [World ID 4.0](https://worldcoin.github.io/world-id-protocol/world-id-4-specs/) distinguishes account uniqueness from the assurances of a credential.
 - **zkLogin** — proves a valid OAuth login without revealing identity, using a SNARK over the JWT.
 - **General zk-rollups** — succinct proofs let a chain check a batch without re-executing each transaction. Proof format and verification cost depend on the proving system and public inputs.
 
