@@ -4,7 +4,7 @@
 // local setup with unverified original ceremony provenance. Every file is static, served
 // from /zk/ — which is exactly why this works on GitHub Pages with no backend.
 
-import { artifactUrl, loadSnarkjs } from './snarkjs';
+import { artifactUrl, fetchVerificationKey, loadSnarkjs } from './snarkjs';
 
 const WASM = artifactUrl('cubic.wasm');
 const ZKEY = artifactUrl('cubic_final.zkey');
@@ -115,7 +115,7 @@ export function initRealProof(): void {
     } catch (err) {
       if (requestVersion !== evidenceVersion) return;
       out.className = 'calc-box cb-bad';
-      out.innerHTML = `<div class="calc-line">Proving failed: ${String(err)}. If you are offline, the snarkjs library or artifacts could not load; the transparent-math panels still work.</div>`;
+      out.innerHTML = `<div class="calc-line">Proving failed: ${String(err)}. To recover from a connection problem, try Generate Proof again when the files are available.</div>`;
     } finally {
       proveBtn.removeAttribute('aria-busy');
       proveBtn.removeAttribute('aria-disabled');
@@ -123,7 +123,7 @@ export function initRealProof(): void {
   });
 
   async function ensureVkey(): Promise<any> {
-    if (!vkey) vkey = await (await fetch(VKEY_URL)).json();
+    vkey ??= await fetchVerificationKey(VKEY_URL);
     return vkey;
   }
 

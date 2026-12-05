@@ -5,7 +5,7 @@ import {
   isBit,
   xorPolynomial,
 } from '../crypto/constraint-gap';
-import { artifactUrl, loadSnarkjs } from './snarkjs';
+import { artifactUrl, fetchVerificationKey, loadSnarkjs } from './snarkjs';
 
 const WEAK_WASM = artifactUrl('xor_weak.wasm');
 const WEAK_ZKEY = artifactUrl('xor_weak_final.zkey');
@@ -21,12 +21,6 @@ interface ProofState {
 
 let weakVerificationKey: any = null;
 let repairedVerificationKey: any = null;
-
-async function fetchVerificationKey(url: string): Promise<any> {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`verification-key request failed (${response.status})`);
-  return response.json();
-}
 
 async function getWeakVerificationKey(): Promise<any> {
   weakVerificationKey ??= await fetchVerificationKey(WEAK_VKEY);
