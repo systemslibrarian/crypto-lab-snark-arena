@@ -103,12 +103,12 @@ export function initRealProof(): void {
       }
       last = { proof, publicSignals };
       const proofBytes = uncompressedProofBytes(proof);
-      out.className = 'calc-box cb-ok';
+      out.className = 'calc-box';
       out.innerHTML = `
-        <div class="calc-line"><strong>Proof generated in ${ms} ms</strong> — a genuine Groth16 proof on BN254.</div>
-        <div class="calc-line">Public output the proof commits to: <strong>out = ${publicSignals[0]}</strong> &nbsp;<span class="muted">(this public output identifies x in the slider range 0–20)</span></div>
+        <div class="calc-line"><strong>Proof generated in ${ms} ms</strong> — a Groth16 proof on BN254. Verification pending.</div>
+        <div class="calc-line">Public output supplied for verification: <strong>out = ${publicSignals[0]}</strong> &nbsp;<span class="muted">(this public output identifies x in the slider range 0–20)</span></div>
         <div class="calc-line">x is a private circuit input, not an additional public signal. This example shows proof mechanics; it does not keep that small witness confidential.</div>
-        <div class="calc-line">Proof size: <strong>${proofBytes} bytes</strong> &mdash; counted from the proof object above (${proofBytes / FIELD_ELEMENT_BYTES} BN254 base-field coordinates &times; ${FIELD_ELEMENT_BYTES} B, uncompressed affine encoding). This is the binary coordinate size, not the JSON length.</div>
+        <div class="calc-line">Proof size: <strong>${proofBytes} bytes</strong> &mdash; counted from the proof object shown below (${proofBytes / FIELD_ELEMENT_BYTES} BN254 base-field coordinates &times; ${FIELD_ELEMENT_BYTES} B, uncompressed affine encoding). This is the binary coordinate size, not the JSON length.</div>
         <div class="rp-proof"><div class="muted">proof.A (G1):</div>${fmtPt(proof.pi_a)}<div class="muted">proof.B (G2):</div>${fmtPt(proof.pi_b)}<div class="muted">proof.C (G1):</div>${fmtPt(proof.pi_c)}</div>
         <div class="calc-line">Now verify it against the verification key — or tamper with the public output and watch it fail.</div>`;
       lockVerify(false);

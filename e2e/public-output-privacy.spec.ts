@@ -17,6 +17,8 @@ for (const width of [1280, 380, 320]) {
     await page.keyboard.press('Enter');
     const out = page.locator('#rp-out');
     await expect(out).toContainText('Proof generated in', { timeout: 90_000 });
+    await expect(out).toContainText('Verification pending');
+    await expect(out).not.toHaveClass(/cb-ok/);
     await expect(out).toContainText('out = 35');
     await expect(out).toContainText('public output identifies x');
     await expect(out).not.toContainText('x stays secret');
@@ -25,6 +27,7 @@ for (const width of [1280, 380, 320]) {
     await expect(page.locator('#rp-verify')).toBeFocused();
     await page.locator('#rp-verify').click();
     await expect(out).toContainText('groth16.verify → true', { timeout: 60_000 });
+    await expect(out).toHaveClass(/cb-ok/);
     await expect(out).toContainText('public output still identifies x');
     if (width === 380) {
       const scan = await new AxeBuilder({ page }).include('#realproof').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
