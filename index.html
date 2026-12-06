@@ -487,12 +487,12 @@
       <section class="exhibit" id="exhibit-5" aria-labelledby="ex5-title">
         <div class="ex-row"><span class="ex-num">EXHIBIT 05</span><span class="badge badge-real">Trusted Setup Security</span></div>
         <h2 class="ex-title" id="ex5-title">Trusted Setup Problem in Depth</h2>
-        <p class="objective"><strong>You'll learn:</strong> what "toxic waste" really is, why one honest participant saves the whole ceremony, and — with live numbers — exactly how a leaked secret forges a proof for a false statement.</p>
+        <p class="objective"><strong>You'll learn:</strong> why setup secrets must stay hidden, what the one-honest-participant assumption means, and what ceremony evidence can establish.</p>
         <div class="prose">
-          <p>Toxic waste is the secret setup exponent <span class="mono-inline">τ</span>. If retained, forged proofs for false statements become possible and soundness collapses.</p>
+          <p>“Toxic waste” refers to secret setup values whose disclosure can undermine soundness. The toy powers-of-tau model follows one such value, the exponent <span class="mono-inline">τ</span>.</p>
           <p>Verification keys cannot detect forgeries made by a party holding toxic waste. This is a catastrophic failure mode.</p>
-          <p>MPC ceremonies chain contributions from many participants; the combined secret is their <em>product</em> <span class="mono-inline">τ = τ₁·τ₂·…·τₙ</span>, so security holds if at least one honest participant deletes their factor.</p>
-          <p>Groth16 compromise is circuit-scoped to the affected phase-2 setup, while universal setup compromise can affect all circuits using that SRS.</p>
+          <p>In the toy model, the combined exponent is the <em>product</em> <span class="mono-inline">τ = τ₁·τ₂·…·τₙ</span>. In a real multiparty setup, the protection also depends on checking the update chain and having at least one honest contributor who erases their secret in each required phase.</p>
+          <p>In a two-phase Groth16 setup, phase 1 can supply shared parameters to multiple circuits. Phase 2 specializes the parameters to one circuit. The scope of a compromise depends on the affected phase and which circuits use it. See the <a href="https://zfnd.org/conclusion-of-the-powers-of-tau-ceremony/">Zcash Foundation’s Powers of Tau report</a> for an example.</p>
         </div>
 
         <!-- Real ceremony with running product (built by src/ui/ceremony.ts) -->

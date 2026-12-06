@@ -119,7 +119,7 @@ function bindLegacyCeremony() {
   grothRun?.addEventListener('click', () => {
     // Draw a real contribution and an independent honesty coin for each
     // participant, then let runCeremony() decide the outcome. Every run of five
-    // dishonest participants (1 in 32) genuinely reports a compromised ceremony,
+    // dishonest participants (1 in 1024) reports the compromised toy scenario,
     // which is what makes "at least one honest participant" a claim and not a
     // decoration.
     const contributions = grothNodes.map(() => 1 + Math.floor(Math.random() * (SCALAR_R - 1)));

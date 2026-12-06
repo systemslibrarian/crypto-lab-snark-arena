@@ -1,6 +1,22 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
+test('the setup lesson distinguishes shared and circuit-specific phases', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./');
+  const setup = page.locator('#exhibit-5 .prose');
+  await expect(setup).toContainText('checking the update chain');
+  await expect(setup).toContainText('each required phase');
+  await expect(setup).toContainText('phase 1 can supply shared parameters to multiple circuits');
+  await expect(setup).toContainText('Phase 2 specializes the parameters to one circuit');
+  await expect(setup.getByRole('link', { name: /Powers of Tau report/ })).toHaveAttribute(
+    'href', 'https://zfnd.org/conclusion-of-the-powers-of-tau-ceremony/',
+  );
+  const { violations } = await new AxeBuilder({ page }).include('#exhibit-5 .prose')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(violations).toEqual([]);
+});
+
 test('deployment cards separate proof statements from application policy', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 850 });
   await page.goto('./#exhibit-6');
