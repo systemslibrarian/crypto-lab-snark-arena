@@ -61,3 +61,22 @@ test('deployment cards distinguish a verifier payload from timing and a public p
   await expect(login).not.toContainText('~2 seconds');
   await scan(page, 'deployment cards at 390px');
 });
+
+test('setup descriptions distinguish one simulated phase from reusable and circuit-specific parameters', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => { Math.random = () => 0.25; });
+  await page.goto('./');
+  const ceremony = page.locator('#groth16-chain-status');
+  await expect(ceremony).toContainText('This simulation shows one setup phase.');
+  await expect(ceremony).toContainText('in each required phase');
+  await page.getByRole('button', { name: 'Run ceremony simulation' }).press('Enter');
+  await expect(ceremony).toContainText('5 of 5 participants');
+  await expect(ceremony).toContainText('this simulated phase meets the one-honest-participant assumption');
+  const plonk = page.locator('#exhibit-3');
+  await expect(plonk).toContainText('Original PLONK can reuse verified universal parameters for circuits within the supported degree bound.');
+  await expect(plonk).toContainText('The reusable parameters themselves still require a trusted setup.');
+  await expect(page.locator('#glossary')).toContainText('Groth16 also uses circuit-specific parameters.');
+  await expect(page.locator('#exhibit-1')).toContainText('other proof formats may grow slowly with the computation');
+  await scan(page, 'setup phases and parameter scope at 390px');
+});

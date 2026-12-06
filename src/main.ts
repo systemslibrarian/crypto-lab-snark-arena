@@ -136,7 +136,7 @@ function bindLegacyCeremony() {
       if (!grothStatus) return;
       const honest = report.steps.filter((s) => s.deleted).length;
       grothStatus.textContent = report.secure
-        ? `Assumption satisfied: ${honest} of ${report.steps.length} participants were marked as deleting their toxic waste. If at least one mark reflects an honest contribution and real erasure, the one-honest-participant model protects the setup. This animation does not verify erasure or certify ceremony safety.`
+        ? `Assumption satisfied: ${honest} of ${report.steps.length} participants were marked as deleting their toxic waste. If at least one mark reflects an honest contribution and real erasure, this simulated phase meets the one-honest-participant assumption. A two-phase Groth16 setup needs that assurance in each required phase. The animation cannot verify erasure.`
         : `Compromised: all ${report.steps.length} participants kept their factor, so colluding they can reconstruct τ = ${report.finalTau}. Soundness is broken — run it again.`;
     });
   });

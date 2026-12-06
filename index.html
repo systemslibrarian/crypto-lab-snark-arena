@@ -180,7 +180,7 @@
         <p class="objective"><strong>You'll learn:</strong> what the letters S-N-A-R-K mean, and what an arithmetic circuit and a witness actually <em>are</em> — by driving one yourself below.</p>
         <div class="prose">
           <p><strong>SNARK</strong> means Succinct Non-interactive ARgument of Knowledge.</p>
-          <p><strong>Succinct:</strong> proof is small (often hundreds of bytes) regardless of computation size.</p>
+          <p><strong>Succinct:</strong> the proof and verification work stay small relative to the computation. Groth16 has a fixed group-element count, while other proof formats may grow slowly with the computation.</p>
           <p><strong>Non-interactive:</strong> prover sends one message; no back-and-forth transcript.</p>
           <p><strong>Argument of knowledge:</strong> the security definition requires that a valid witness could be extracted from an efficient prover that produces accepting proofs with non-negligible probability. The ordinary verifier checks the proof without extracting the witness.</p>
           <p><strong>Completeness:</strong> honest prover with valid witness is accepted.</p>
@@ -355,8 +355,8 @@
             <div class="controls">
               <button class="bs" id="groth16-chain-run">Run ceremony simulation</button>
             </div>
-            <p id="groth16-chain-status" class="hint" role="status" aria-live="polite">The security model requires at least one honest contribution followed by real secret erasure; this animation cannot verify either event.</p>
-            <div class="vl" style="margin-top:10px"><strong>One honest participant assumption:</strong> if even one participant contributes honestly and really deletes their randomness, no real-world participant can retroactively extract that contribution from a final SRS in a suitably large group. A drawn state is a scenario, not ceremony evidence. <a href="#exhibit-5">See the toy math and its limits in Exhibit 05 ↓</a></div>
+            <p id="groth16-chain-status" class="hint" role="status" aria-live="polite">This simulation shows one setup phase. A real two-phase Groth16 setup needs an honest contribution and secret erasure in each required phase.</p>
+            <div class="vl" style="margin-top:10px"><strong>One honest participant assumption:</strong> for each required phase, verify the update chain and rely on at least one honest contributor who erased their secret. The contributors can differ between phases. The animation shows one phase and cannot establish those conditions for a real setup. <a href="#exhibit-5">See the toy math and its limits in Exhibit 05 ↓</a></div>
             <p class="hint">Examples: Zcash&rsquo;s two-phase ceremony — Powers of Tau (phase 1, 87 contributions, Nov 2017&ndash;Apr 2018) followed by the Sapling MPC (phase 2, over 90 contributions, May&ndash;Aug 2018); Hermez (214 participants, 2021); Semaphore (open participation, thousands of contributors).</p>
           </div>
         </div>
@@ -405,7 +405,7 @@
               <div class="srs-card">Circuit C → same universal SRS</div>
             </div>
             <p class="hint">SRS size is linear in the constraint bound — one fixed group-element budget per supported constraint — so the examples scale with it: 2¹⁴ constraints ≈ <strong>19 MB</strong>, 2²¹ constraints ≈ <strong>2.4 GB</strong>. (Measured on snarkjs's published prepared Powers-of-Tau files, <span class="mono-inline">powersOfTau28_hez_final_14/21.ptau</span>: 18,957,464 and 2,416,002,200 bytes — a factor of 127, for a 2⁷ rise in the bound, at about 1.1 KB per constraint.)</p>
-            <div class="vl" style="margin-top:10px"><strong>Contrast with Groth16:</strong> Groth16 requires a new phase-2 ceremony for every circuit. PLONK reuses the same universal SRS — write your circuit today, no ceremony needed.</div>
+            <div class="vl" style="margin-top:10px"><strong>Contrast with Groth16:</strong> Groth16 can share phase 1, with phase 2 specific to each circuit. Original PLONK can reuse verified universal parameters for circuits within the supported degree bound. The reusable parameters themselves still require a trusted setup.</div>
           </div>
         </div>
         <div class="panel">
@@ -586,7 +586,7 @@
           <div class="gl-item"><dt>Circuit</dt><dd>A computation expressed as arithmetic constraints over a finite field. The public inputs and these constraints determine the statement.</dd></div>
           <div class="gl-item"><dt>R1CS</dt><dd>Rank-1 Constraint System: each constraint has the shape <span class="mono-inline">(A·s)(B·s) = (C·s)</span> — one multiplication per constraint.</dd></div>
           <div class="gl-item"><dt>Finite field <span class="mono-inline">F<sub>p</sub></span></dt><dd>Arithmetic mod a prime <span class="mono-inline">p</span>. All SNARK values live here. Division means multiplying by a modular inverse.</dd></div>
-          <div class="gl-item"><dt>Trusted setup / SRS</dt><dd>A Structured Reference String of group elements <span class="mono-inline">g<sup>τⁱ</sup></span> generated once, needed by pairing-based SNARKs.</dd></div>
+          <div class="gl-item"><dt>Trusted setup / SRS</dt><dd>Public parameters used by a proof system. Original PLONK can reuse its powers-of-tau parameters within their degree bound. Groth16 also uses circuit-specific parameters. In a trusted setup, any secret setup material must be protected and erased.</dd></div>
           <div class="gl-item"><dt>Toxic waste (<span class="mono-inline">τ</span>)</dt><dd>The secret exponent behind the SRS. Must be destroyed; whoever keeps it can forge proofs.</dd></div>
           <div class="gl-item"><dt>KZG commitment</dt><dd>A constant-size commitment <span class="mono-inline">g<sup>f(τ)</sup></span> to a polynomial, with succinct opening proofs. The core of PLONK.</dd></div>
           <div class="gl-item"><dt>Pairing</dt><dd>A bilinear map <span class="mono-inline">e(g<sup>a</sup>, g<sup>b</sup>) = e(g,g)<sup>ab</sup></span> that lets a verifier check products "in the exponent" without learning <span class="mono-inline">a</span> or <span class="mono-inline">b</span>.</dd></div>
