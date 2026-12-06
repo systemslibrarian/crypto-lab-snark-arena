@@ -43,3 +43,21 @@ test('soundness and knowledge name different guarantees', async ({ page }) => {
   await expect(glossary).toContainText('The verifier does not perform the extraction.');
   await scan(page, 'soundness and knowledge definitions at 390px');
 });
+
+test('deployment cards distinguish a verifier payload from timing and a public proof from its prover', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./');
+  const deployments = page.locator('#exhibit-6');
+  const polygon = deployments.locator('article').filter({ hasText: 'Polygon zkEVM' });
+  await expect(polygon).toContainText('768 bytes for the proof words');
+  await expect(polygon).toContainText('Public signals and transaction framing are separate');
+  await expect(polygon.getByRole('link', { name: 'rollup verifier interface' })).toHaveAttribute(
+    'href', /github\.com\/agglayer\/agglayer-contracts\/blob\/main\/contracts\/interfaces\/IVerifierRollup\.sol/,
+  );
+  const login = deployments.locator('article').filter({ hasText: 'zkLogin' });
+  await expect(login).toContainText('the JWT is kept off-chain');
+  await expect(login).toContainText('a proving service receives the JWT');
+  await expect(login).toContainText('validators check the proof and the ephemeral signature');
+  await expect(login).not.toContainText('~2 seconds');
+  await scan(page, 'deployment cards at 390px');
+});

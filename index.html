@@ -548,7 +548,7 @@
       <section class="exhibit" id="exhibit-6" aria-labelledby="ex6-title">
         <div class="ex-row"><span class="ex-num">EXHIBIT 06</span><span class="badge badge-real">Production Deployments</span></div>
         <h2 class="ex-title" id="ex6-title">SNARK Applications in Production</h2>
-        <p class="objective"><strong>You'll learn:</strong> where these proving systems run today — one of them, Polygon zkEVM, has since been wound down — and what statement each one proves.</p>
+        <p class="objective"><strong>You'll learn:</strong> how deployed applications use proofs and what statement each verifier checks. Polygon zkEVM is a historical example.</p>
         <div class="cards-4">
           <article class="card">
             <h3 class="card-title">A. Zcash Sapling (Groth16)</h3>
@@ -558,7 +558,7 @@
           <article class="card">
             <h3 class="card-title">B. Polygon zkEVM (PLONK/FFLONK) — wound down 2026</h3>
             <p class="card-desc">Historical deployment. It proved correct execution of Ethereum EVM bytecode so that Ethereum mainnet could verify L2 transactions without re-executing them — this is how zkRollups achieve scalability. Mainnet beta launched 27 March 2023; Polygon announced on 11 June 2025 that it would be deprecated in 2026, and its sequencer was sunset on 3 July 2026 (<a href="https://forum.polygon.technology/t/sunsetting-polygon-zkevm-mainnet-beta-in-2026/21020" target="_blank" rel="noopener noreferrer">Polygon forum</a>, <a href="https://polygon.technology/polygon-zkevm" target="_blank" rel="noopener noreferrer">polygon.technology</a>).</p>
-            <p class="hint">Circuit: millions of constraints for EVM opcode coverage. FFLONK (Fast PLONK variant): ~800 byte proofs, ~200 ms verification on-chain.</p>
+            <p class="hint">The published <a href="https://github.com/agglayer/agglayer-contracts/blob/main/contracts/interfaces/IVerifierRollup.sol">rollup verifier interface</a> accepts 24 proof words of 32 bytes each, or 768 bytes for the proof words. Public signals and transaction framing are separate. On-chain execution cost and confirmation time depend on the contract and network.</p>
           </article>
           <article class="card">
             <h3 class="card-title">C. Anonymous membership and voting</h3>
@@ -567,8 +567,8 @@
           </article>
           <article class="card">
             <h3 class="card-title">D. zkLogin (Sui Network, Groth16)</h3>
-            <p class="card-desc">Proves: "I own this OAuth account (Google/Apple)" without revealing which account or its credentials. Enables blockchain accounts controlled by OAuth credentials.</p>
-            <p class="hint">Generates proofs client-side in ~2 seconds.</p>
+            <p class="card-desc"><a href="https://docs.sui.io/sui-stack/zklogin-integration">Sui zkLogin</a> ties a valid provider-signed token to a Sui address and a short-lived signing key. In the documented flow, validators check the proof and the ephemeral signature. The proof is public and the JWT is kept off-chain.</p>
+            <p class="hint">In the documented flow, a proving service receives the JWT and per-user salt as inputs, so the proof’s on-chain privacy does not describe what the service sees.</p>
           </article>
         </div>
         <div class="vl">
