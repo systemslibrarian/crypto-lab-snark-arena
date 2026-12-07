@@ -140,8 +140,8 @@ export function initConstraintGap(): void {
         <div class="calc-line">${phantom ? '<strong>Accepted phantom output:</strong> the proof is genuine and unmodified, but the encoded relation omitted the binary-input condition.' : '<strong>Legitimate assignment:</strong> the intended binary computation and weak relation agree.'}</div>`;
       tamperButton.disabled = false;
 
-      const repairedKey = await getRepairedVerificationKey();
       try {
+        const repairedKey = await getRepairedVerificationKey();
         const repaired = await snarkjs.groth16.fullProve(
           { a: String(a), b: String(b) },
           REPAIRED_WASM,
@@ -193,7 +193,7 @@ export function initConstraintGap(): void {
         } else {
           repairedOut.className = 'calc-box cb-bad';
           repairedOut.dataset.result = 'repaired-backend-error';
-          repairedOut.innerHTML = '<div class="calc-line"><strong>Backend error:</strong> no security conclusion was drawn because this was not the repaired circuit’s expected constraint failure.</div>';
+          repairedOut.innerHTML = '<div class="calc-line"><strong>Repaired check could not finish.</strong> It supplies no security conclusion for this run. The completed weak check remains above. Retry Run both relations when the proof files are available.</div>';
         }
       }
     } catch {
