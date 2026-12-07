@@ -174,7 +174,7 @@ export interface VerifyResult {
 /**
  * Honest disclosure of what this check is — and is not. A real KZG verifier
  * checks  e(C·g^-y, g) = e(π, g^(τ-z))  with a BILINEAR PAIRING, using only the
- * public commitment C, the proof π and the SRS; it never sees τ. This demo has
+ * public commitment C, the proof π, the claim (z, y) and the SRS. It never sees τ. This demo has
  * no pairing on its toy group, so kzgVerify below tests the SAME algebraic
  * relation the pairing enforces — the exponent equality f(τ)-y = q(τ)(τ-z) —
  * but does so by reading the exponents directly (including τ). It is a faithful
@@ -184,12 +184,13 @@ export interface VerifyResult {
 export const PAIRING_NOTE =
   'This checks the exponent relation f(τ)−y = q(τ)(τ−z) directly. A real verifier '
   + 'enforces the same relation with a bilinear pairing e(C·g⁻ʸ, g) = e(π, g^(τ−z)) '
-  + 'over the group elements C and π alone — never touching τ. No pairing is computed here.';
+  + 'using the commitment C, the proof π, the public claim (z, y), and the public setup points. '
+  + 'The verifier uses an encoded setup point for τ and has no access to the scalar τ. No pairing is computed here.';
 
 /**
  * The verifier's pairing equation  e(C·g^-y, g) = e(π, g^τ·g^-z)  enforces, in
  * the exponent,  f(τ) - y = q(τ)·(τ - z).  A real verifier checks this with a
- * bilinear pairing using only C, π and the SRS — never τ. We surface the
+ * bilinear pairing using C, π, the public claim (z, y) and the SRS. We surface the
  * exponent equality it enforces so you can see exactly what is being checked;
  * see PAIRING_NOTE for the honest scope of this model.
  */

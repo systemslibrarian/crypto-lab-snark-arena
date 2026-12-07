@@ -630,6 +630,8 @@ test('KZG: an honest opening divides exactly and the verifier equation balances'
   expect(text).not.toContain('honest opening path is broken');
   // The pairing-scope note the README promises is shown at the verify step.
   expect(text).toContain('No pairing is computed here');
+  expect(text).toContain('the public claim (z, y), and the public setup points');
+  expect(text).toContain('has no access to the scalar τ');
 });
 
 test('KZG: an honest prover cannot open to a lie — the quotient leaves a remainder', async ({ page }) => {
