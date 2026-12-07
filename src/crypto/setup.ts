@@ -1,9 +1,8 @@
 // Trusted setup, made honest.
 //
-// A pairing-based SNARK needs a Structured Reference String (SRS): a list of
-// group elements g^(τ^0), g^(τ^1), g^(τ^2), …  The secret exponent τ is the
-// "toxic waste". Anyone who keeps τ can forge proofs for false statements; the
-// security of the whole system rests on τ being unrecoverable.
+// This teaching KZG example uses a structured reference string of group
+// elements g^(τ^0), g^(τ^1), g^(τ^2), …  Its binding assurance depends on
+// keeping the setup exponent τ secret.
 //
 // We make all of this concrete with real modular arithmetic on a tiny group:
 //   • scalar field F_r where the exponents (τ, polynomials) live, r = 17

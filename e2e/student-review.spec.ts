@@ -99,6 +99,9 @@ test('setup descriptions distinguish one simulated phase from reusable and circu
   const plonk = page.locator('#exhibit-3');
   await expect(plonk).toContainText('Original PLONK can reuse verified universal parameters for circuits within the supported degree bound.');
   await expect(plonk).toContainText('The reusable parameters themselves still require a trusted setup.');
+  await expect(page.locator('#exhibit-5')).toContainText('Soundness relies on the setup assumptions of that proof system');
+  await expect(page.locator('#glossary')).toContainText('Secret values left over from a trusted setup.');
+  await expect(page.locator('#glossary')).toContainText('The toy KZG opening uses one such value');
   await expect(page.locator('#glossary')).toContainText('Groth16 also uses circuit-specific parameters.');
   await expect(page.locator('#exhibit-1')).toContainText('other proof formats may grow slowly with the computation');
   await scan(page, 'setup phases and parameter scope at 390px');

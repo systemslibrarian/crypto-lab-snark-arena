@@ -490,7 +490,7 @@
         <p class="objective"><strong>You'll learn:</strong> why setup secrets must stay hidden, what the one-honest-participant assumption means, and what ceremony evidence can establish.</p>
         <div class="prose">
           <p>“Toxic waste” refers to secret setup values whose disclosure can undermine soundness. The toy powers-of-tau model follows one such value, the exponent <span class="mono-inline">τ</span>.</p>
-          <p>Verification keys cannot detect forgeries made by a party holding toxic waste. This is a catastrophic failure mode.</p>
+          <p>A verifier checks a proof against the public setup material and the public statement. Soundness relies on the setup assumptions of that proof system, including the secrecy of the required setup values.</p>
           <p>In the toy model, the combined exponent is the <em>product</em> <span class="mono-inline">τ = τ₁·τ₂·…·τₙ</span>. In a real multiparty setup, the protection also depends on checking the update chain and having at least one honest contributor who erases their secret in each required phase.</p>
           <p>In a two-phase Groth16 setup, phase 1 can supply shared parameters to multiple circuits. Phase 2 specializes the parameters to one circuit. The scope of a compromise depends on the affected phase and which circuits use it. See the <a href="https://zfnd.org/conclusion-of-the-powers-of-tau-ceremony/">Zcash Foundation’s Powers of Tau report</a> for an example.</p>
         </div>
@@ -587,7 +587,7 @@
           <div class="gl-item"><dt>R1CS</dt><dd>Rank-1 Constraint System: each constraint has the shape <span class="mono-inline">(A·s)(B·s) = (C·s)</span> — one multiplication per constraint.</dd></div>
           <div class="gl-item"><dt>Finite field <span class="mono-inline">F<sub>p</sub></span></dt><dd>Arithmetic mod a prime <span class="mono-inline">p</span>. All SNARK values live here. Division means multiplying by a modular inverse.</dd></div>
           <div class="gl-item"><dt>Trusted setup / SRS</dt><dd>Public parameters used by a proof system. Original PLONK can reuse its powers-of-tau parameters within their degree bound. Groth16 also uses circuit-specific parameters. In a trusted setup, any secret setup material must be protected and erased.</dd></div>
-          <div class="gl-item"><dt>Toxic waste (<span class="mono-inline">τ</span>)</dt><dd>The secret exponent behind the SRS. Must be destroyed; whoever keeps it can forge proofs.</dd></div>
+          <div class="gl-item"><dt>Toxic waste</dt><dd>Secret values left over from a trusted setup. Disclosure can defeat the checks that depend on those values. The toy KZG opening uses one such value, <span class="mono-inline">τ</span>.</dd></div>
           <div class="gl-item"><dt>KZG commitment</dt><dd>A constant-size commitment <span class="mono-inline">g<sup>f(τ)</sup></span> to a polynomial, with succinct opening proofs. The core of PLONK.</dd></div>
           <div class="gl-item"><dt>Pairing</dt><dd>A bilinear map <span class="mono-inline">e(g<sup>a</sup>, g<sup>b</sup>) = e(g,g)<sup>ab</sup></span> that lets a verifier check products "in the exponent" without learning <span class="mono-inline">a</span> or <span class="mono-inline">b</span>.</dd></div>
           <div class="gl-item"><dt>Succinct</dt><dd>A succinct proof stays short as the computation grows, and verification avoids redoing the full computation. Groth16 uses three group elements and a fixed number of pairing terms. Its verifier also processes each public input.</dd></div>
