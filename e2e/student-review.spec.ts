@@ -1,4 +1,27 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+
+test('the quiz distinguishes a private input from the whole R1CS wire assignment', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('.');
+  const slider = page.locator('#play-x');
+  await slider.focus();
+  await slider.press('ArrowLeft');
+  await expect(page.locator('#play-verdict')).toHaveClass(/pv-bad/);
+  await slider.press('ArrowRight');
+  await expect(page.locator('#play-verdict')).toHaveClass(/pv-ok/);
+
+  const option = page.locator('#quiz-q-0').getByRole('button', { name: '[1, 3, 35, 9, 27] for [1, x, out, v₁, v₂]' });
+  await option.press('Enter');
+  const feedback = page.locator('#quiz-ex-0');
+  await expect(feedback).toBeFocused();
+  await expect(feedback).toHaveClass(/qx-ok/);
+  await expect(feedback).toContainText('the public output 35, and the intermediate values x² = 9 and x³ = 27');
+  await expect(slider).toHaveAccessibleName('Private input x =');
+  const scan = await new AxeBuilder({ page }).include('#playground').include('#quiz-q-0')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
+});
 import { scan } from './gate';
 
 test('student review: the lesson scopes production proofs, setup, and timings', async ({ page }) => {

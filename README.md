@@ -64,7 +64,7 @@ npm run build && npm run test:a11y   # production build + WCAG a11y gate
 
 ## The Exhibits
 
-1. **What a zk-SNARK is** — plus an **interactive R1CS circuit playground**: drag the secret `x`, watch the witness vector and the three constraints `(A·s)(B·s) = (C·s)` for `x³ + x + 5 = 35` recompute live over a real field, and try to cheat to see a multiplication gate catch a forged wire.
+1. **What a zk-SNARK is** — plus an **interactive R1CS circuit playground**: drag the private input `x` and watch the three constraints `(A·s)(B·s) = (C·s)` recompute over the toy field. The displayed witness vector contains the constant, private input, public output and intermediate wires. At `x = 3` the assignment `[1, 3, 35, 9, 27]` satisfies all three constraints. The wire control demonstrates how a changed wire can violate a multiplication constraint.
    - **★ Real proof (featured)** — a genuine **Groth16 proof generated and verified entirely in your browser** with snarkjs, on the same circuit. Generate it, verify it (`true`), then tamper with the public output and watch the pairing check reject it (`false`). No server, no simulation.
    - **★ Constraint gap (paper-bounded case study)** — two real Circom/Groth16 relations separate intended witness computation from verifier constraints. The weak relation proves the explicit phantom output from Kolozyan et al.; the repaired relation rejects that same assignment while preserving all four legitimate XOR rows. Ordinary proof-byte tampering is shown separately.
 2. **Groth16** with per-circuit trusted setup and a ceremony visualizer.

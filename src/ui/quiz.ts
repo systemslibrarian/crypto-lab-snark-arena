@@ -10,10 +10,10 @@ interface Question {
 
 const QUESTIONS: Question[] = [
   {
-    q: 'In the circuit x³ + x + 5 = 35, what is the "witness"?',
-    options: ['The public output 35', 'The private circuit input x the prover knows', 'The verification key', 'The proof bytes'],
+    q: 'When x = 3, which assignment is the witness vector in the R1CS playground?',
+    options: ['The public output 35 alone', '[1, 3, 35, 9, 27] for [1, x, out, v₁, v₂]', 'The verification key', 'The proof bytes'],
     answer: 1,
-    explain: 'The witness is the private circuit input (x). A valid witness makes every constraint hold against the public statement. Private input does not imply confidentiality: public out = 35 already identifies x = 3 within the slider range.',
+    explain: 'The playground checks the full wire assignment. It includes the constant 1, the private input x = 3, the public output 35, and the intermediate values x² = 9 and x³ = 27. This assignment satisfies all three constraints. Within the slider range, the public output already identifies x = 3.',
   },
   {
     q: 'Why does a single-contributor trusted setup concentrate trust?',
