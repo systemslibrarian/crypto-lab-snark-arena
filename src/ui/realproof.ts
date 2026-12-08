@@ -64,6 +64,7 @@ export function initRealProof(): void {
   let evidenceVersion = 0;
   const lockVerify = (disabled: boolean) => {
     verifyBtn.removeAttribute('aria-disabled');
+    tamperBtn.removeAttribute('aria-disabled');
     verifyBtn.disabled = disabled;
     tamperBtn.disabled = disabled;
   };
@@ -153,10 +154,11 @@ export function initRealProof(): void {
   });
 
   tamperBtn.addEventListener('click', async () => {
-    if (!last) return;
+    if (!last || tamperBtn.disabled || tamperBtn.getAttribute('aria-disabled') === 'true') return;
     const snap = last; // pin the proof in case a new Prove resolves mid-await
     const requestVersion = evidenceVersion;
-    lockVerify(true);
+    verifyBtn.disabled = true;
+    tamperBtn.setAttribute('aria-disabled', 'true');
     const realOut = snap.publicSignals[0];
     const faked = String(BigInt(realOut) + 1n); // claim a false public output (big-int safe)
     setBusy(out, `Claiming a false public output (${faked} instead of ${realOut}) and re-verifying… `);

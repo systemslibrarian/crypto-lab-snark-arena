@@ -125,3 +125,21 @@ test('a superseded verification cannot disable the current proof controls', asyn
   await expect(out).toContainText('out = 135');
   await expect(page.locator('#rp-verify')).toBeEnabled();
 });
+
+test('checking a changed public output keeps keyboard focus through the verdict', async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.setViewportSize({ width: 380, height: 900 });
+  await page.goto('.');
+  const output = page.locator('#rp-out');
+  await page.locator('#rp-prove').click();
+  await expect(output).toContainText('out = 35');
+  const tamper = page.locator('#rp-tamper');
+  await tamper.focus();
+  await page.keyboard.press('Enter');
+  await expect(output).toContainText('groth16.verify → false', { timeout: 60_000 });
+  await expect(output).toContainText('(36 ≠ 35)');
+  await expect(tamper).toBeFocused();
+  await expect(tamper).toBeEnabled();
+  const scan = await new AxeBuilder({ page }).include('#realproof').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
+});
