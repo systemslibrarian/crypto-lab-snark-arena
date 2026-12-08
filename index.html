@@ -509,7 +509,7 @@
             <div class="calc-box" id="ceremony-calc" aria-live="polite"></div>
             <div id="ceremony-verdict" class="play-verdict" role="status" aria-live="polite"></div>
             <div id="ceremony-audit" class="play-panel"></div>
-            <div class="trust-banner trust-conceptual"><strong>Toy scale:</strong> group order <span class="mono-inline">r = 17</span>, generator <span class="mono-inline">g = 64</span> mod 103. Real ceremonies use 254-bit curves where recovering <span class="mono-inline">τ</span> from <span class="mono-inline">g<sup>τ</sup></span> is infeasible (discrete log).</div>
+            <div class="trust-banner trust-conceptual"><strong>Toy scale:</strong> group order <span class="mono-inline">r = 17</span>, generator <span class="mono-inline">g = 64</span> mod 103. A production setup chooses groups in which recovering the secret from its public encoding is assumed to be infeasible.</div>
           </div>
         </div>
 
@@ -539,9 +539,9 @@
           </div>
         </div>
         <div class="vl">
-          <strong>Why this matters:</strong> trusted setup is an operational security cornerstone. If it fails, proof security fails completely.
+          <strong>Why this matters:</strong> An exposed setup value can undermine the guarantees of systems that rely on the affected parameters. The model uses one KZG setup exponent. Groth16 uses separate phase-specific setup material.
         </div>
-        <div class="takeaway"><span class="takeaway-tag">Key takeaway</span> <span class="mono-inline">τ</span> is the keys to the kingdom. Under the one-honest-participant assumption, one genuinely erased contribution protects a real-sized setup; participant counts or checkboxes do not prove erasure. If anyone reconstructs <span class="mono-inline">τ</span>, soundness fails.</div>
+        <div class="takeaway"><span class="takeaway-tag">Key takeaway</span> The multiparty model assumes a verified update chain and at least one honest contributor who erased their secret in each required phase. Participant counts and checkboxes provide no erasure evidence. Learning <span class="mono-inline">τ</span> can defeat the binding guarantee of a KZG commitment. The effect of a leak depends on the proof system and the affected parameters.</div>
       </section>
 
       <!-- ════════════════ EXHIBIT 06 ════════════════ -->

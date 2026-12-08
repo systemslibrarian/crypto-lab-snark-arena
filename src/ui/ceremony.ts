@@ -1,6 +1,6 @@
 // Live powers-of-tau ceremony. Five participants each contribute a real secret
 // factor in F_17; the combined secret is their product, and the public SRS
-// element is g^τ. The lesson: τ stays unknown as long as ONE factor is deleted.
+// element is g^τ. Deletion flags illustrate an assumption for one phase.
 
 import { runCeremony, SCALAR_R, type CeremonyReport } from '../crypto/setup';
 
@@ -119,10 +119,10 @@ export function initCeremony(): void {
     if (report.secure) {
       const honest = report.steps.filter((s) => s.deleted).map((s) => `P${s.index + 1}`).join(', ');
       verdict!.className = 'play-verdict pv-ok';
-      verdict!.innerHTML = `<strong>✓ One-honest-participant assumption satisfied in this model.</strong> ${honest} ${honest.includes(',') ? 'were' : 'was'} marked as deleting a factor. If at least one marked participant really contributed honestly and erased that secret, no real-world participant would know all of τ. The checkboxes are scenario inputs, not evidence of erasure or setup safety. <span class="muted">In this tiny teaching group, τ = ${report.finalTau} can also be recovered by enumerating all 17 exponents; the discrete-log protection applies only to real-sized groups.</span>`;
+      verdict!.innerHTML = `<strong>✓ One-honest-participant assumption satisfied in this model.</strong> ${honest} ${honest.includes(',') ? 'were' : 'was'} marked as deleting a factor. For a production setup, this assumption also requires verifying the update chain and an honest contribution with secret erasure in each required phase. The checkboxes are scenario inputs, not evidence of erasure or setup safety. <span class="muted">The demo displays τ = ${report.finalTau}. Its 17 possible exponents are small enough to enumerate. Production requires groups where the discrete logarithm is assumed hard.</span>`;
     } else {
       verdict!.className = 'play-verdict pv-bad';
-      verdict!.innerHTML = `<strong>✗ Compromised.</strong> Every participant kept their factor, so anyone colluding can reconstruct τ = ${report.finalTau}. With τ in hand, soundness is broken — see the forgery demo below.`;
+      verdict!.innerHTML = `<strong>✗ No contributor is marked as erasing a secret.</strong> The simulated phase fails the one-honest-participant assumption. The displayed toy total is τ = ${report.finalTau}. The scenario does not establish an actual disclosure.`;
     }
   }
 

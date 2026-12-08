@@ -106,3 +106,28 @@ test('setup descriptions distinguish one simulated phase from reusable and circu
   await expect(page.locator('#exhibit-1')).toContainText('other proof formats may grow slowly with the computation');
   await scan(page, 'setup phases and parameter scope at 390px');
 });
+
+test('trusted setup verdicts keep simulated erasure and KZG binding distinct', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./#exhibit-5');
+
+  const takeaway = page.locator('#exhibit-5 .takeaway');
+  await expect(takeaway).toContainText('each required phase');
+  await expect(takeaway).toContainText('Learning τ can defeat the binding guarantee of a KZG commitment');
+  await expect(takeaway).toContainText('The effect of a leak depends on the proof system and the affected parameters.');
+
+  const verdict = page.locator('#ceremony-verdict');
+  const controls = page.locator('#ceremony-toggles input[type="checkbox"]');
+  await expect(verdict).toBeEmpty();
+  await page.getByRole('button', { name: 'Run ceremony', exact: true }).press('Enter');
+  await expect(verdict).toContainText('scenario inputs, not evidence');
+  await expect(page.locator('#ceremony-calc')).toContainText(/mod 17 = 7/);
+  await expect(page.locator('#ceremony-calc')).toContainText(/Public SRS element:.*34/);
+  await controls.nth(2).uncheck();
+  await expect(verdict).toBeEmpty();
+  await page.getByRole('button', { name: 'Run ceremony', exact: true }).press('Enter');
+  await expect(verdict).toContainText('No contributor is marked as erasing a secret.');
+  await expect(verdict).toContainText('The scenario does not establish an actual disclosure.');
+  await scan(page, 'ceremony assumption and stale evidence');
+});

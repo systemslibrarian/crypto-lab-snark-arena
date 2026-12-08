@@ -117,11 +117,9 @@ function bindLegacyCeremony() {
   const grothStatus = document.getElementById('groth16-chain-status');
 
   grothRun?.addEventListener('click', () => {
-    // Draw a real contribution and an independent honesty coin for each
-    // participant, then let runCeremony() decide the outcome. Every run of five
-    // dishonest participants (1 in 1024) reports the compromised toy scenario,
-    // which is what makes "at least one honest participant" a claim and not a
-    // decoration.
+    // Draw a toy contribution and an independent erasure flag for each
+    // participant. The case with no erasure flags has probability 1 in 1024
+    // under this simulation's 75% setting.
     const contributions = grothNodes.map(() => 1 + Math.floor(Math.random() * (SCALAR_R - 1)));
     const deletedFlags = grothNodes.map(() => Math.random() < 0.75);
     const report = runCeremony(contributions, deletedFlags);
@@ -136,8 +134,8 @@ function bindLegacyCeremony() {
       if (!grothStatus) return;
       const honest = report.steps.filter((s) => s.deleted).length;
       grothStatus.textContent = report.secure
-        ? `Assumption satisfied: ${honest} of ${report.steps.length} participants were marked as deleting their toxic waste. If at least one mark reflects an honest contribution and real erasure, this simulated phase meets the one-honest-participant assumption. A two-phase Groth16 setup needs that assurance in each required phase. The animation cannot verify erasure.`
-        : `Compromised: all ${report.steps.length} participants kept their factor, so colluding they can reconstruct τ = ${report.finalTau}. Soundness is broken — run it again.`;
+        ? `Assumption satisfied: ${honest} of ${report.steps.length} participants were marked as deleting their toxic waste. If at least one mark reflects an honest contribution and real erasure, this simulated phase meets the one-honest-participant assumption. A two-phase Groth16 setup needs that assurance in each required phase. The animation does not verify erasure.`
+        : `No marked erasure: all ${report.steps.length} participants are marked as retaining their secret. This fails the one-honest-participant assumption for the simulated phase. The displayed toy total is τ = ${report.finalTau}. The animation does not establish an actual disclosure.`;
     });
   });
 }

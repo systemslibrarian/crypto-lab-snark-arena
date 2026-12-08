@@ -60,14 +60,14 @@ export interface CeremonyStep {
 
 export interface CeremonyReport {
   steps: CeremonyStep[];
-  finalTau: number; // the real combined secret (unknown to all if any deleted)
-  secure: boolean; // true iff at least one participant deleted their waste
+  finalTau: number; // combined exponent displayed by the teaching model
+  secure: boolean; // whether the scenario marks at least one erasure
 }
 
 /**
  * Run a powers-of-tau ceremony. Each participant multiplies the running secret
- * by their own contribution. The combined τ is the PRODUCT of contributions, so
- * it stays unknown as long as a single participant deletes their factor.
+ * by their own contribution. The combined exponent is the product of the
+ * contributions. The flags are model inputs and do not verify actual erasure.
  */
 export function runCeremony(contributions: number[], deletedFlags: boolean[]): CeremonyReport {
   if (contributions.length === 0) {
