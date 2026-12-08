@@ -106,11 +106,13 @@ export function initConstraintGap(): void {
   tamperButton.disabled = true;
 
   runButton.addEventListener('click', async () => {
+    if (runButton.getAttribute('aria-disabled') === 'true') return;
     const [a, b] = selected();
     const intended = intendedXor(a, b);
     const requestVersion = ++evidenceVersion;
     lastWeak = null;
-    runButton.disabled = true;
+    runButton.setAttribute('aria-disabled', 'true');
+    runButton.setAttribute('aria-busy', 'true');
     tamperButton.disabled = true;
     tamperOut.innerHTML = '';
     tamperOut.removeAttribute('data-result');
@@ -188,7 +190,7 @@ export function initConstraintGap(): void {
           repairedOut.dataset.result = 'repaired-rejected-phantom';
           repairedOut.innerHTML = `
             <div class="calc-verdict pv-ok">No proof produced — repaired constraints rejected the assignment</div>
-            <div class="calc-line">The circuit itself enforces <span class="mono-inline">a(a−1)=0</span> and <span class="mono-inline">b(b−1)=0</span>. The same (2, 2, −4) assignment fails during real witness/constraint evaluation, before Groth16 has a proof to verify.</div>
+            <div class="calc-line">The circuit itself enforces <span class="mono-inline">a(a−1)=0</span> and <span class="mono-inline">b(b−1)=0</span>. For the selected inputs <strong>a = ${a} and b = ${b}</strong>, witness generation failed before Groth16 had a proof to verify.</div>
             <div class="calc-line"><strong>This is the repair.</strong> Blocking 2 in the browser alone would not change what a direct prover can prove.</div>`;
         } else {
           repairedOut.className = 'calc-box cb-bad';
@@ -205,7 +207,8 @@ export function initConstraintGap(): void {
       repairedOut.dataset.result = 'repaired-not-run';
       repairedOut.innerHTML = '<div class="calc-line">The comparison stopped because the weak-backend prerequisite failed.</div>';
     } finally {
-      runButton.disabled = false;
+      runButton.removeAttribute('aria-disabled');
+      runButton.removeAttribute('aria-busy');
       if (requestVersion !== evidenceVersion) tamperButton.disabled = true;
     }
   });
