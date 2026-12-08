@@ -276,7 +276,8 @@ test('real proof: the public output the proof commits to is x^3 + x + 5', async 
     const text = await prove(page, x);
     const expected = BigInt(x) ** 3n + BigInt(x) + 5n;
     expect(numAfter(text, 'out ='), `public signal for x = ${x}`).toBe(Number(expected));
-    await expect(page.locator('#rp-out')).toHaveClass(/cb-ok/);
+    await expect(page.locator('#rp-out')).toContainText('Verification pending.');
+    await expect(page.locator('#rp-out .calc-verdict')).toHaveCount(0);
     expect(text, 'public-statement inference must not be mistaken for confidentiality').toContain('public output identifies x');
     expect(text).not.toContain('x stays secret');
   }
@@ -285,9 +286,10 @@ test('real proof: the public output the proof commits to is x^3 + x + 5', async 
 test('real proof: the reported size is counted from the proof object and matches the figure Exhibit 02 quotes', async ({ page }) => {
   const text = await prove(page, 3);
   const bytes = numAfter(text, 'Proof size:');
-  const coords = numAfter(text, 'counted from the proof object above (');
+  const coords = numAfter(text, 'counted from the proof object shown below (');
   const perCoord = numAfter(text, 'BN254 base-field coordinates × ');
   expect(coords * perCoord, 'size must be the coordinate count times the coordinate width').toBe(bytes);
+  expect(coords, 'two G1 points and one G2 point have eight affine base-field coordinates').toBe(8);
   expect(perCoord, 'one BN254 base-field element').toBe(32);
   expect(bytes, 'Groth16 A + B + C, uncompressed').toBe(256);
   expect(text).toContain('uncompressed affine encoding');

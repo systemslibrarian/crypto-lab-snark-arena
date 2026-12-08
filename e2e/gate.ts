@@ -404,15 +404,14 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await scan(page, `${theme} / playground cheat reverted`);
 
   // ── Real proof (snarkjs / BN254) ───────────────────────────────────────
-  // Never driven by the old gate. Proving loads ~0.7 MB of snarkjs and runs
-  // single-threaded, hence the generous ceiling; the verify/tamper buttons are
-  // disabled until it succeeds, so the order here is a prerequisite, not a
-  // preference.
+  // Proving loads the vendored library and proof artifacts. A generated proof
+  // enables verification. Only the later verification should produce a verdict.
   await page.locator('#rp-x').fill('7');
   await expect(page.locator('#rp-x-val')).toHaveText('7');
   await page.locator('#rp-prove').click();
   await expect(page.locator('#rp-verify')).toBeEnabled({ timeout: 300_000 });
-  await expect(page.locator('#rp-out')).toHaveClass(/cb-ok/);
+  await expect(page.locator('#rp-out')).toContainText('Verification pending.');
+  await expect(page.locator('#rp-out .calc-verdict')).toHaveCount(0);
   await scan(page, `${theme} / real proof generated`);
 
   await page.locator('#rp-verify').click();
