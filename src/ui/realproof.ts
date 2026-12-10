@@ -69,12 +69,20 @@ export function initRealProof(): void {
     tamperBtn.disabled = disabled;
   };
   const syncX = () => { if (xVal) xVal.textContent = xInput.value; };
+  const changedInputMessage = (waiting: boolean) => {
+    out.className = 'calc-box';
+    const line = document.createElement('div');
+    line.className = 'calc-line';
+    line.textContent = waiting
+      ? 'Input changed. Waiting for the previous proof request to finish.'
+      : 'Input changed. Generate a new proof for the current witness.';
+    out.replaceChildren(line);
+  };
   const retireProof = () => {
     evidenceVersion += 1;
     last = null;
     lockVerify(true);
-    out.className = 'calc-box';
-    out.innerHTML = '<div class="calc-line">Input changed. Generate a new proof for the current witness.</div>';
+    changedInputMessage(proveBtn.getAttribute('aria-busy') === 'true');
   };
   xInput.addEventListener('input', () => {
     syncX();
@@ -120,6 +128,7 @@ export function initRealProof(): void {
     } finally {
       proveBtn.removeAttribute('aria-busy');
       proveBtn.removeAttribute('aria-disabled');
+      if (requestVersion !== evidenceVersion) changedInputMessage(false);
     }
   });
 

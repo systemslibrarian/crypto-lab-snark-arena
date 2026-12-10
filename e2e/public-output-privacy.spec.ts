@@ -53,12 +53,18 @@ for (const width of [1280, 380, 320]) {
 
 test('changing the witness while proving cannot publish the stale result', async ({ page }) => {
   await page.addInitScript(() => {
+    let proveCount = 0;
     Object.defineProperty(window, 'snarkjs', {
       configurable: true,
       value: {
         groth16: {
           fullProve: async ({ x }: { x: number }) => {
-            await new Promise((resolve) => setTimeout(resolve, 300));
+            if (++proveCount === 1) {
+              document.body.dataset.proverState = 'waiting';
+              await new Promise<void>(resolve => {
+                document.addEventListener('finish-retired-proof', () => resolve(), { once: true });
+              });
+            }
             return {
               proof: {
                 pi_a: ['1', '2', '1'],
@@ -77,15 +83,20 @@ test('changing the witness while proving cannot publish the stale result', async
 
   const out = page.locator('#rp-out');
   await page.locator('#rp-prove').click();
-  await expect(out).toContainText('generating a real Groth16 proof');
+  await expect(page.locator('body')).toHaveAttribute('data-prover-state', 'waiting');
   await page.locator('#rp-x').fill('5');
-  await expect(out).toContainText('Input changed. Generate a new proof');
-  await page.waitForTimeout(500);
+  await expect(out).toContainText('Input changed. Waiting for the previous proof request to finish.');
+  await expect(page.locator('#rp-prove')).toHaveAttribute('aria-disabled', 'true');
+  await expect(page.locator('#rp-verify')).toBeDisabled();
 
+  await page.evaluate(() => document.dispatchEvent(new Event('finish-retired-proof')));
   await expect(out).toContainText('Input changed. Generate a new proof');
   await expect(out).not.toContainText('Proof generated');
   await expect(page.locator('#rp-verify')).toBeDisabled();
   await expect(page.locator('#rp-tamper')).toBeDisabled();
+  await page.locator('#rp-prove').click();
+  await expect(out).toContainText('out = 135');
+  await expect(out).toContainText('Verification pending');
 });
 
 test('a superseded verification cannot disable the current proof controls', async ({ page }) => {
