@@ -404,7 +404,7 @@
               <div class="srs-card">Circuit B → same universal SRS</div>
               <div class="srs-card">Circuit C → same universal SRS</div>
             </div>
-            <p class="hint">SRS size is linear in the constraint bound — one fixed group-element budget per supported constraint — so the examples scale with it: 2¹⁴ constraints ≈ <strong>19 MB</strong>, 2²¹ constraints ≈ <strong>2.4 GB</strong>. (Measured on snarkjs's published prepared Powers-of-Tau files, <span class="mono-inline">powersOfTau28_hez_final_14/21.ptau</span>: 18,957,464 and 2,416,002,200 bytes — a factor of 127, for a 2⁷ rise in the bound, at about 1.1 KB per constraint.)</p>
+            <p class="hint">For this prepared snarkjs Powers-of-Tau file series, power 14 corresponds to a domain limit of 2¹⁴ and takes about <strong>19 MB</strong>. Power 21 corresponds to 2²¹ and takes about <strong>2.4 GB</strong>. The <span class="mono-inline">powersOfTau28_hez_final_14/21.ptau</span> files are 18,957,464 and 2,416,002,200 bytes, a factor of about 127 for a 128-fold increase in the domain limit. <a href="https://github.com/iden3/snarkjs/blob/v0.7.5/src/plonk_setup.js#L77-L85">snarkjs PLONK setup</a> checks the domain size after compiling the circuit constraints to PLONK gates and rounding up to a power of two.</p>
             <div class="vl" style="margin-top:10px"><strong>Contrast with Groth16:</strong> Groth16 can share phase 1, with phase 2 specific to each circuit. Original PLONK can reuse verified universal parameters for circuits within the supported degree bound. The reusable parameters themselves still require a trusted setup.</div>
           </div>
         </div>

@@ -68,7 +68,7 @@ npm run build && npm run test:a11y   # production build + WCAG a11y gate
    - **★ Real proof (featured)** — a genuine **Groth16 proof generated and verified entirely in your browser** with snarkjs, on the same circuit. Generate it, verify it (`true`), then tamper with the public output and watch the pairing check reject it (`false`). No server, no simulation.
    - **★ Constraint gap (paper-bounded case study)** — two real Circom/Groth16 relations separate intended witness computation from verifier constraints. The weak relation proves the explicit phantom output from Kolozyan et al.; the repaired relation rejects that same assignment while preserving all four legitimate XOR rows. Ordinary proof-byte tampering is shown separately.
 2. **Groth16** with per-circuit trusted setup and a ceremony visualizer.
-3. **PLONK** with a universal SRS and circuit flexibility.
+3. **PLONK** with a universal SRS and circuit flexibility. The prepared file examples are for snarkjs domain limits. The setup checks the compiled PLONK gate count rounded up to a power of two.
 4. **Head-to-head** comparison on the same circuit, with a decision tree.
 5. **The trusted-setup problem in depth** — a **small-field powers-of-tau model** showing the combined secret `τ = τ₁·τ₂·…·τₙ` as a running product (toggle who deletes their toxic waste), and a **toy KZG opening exercise** illustrating how disclosure of a setup value changes the assurance behind a verification result.
 6. **Production deployments** in Zcash, WorldID/Semaphore, and zkLogin, with Polygon zkEVM kept as a historical case (wound down in 2026).

@@ -732,30 +732,18 @@ test("the Sapling constraint counts are Zcash's own, and the two places quoting 
   expect(grouped(realproof, /to the ([\d,]+) of Zcash[\u2019']s Sapling Spend circuit/)).toBe(SPEND);
 });
 
-test('the universal-SRS examples grow linearly with the constraint bound', async ({ page }) => {
-  // A universal SRS holds a fixed group-element budget per supported
-  // constraint, so its size is linear in the bound. The page's two examples
-  // used to read 256 MB at 2^14 and 2 GB at 2^21 -- only 8x apart for a 128x
-  // rise in the bound, so they could not both hold. Both are now the sizes of
-  // snarkjs's published prepared Powers-of-Tau files, and everything the prose
-  // concludes from them is re-derived here rather than trusted.
+test('prepared Powers-of-Tau sizes follow the domain limit in this file series', async ({ page }) => {
   const ex3 = await page.locator('#exhibit-3').innerText();
-
   const small = grouped(ex3, /([\d,]{9,}) and [\d,]{9,} bytes/);
   const large = grouped(ex3, /[\d,]{9,} and ([\d,]{9,}) bytes/);
-
-  // 2^21 / 2^14 = 128; the published files come out 127.4x apart.
   const ratio = large / small;
   expect(ratio).toBeGreaterThan(120);
   expect(ratio).toBeLessThan(132);
-  expect(grouped(ex3, /a factor of ([\d,]+)/)).toBe(Math.round(ratio));
-
-  // The human-readable figures must round from the bytes quoted beside them.
-  expect(decimal(ex3, /2\u00b9\u2074 constraints \u2248\s*([\d.]+)\s*MB/)).toBeCloseTo(small / 1e6, 0);
-  expect(decimal(ex3, /2\u00b2\u00b9 constraints \u2248\s*([\d.]+)\s*GB/)).toBeCloseTo(large / 1e9, 1);
-
-  // ...and so must the per-constraint rate the page names.
-  expect(decimal(ex3, /about ([\d.]+) KB per constraint/)).toBeCloseTo(small / 2 ** 14 / 1024, 1);
+  expect(grouped(ex3, /a factor of about ([\d,]+)/)).toBe(Math.round(ratio));
+  expect(decimal(ex3, /2¹⁴ and takes about\s*([\d.]+)\s*MB/)).toBeCloseTo(small / 1e6, 0);
+  expect(decimal(ex3, /2²¹ and takes about\s*([\d.]+)\s*GB/)).toBeCloseTo(large / 1e9, 1);
+  expect(ex3).toContain('a 128-fold increase in the domain limit');
+  expect(ex3).toContain('after compiling the circuit constraints to PLONK gates');
 });
 
 test('the simulated panels declare that they compute nothing, and carry no verify affordance', async ({ page }) => {
