@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -44,27 +45,11 @@ jobs:
             echo "::error::a push-range commit pin is back in a workflow - same mechanism, no name"
             exit 1
           fi
-      - name: Confirm this reviewed lesson and release
-        id: lesson-scope
-        run: |
-          set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main && "$GITHUB_RUN_ATTEMPT" == 1 ]] &&
-             [[ "$(git rev-parse HEAD^)" == '65072f7cc6397391a5bc7823ba63566e7f9ce7c0' ]]; then
-            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
-            test "$source" = '9ab697b08c5122609b34cdda32b1bef7b98e82e1e7b7c3279f112249ba9641f0'
-            echo 'approved=true' >> "$GITHUB_OUTPUT"
-          else
-            echo 'This release requires the one approved main revision.'
-            exit 1
-          fi
-
       - name: Provenance positive and negative controls
         run: python3 -m unittest discover -s tests -p 'test_cubic_provenance.py' -v
       - name: Reproduce shipped witness WASM and bind XOR proof material
-        if: steps.lesson-scope.outputs.approved != 'true'
         run: python3 scripts/verify-cubic-wasm.py --compiler-output zkbuild/circom
       - name: Retain actual source and compiler evidence
-        if: steps.lesson-scope.outputs.approved != 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: cubic-provenance
@@ -76,55 +61,16 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Exercise fresh XOR artifact regeneration
-        if: steps.lesson-scope.outputs.approved != 'true'
         run: node scripts/build-xor-artifacts.mjs --circom zkbuild/circom --out zkbuild/xor-regeneration-smoke --circuit all
-      - name: Standard unit tests
-        if: steps.lesson-scope.outputs.approved != 'true'
-        run: |
-          npm test --if-present
-      - name: Check reviewed lesson formulas and fixtures
-        if: steps.lesson-scope.outputs.approved == 'true'
-        run: |
-          npx --no-install vitest run src/crypto/field.test.ts src/crypto/r1cs.test.ts src/crypto/public-output.test.ts
+      - name: Ordinary unit gate
+        run: npm test --if-present
       - run: npm run build
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
-      - name: Standard browser claims and accessibility
-        if: steps.lesson-scope.outputs.approved != 'true'
-        run: |
-          npm run test:a11y
-      - name: Check the reviewed classroom paths and artifact checksum
-        if: steps.lesson-scope.outputs.approved == 'true'
-        run: |
-          set -euo pipefail
-          npx --no-install playwright test --workers=2 e2e/claims.spec.ts e2e/constraint-result-scope.spec.ts --grep 'prepared Powers-of-Tau|setup trust stays unverified|review|groth16.verify returns true|reported size is counted'
-          expected=$(mktemp)
-          cat > "$expected" <<'SHA256'
-          44ef177ecd3f9f588a5194de54018199eb491406e1554d36e82ed7767ce8c671  dist/assets/index-D5QgcNlx.css
-          7b21d166c0382da293576f1cde20e00b059b70b39a211412521fb8c232d89851  dist/assets/index-DaNxfAnU.js
-          e4775d42f3cddf80da6cd05917ba4c6a99812675bf4eab29896037961b62c1e0  dist/favicon.svg
-          72f7d79039e3d7c35c85ad4e38d19b41809f850210d1f3fd9ba6f6f0111d0391  dist/index.html
-          3f61bbd9ac0a10173902eaef65b510fa4e9a2c057f759c7f18a6d0446b20fd06  dist/vendor/snarkjs.min.js
-          28834c45b0656a504b81bcde0228ad794fc6b157bf320aaa8dfc765299f60fb0  dist/zk/cubic.circom
-          45784cb874b00f7e61c99315e8d7256a79d8ee7ef3f72dcfa435325eb9c560bd  dist/zk/cubic.wasm
-          ff5b5306dd5ddc049f8c7fd672b1cbd829662da65148bc6ea67c77cbd2f35898  dist/zk/cubic_final.zkey
-          88dec4df35277ba6014a96bd1fcbcd86ee1e110735efaf49542e3008120e5dd3  dist/zk/verification_key.json
-          d0481cb3998d001e8338337e448572282f31677c0e7cf7d7003c9b13e3a51bc9  dist/zk/xor_phase2.ptau
-          0cbb7609991e0f9a5f22d32dd947bc9f5075b4a783c142d44d788d62157ea286  dist/zk/xor_repaired.circom
-          098c9e264ecad918d2514578af0b23b869246c3a0df6491f5c77440823d4e88e  dist/zk/xor_repaired.wasm
-          ee415a2d113075c30af9638b6d299a13d46f10b0b74a6c6ddf0afa84620d0ba3  dist/zk/xor_repaired_final.zkey
-          dcd2254c6878b81e89112c0e6f4d7eb0b6de6edc2d682c4fba11398fec691aaf  dist/zk/xor_repaired_verification_key.json
-          de84b17a436327bad11d554eda85d3193b91e31048ccbe78fa05912464121597  dist/zk/xor_weak.circom
-          1ba0fb3282708ad44bd0c2fe9feba867656520a3b35d2d171702ee53c6e42e39  dist/zk/xor_weak.wasm
-          b06f33ef9470cd488784df3cff0065f9f52233c59343ad81437100f4d611eb07  dist/zk/xor_weak_final.zkey
-          fb5653eb2f9cbd3ebcee11be7451731bd30271497155f1e20990d98bef28a73d  dist/zk/xor_weak_verification_key.json
-          SHA256
-          find dist -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | diff -u "$expected" -
+      - name: Accessibility gate (axe-core, WCAG A/AA)
+        run: npm run test:a11y
       - name: Focused repaired-relation mutation gate
-        if: steps.lesson-scope.outputs.approved != 'true'
         run: npm run test:mutations
-      - name: Record reviewed release provenance
-        run: jq -n --arg sha "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" '{sha:$sha,run:$run}' > dist/deployment.json
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
