@@ -75,7 +75,7 @@ export function initCeremony(): void {
 
   function animate(report: CeremonyReport): void {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    runBtn!.disabled = true;
+    runBtn!.setAttribute('aria-disabled', 'true');
     if (randBtn) randBtn.disabled = true;
     renderToggles(toggleHost!, true);
 
@@ -110,7 +110,7 @@ export function initCeremony(): void {
   }
 
   function finish(report: CeremonyReport): void {
-    runBtn!.disabled = false;
+    runBtn!.removeAttribute('aria-disabled');
     if (randBtn) randBtn.disabled = false;
     renderToggles(toggleHost!, false, clearEvidence);
     const product = report.steps.map((s) => s.contribution).join(' · ');
@@ -127,7 +127,9 @@ export function initCeremony(): void {
   }
 
   runBtn.addEventListener('click', () => {
-    nodes = buildChain(chainHost!);
+    if (runBtn.getAttribute('aria-disabled') === 'true') return;
+    clearEvidence();
+    verdict.textContent = 'Running the simulated setup phase…';
     animate(runCeremony(contributions, deleted));
   });
 

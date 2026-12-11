@@ -107,6 +107,33 @@ test('setup descriptions distinguish one simulated phase from reusable and circu
   await scan(page, 'setup phases and parameter scope at 390px');
 });
 
+test('rerunning the setup simulation withdraws the previous verdict while it runs', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('./#exhibit-5');
+  await page.clock.install();
+  const run = page.getByRole('button', { name: 'Run ceremony', exact: true });
+  const result = page.locator('#ceremony-verdict');
+  const calculation = page.locator('#ceremony-calc');
+
+  await run.press('Enter');
+  await page.clock.runFor(2100);
+  await expect(calculation).toContainText('mod 17 = 7');
+  await expect(result).toContainText('assumption satisfied');
+
+  await run.press('Enter');
+  await expect(calculation).toBeEmpty();
+  await expect(result).toHaveText('Running the simulated setup phase…');
+  await expect(run).toBeFocused();
+  await expect(run).toBeDisabled();
+  await page.keyboard.press('Enter');
+  await page.clock.runFor(2100);
+  await expect(calculation).toContainText('mod 17 = 7');
+  await expect(run).toBeEnabled();
+  await expect(run).toBeFocused();
+  await scan(page, 'replayed setup simulation');
+});
+
 test('trusted setup verdicts keep simulated erasure and KZG binding distinct', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 850 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
