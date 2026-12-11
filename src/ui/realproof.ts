@@ -115,6 +115,7 @@ export function initRealProof(): void {
       out.className = 'calc-box';
       out.innerHTML = `
         <div class="calc-line"><strong>Proof generated in ${ms} ms</strong> — a Groth16 proof on BN254. Verification pending.</div>
+        <div class="calc-line">The timer starts after snarkjs loads and covers witness generation, proving and any artifact loads during that call. It reports the elapsed time for this browser run.</div>
         <div class="calc-line">Public output supplied for verification: <strong>out = ${publicSignals[0]}</strong> &nbsp;<span class="muted">(this public output identifies x in the slider range 0–20)</span></div>
         <div class="calc-line">x is a private circuit input, not an additional public signal. This example shows proof mechanics; it does not keep that small witness confidential.</div>
         <div class="calc-line">Proof size: <strong>${proofBytes} bytes</strong> &mdash; counted from the proof object shown below (${proofBytes / FIELD_ELEMENT_BYTES} BN254 base-field coordinates &times; ${FIELD_ELEMENT_BYTES} B, uncompressed affine encoding). This is the binary coordinate size, not the JSON length.</div>

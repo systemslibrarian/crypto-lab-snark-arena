@@ -81,6 +81,8 @@ The interactive panels run genuine finite-field arithmetic in the browser (`src/
 
 The **Real proof** and **Constraint gap** panels go one step further and run the *production* stack — `snarkjs.groth16.fullProve` / `verify` on circom-compiled circuits and real trusted-setup proving keys — entirely client-side. For the gap lesson, the repository gate independently binds each shipped XOR proving key to its freshly rebuilt R1CS and shared phase-2 PTAU, exports and compares the verification key, and exercises the valid and phantom assignments. The Groth16/PLONK proof-size and timing figures in Exhibits 02–04 remain illustrative (labeled "simulated") and follow snarkjs benchmark conventions.
 
+The Real proof panel times the complete `groth16.fullProve` call after snarkjs has loaded. The measured interval includes witness generation, proving and any WASM or proving-key reads during that call. It describes one browser run.
+
 ## Real SNARKs on GitHub Pages
 
 A real SNARK needs no server: proving and verifying are pure client-side computation. The circuit artifacts are generated once and shipped as static files in `public/zk/` (witness-generator WASM, proving key, verification key, plus the XOR lesson's phase-2 PTAU), with snarkjs vendored in `public/vendor/`. The bundled snarkjs can use independent Web Workers on the served page. Shared-memory execution has separate cross-origin isolation requirements. Circuit artifacts and runtime costs grow with the circuit.

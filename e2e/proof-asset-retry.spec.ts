@@ -11,6 +11,7 @@ test('a temporary proof-library failure can be retried without reloading', async
   await expect(page.locator('#rp-verify')).toBeDisabled();
   await generate.click();
   await expect(result).toContainText('Proof generated in', { timeout: 25_000 });
+  await expect(result).toContainText('The timer starts after snarkjs loads and covers witness generation, proving and any artifact loads during that call.');
   await expect(result).toContainText('out = 35');
   await expect(page.locator('#rp-verify')).toBeEnabled();
 });
