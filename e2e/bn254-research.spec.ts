@@ -9,3 +9,13 @@ test('BN254 note separates estimated security from proof size and correctness', 
   }
   await expect(note.locator('a')).toHaveAttribute('href', 'https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-pairing-friendly-curves-16#section-1.3');
 });
+
+test('BN254 note carries the Ethereum Foundation December 2026 warning, sourced', async ({ page }) => {
+  await page.goto('./#bn254-ef-warning');
+  const note = page.locator('#bn254-ef-warning');
+  await expect(note).toBeVisible();
+  for (const text of ['6 December 2026', 'treated as insecure, including against classical, non-quantum attackers', 'does not describe the attack', 'names no other curve']) {
+    await expect(note).toContainText(text);
+  }
+  await expect(note.locator('a')).toHaveAttribute('href', 'https://blog.ethereum.org/2026/12/06/bn254-security-warning');
+});
