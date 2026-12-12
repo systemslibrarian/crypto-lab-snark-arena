@@ -4,6 +4,9 @@ import { expect, test } from '@playwright/test';
 test('the setup lesson distinguishes shared and circuit-specific phases', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 850 });
   await page.goto('./');
+  const description = page.locator('meta[name="description"]');
+  await expect(description).toHaveAttribute('content', /verify a Groth16 proof.*compare PLONK conceptually.*small-field arithmetic/);
+  await expect(page.locator('#ex3-title')).toHaveText('PLONK: Universal Trusted Setup');
   const setup = page.locator('#exhibit-5 .prose');
   await expect(setup).toContainText('checking the update chain');
   await expect(setup).toContainText('each required phase');
