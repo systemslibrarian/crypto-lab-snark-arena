@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Generate and verify a Groth16 proof, compare PLONK conceptually, and explore circuit and trusted-setup assumptions with small-field arithmetic." />
+  <meta name="description" content="Generate and verify a Groth16 proof, compare PLONK conceptually, and explore circuit and trusted-setup assumptions with small-field arithmetic. Includes the December 2026 BN254 advisory." />
   <title>SNARK Arena</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <script>
@@ -142,9 +142,24 @@
         <p class="cl-hero-sub">zk-SNARKs · Groth16 &amp; PLONK</p>
         <p class="cl-hero-desc">Generate and verify a real Groth16 proof, compare PLONK conceptually, and explore trusted-setup assumptions with small-field arithmetic.</p>
       </div>
-      <aside class="cl-hero-why" aria-label="Why it matters">
+      <aside class="cl-hero-why curve-status-hero" aria-label="Why it matters">
         <span class="cl-hero-why-label">WHY IT MATTERS</span>
-        <p class="cl-hero-why-text">SNARKs secure Zcash, zkEVM rollups, and private identity — billions of dollars of value ride on soundness. Leaking sensitive setup material can undermine soundness for circuits that depend on it. Which secrets matter depends on the proof system.</p>
+        <p class="cl-hero-why-text">Proof verification checks a relation under a proof system's assumptions. It does not certify a curve's security or a setup's provenance. This teaching lab uses BN254; the Ethereum Foundation's December 2026 warning applies even without quantum computers.</p>
+        <!-- Shared wording: crypto-lab/docs/curve-status-2026-12.md -->
+        <section class="curve-status-notice" id="curve-status-2026-12" aria-labelledby="curve-status-title">
+          <div class="curve-status-heading"><h2 id="curve-status-title">Curve status · Dec 2026</h2><button class="bs curve-status-dismiss" id="curve-status-dismiss" type="button">Dismiss curve status notice</button></div>
+          <p>Reviewed <strong>12 December 2026</strong>. These entries record policy and advisory status. They do not disclose an attack.</p>
+          <h3>OFFICIAL ACTION</h3>
+          <ul>
+<li><strong>NSA · 2 December:</strong> National Security Systems must accelerate their move to post-quantum cryptography. The advisory's inventory step flags elliptic curves other than <strong>P-384 and P-521</strong> for ECDH or ECDSA, and separately flags EdDSA and pairing-based cryptography. Those two exceptions apply to that inventory wording; they are not post-quantum protection. <strong>RSA-3072 or P-384</strong> are named as interim classical roots. <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA press release</a> · <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">advisory, §§1–3</a></li>
+<li><strong>Chrome · 3 December, clarified 11 December:</strong> From <strong>15 March 2027</strong>, Chrome intends to reject chains to a <strong>Chrome Root Store</strong> root if <strong>any CA key</strong>, including an intermediate, uses <strong>ECDSA P-256 (secp256r1)</strong>. Affected sites will show a full-page certificate warning. Replacement chains must have no P-256 CA key; CNSA 1.0 compliance is preferred. <strong>Leaf P-256 keys are encouraged to migrate but are not blocked by this rule. Locally trusted private PKIs are excluded.</strong> Chrome recommends hybrid <strong>X25519MLKEM768</strong> and plans Merkle Tree Certificate support in early 2027. It identifies no specific finding behind this policy. <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Chrome announcement</a> · <a href="https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o">Root Program scope</a></li>
+<li><strong>Ethereum Foundation · 6 December:</strong> “BN254 should now be treated as insecure, including against classical, non-quantum attackers.” The warning publishes no attack, cost, or security level. It states that Ethereum L1 and ordinary wallets are unaffected. <a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning">EF warning</a></li>
+</ul>
+          <h3>REPORTED</h3>
+          <p>The <strong>New York Times</strong> reported on 7 December that an unnamed source described a weakness in a weaker form of elliptic-curve cryptography. The curve was not named. Neither AI lab has confirmed that detail. <a href="https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html">Original report</a> · <a href="https://www.inquirer.com/news/nation-world/ai-national-security-break-encryption-elliptic-curve-cryptography-anthropic-openai-china-20261208.html">NYT reporting republished by the Inquirer, 8 December</a></p>
+          <h3>NOT NAMED</h3>
+          <p><strong>Anthropic and OpenAI's 5 December joint statement</strong> says tests of unreleased models found weaknesses in some internet cryptography. It names no affected curve or algorithm. <strong>secp256k1 and BLS12-381 are not named as affected curves in that statement or the EF warning.</strong> “Not named” is not a security guarantee. <a href="https://www.anthropic.com/news/joint-statement-cryptography">Joint statement</a></p>
+        </section>
       </aside>
     </header>
 
@@ -237,7 +252,11 @@
         </div>
         <div class="panel" id="realproof" role="region" aria-labelledby="rp-panel-h">
           <div id="bn254-security" class="trust-banner trust-conceptual"><strong>BN254 security is separate from proof size.</strong> BN254’s 254-bit field does not provide 128-bit security. The draft summarizes an estimate of approximately 100 bits after exTNFS, based on earlier cryptanalysis—not a new break in November 2026. This is an estimated attack cost, not a measured key recovery. The live Groth16 proof still verifies its stated relation; successful verification does not certify the curve’s security. Proof sizes remain 128 bytes compressed and 256 bytes uncompressed. Source: <a href="https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-pairing-friendly-curves-16#section-1.3" target="_blank" rel="noopener noreferrer">CFRG Pairing-Friendly Curves, draft-16 §1.3 (16 November 2026)</a>, an active IRTF Internet-Draft, not a final standard.</div>
-          <div id="bn254-ef-warning" class="trust-banner trust-conceptual" role="note"><strong>December 2026: the Ethereum Foundation says to treat BN254 as insecure.</strong> On 6 December 2026, Ethereum Foundation researchers Justin Drake and Antonio Sanso wrote that BN254 &ldquo;should now be treated as insecure, including against classical, non-quantum attackers.&rdquo; Their post does not describe the attack and names no other curve. This lab still runs on BN254 so you can watch Groth16 work; do not rely on BN254 to protect anything that matters. Source: <a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning" target="_blank" rel="noopener noreferrer">Ethereum Foundation, BN254 security warning (6 December 2026)</a>.</div>
+          <div id="bn254-ef-warning" class="trust-banner trust-conceptual" role="note"><strong>OFFICIAL ACTION · 6 December 2026: the Ethereum Foundation says to treat BN254 as insecure.</strong> Ethereum Foundation researchers Justin Drake and Antonio Sanso warn that BN254 must be treated as insecure even against attackers using ordinary computers. Their post does not describe the attack and names no other curve. It gives no cost or security level and says Ethereum L1 and ordinary wallets are unaffected. This lab still runs on BN254 so you can watch Groth16 work; a successful proof is not evidence of security. Source: <a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning" target="_blank" rel="noopener noreferrer">Ethereum Foundation, BN254 security warning (6 December 2026)</a>.</div>
+          <div class="trust-banner trust-conceptual" role="note">
+            <p><strong>Published history before the advisory.</strong> <a href="https://opencryptology.org/2015/1027.pdf">Kim–Barbulescu (CRYPTO 2016), §§6–7</a>, introduced exTNFS and called for revised pairing key sizes, including Barreto–Naehrig constructions. That paper does not give a BN254-specific numerical estimate. The later <a href="https://link.springer.com/content/pdf/10.1007/s00145-018-9280-5.pdf">Barbulescu–Duquesne paper, §6.2</a>, estimates <strong>99.69 bits for its 256-bit BN example</strong>, summarized as at most 100 bits. The CFRG draft above applies the approximately 100-bit historical estimate to BN254. These older estimates do not explain the December advisory or certify present security.</p>
+            <p><strong>NOT NAMED:</strong> BLS12-381 is a common alternative in pairing-based systems, including <a href="https://eips.ethereum.org/EIPS/eip-2537">Ethereum's EIP-2537</a>. It is not named in the Ethereum Foundation's BN254 warning. That absence is not a security guarantee.</p>
+          </div>
           <h3 class="ph" id="rp-panel-h">Live: Groth16 prove + verify (snarkjs / BN254)</h3>
           <div class="pb">
             <div class="play-control">
@@ -604,6 +623,18 @@
         <p class="objective"><strong>Five questions.</strong> Answer from memory; each reveals an explanation. No score is stored — this is for you.</p>
         <div id="quiz-root"></div>
         <div id="quiz-score" class="play-verdict" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="exhibit" id="further-reading" aria-labelledby="further-reading-title">
+        <h2 class="ex-title" id="further-reading-title">Further reading</h2>
+        <div class="prose"><ul class="reading-list">
+          <li><a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md">Curve status · Dec 2026 — shared dated notice and source links</a>.</li>
+          <li><a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning">Ethereum Foundation, BN254 security warning (6 December 2026)</a> — <strong>OFFICIAL ACTION</strong>; no attack, cost, or security level is published.</li>
+          <li><a href="https://opencryptology.org/2015/1027.pdf">Kim–Barbulescu, Extended Tower Number Field Sieve (CRYPTO 2016), §§6–7</a> — why pairing key sizes needed revision.</li>
+          <li><a href="https://link.springer.com/content/pdf/10.1007/s00145-018-9280-5.pdf">Barbulescu–Duquesne, Updating Key Size Estimations for Pairings, §6.2</a> — the later historical estimate for a specified BN example.</li>
+          <li><a href="https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-pairing-friendly-curves-16#section-1.3">CFRG Pairing-Friendly Curves, draft-16 §1.3</a> — the draft's approximately 100-bit historical estimate for BN254; work in progress.</li>
+          <li><a href="https://eips.ethereum.org/EIPS/eip-2537">EIP-2537</a> — BLS12-381 operations used in Ethereum.</li>
+        </ul></div>
       </section>
 
       <footer class="scripture-footer" role="contentinfo">

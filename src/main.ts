@@ -7,6 +7,7 @@ import { initCeremony } from './ui/ceremony';
 import { initKzg } from './ui/kzg';
 import { initQuiz } from './ui/quiz';
 import { initNav } from './ui/nav';
+import { initCurveStatus } from './ui/curve-status';
 import { runCeremony, SCALAR_R } from './crypto/setup';
 
 // Dark is the only theme. index.html's boot script pins data-theme with a
@@ -141,6 +142,7 @@ function bindLegacyCeremony() {
 }
 
 function init() {
+  initCurveStatus();
   initNav();
   showProofHexes();
   bindLegacyCeremony();

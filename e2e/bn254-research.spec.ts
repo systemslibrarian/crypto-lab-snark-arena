@@ -14,8 +14,9 @@ test('BN254 note carries the Ethereum Foundation December 2026 warning, sourced'
   await page.goto('./#bn254-ef-warning');
   const note = page.locator('#bn254-ef-warning');
   await expect(note).toBeVisible();
-  for (const text of ['6 December 2026', 'treated as insecure, including against classical, non-quantum attackers', 'does not describe the attack', 'names no other curve']) {
+  for (const text of ['6 December 2026', 'treated as insecure even against attackers using ordinary computers', 'does not describe the attack', 'names no other curve']) {
     await expect(note).toContainText(text);
   }
   await expect(note.locator('a')).toHaveAttribute('href', 'https://blog.ethereum.org/2026/12/06/bn254-security-warning');
+  await expect(page.locator('#curve-status-2026-12')).toContainText('BN254 should now be treated as insecure, including against classical, non-quantum attackers.');
 });

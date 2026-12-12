@@ -149,6 +149,16 @@ select:focus-visible,
 .cl-hero-why{flex:0 1 min(40%,26rem);min-width:min(100%,15rem);border:1px solid var(--bord);border-radius:10px;padding:.85rem 1.05rem;background:color-mix(in oklab,var(--acc) 6%,transparent);}
 .cl-hero-why-label{display:block;color:var(--tx);font-size:.68rem;font-weight:700;letter-spacing:.14em;}
 .cl-hero-why-text{margin:.35rem 0 0;color:var(--tx);font-size:.95rem;line-height:1.5;}
+.curve-status-hero{flex:1 1 100%;}
+.curve-status-notice{margin-top:1rem;border-top:1px solid var(--tx3);padding-top:1rem;font-size:.9rem;line-height:1.6;color:var(--tx);}
+.curve-status-notice[hidden]{display:none;}
+.curve-status-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.curve-status-heading h2{font-family:var(--sans);font-size:1.15rem;}
+.bs.curve-status-dismiss{min-height:44px;padding:.5rem .75rem;border-color:var(--tx3);}
+.curve-status-notice h3{margin:1rem 0 .4rem;font-size:.875rem;letter-spacing:.04em;}
+.curve-status-notice ul,.reading-list{padding-left:1.4rem;}
+.curve-status-notice li + li,.reading-list li + li{margin-top:.75rem;}
+.curve-status-notice a,.reading-list a{overflow-wrap:anywhere;}
 @media (max-width:640px){.cl-hero{flex-direction:column;}.cl-hero-why{flex-basis:auto;width:100%;}.cl-hero-main{flex-basis:auto;min-width:0;}}
 
 .wrap { max-width: 1040px; margin: 0 auto; }
