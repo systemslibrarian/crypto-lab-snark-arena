@@ -12,11 +12,16 @@ export function initSemanticOutcomes(): void {
     <button type="button" id="semantic-evaluate">Classify outcome</button><p id="semantic-result" role="status"></p>
     <p>A wrong result plus acceptance is required for soundness evidence. Completeness evidence requires a legitimate, unmodified prover with a domain-valid input/witness under the declared relation. A correct number does not make malformed proof bytes valid. Division identities require a nonzero denominator. Do not count a fault-induced crash as a completeness bug.</p>
     <p>Source: <a href="https://www.usenix.org/conference/usenixsecurity26/presentation/hochrainer" target="_blank" rel="noopener noreferrer">Arguzz: Testing zkVMs for Soundness and Completeness Bugs</a>, pp. 5–10, 12, 20–21. This teaching adaptation does not reproduce zkVM attacks.</p>`;
+  const selection = panel.querySelector<HTMLSelectElement>('#semantic-case')!;
+  const result = panel.querySelector('#semantic-result')!;
+  selection.addEventListener('change', () => {
+    result.textContent = 'Selection changed. Classify this outcome to see its verdict.';
+  });
   panel.querySelector('#semantic-evaluate')!.addEventListener('click',()=>{
-    const kind=panel.querySelector<HTMLSelectElement>('#semantic-case')!.value;
+    const kind = selection.value;
     const c: SemanticOutcome={domainValid:kind!=='domain',expected:7,observed:kind==='wrong'?8:7,
       accepted:['correct','wrong','ineffectual'].includes(kind),honestUnmodifiedProver:kind==='honest',validWitness:kind==='honest',malformedProof:kind==='malformed',crashed:kind==='crash'};
-    panel.querySelector('#semantic-result')!.textContent=classifySemanticOutcome(c);
+    result.textContent = classifySemanticOutcome(c);
   });
   host.append(panel);
 }
