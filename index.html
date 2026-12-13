@@ -228,8 +228,8 @@
             <div id="play-verdict" class="play-verdict" role="status" aria-live="polite"></div>
 
             <div class="controls">
-              <button class="bs" id="play-cheat" type="button">Try to cheat: forge the v2 wire</button>
-              <button class="bs" id="play-reset" type="button" hidden>Stop cheating</button>
+              <button class="bs" id="play-cheat" type="button">Change v2 to 99</button>
+              <button class="bs" id="play-reset" type="button" hidden>Restore computed v2</button>
             </div>
             <p class="hint" id="play-cheat-note"></p>
           </div>
@@ -244,9 +244,9 @@
       <section class="exhibit" id="exhibit-realproof" aria-labelledby="rp-title">
         <div class="ex-row"><span class="ex-num ex-num-live">LIVE</span><span class="badge badge-live">Real Groth16 · runs in your browser</span></div>
         <h2 class="ex-title" id="rp-title">Now Prove It For Real</h2>
-        <p class="objective"><strong>You'll learn:</strong> that none of this is hand-waving. Here is a <em>genuine</em> Groth16 proof of the exact same circuit, generated and verified entirely in your browser with <a href="https://github.com/iden3/snarkjs" target="_blank" rel="noopener noreferrer">snarkjs</a> — no server, no simulation.</p>
+        <p class="objective">Generate and verify a Groth16 proof in your browser with <a href="https://github.com/iden3/snarkjs" target="_blank" rel="noopener noreferrer">snarkjs</a>. This circuit computes the same polynomial, x³ + x + 5, in the BN254 scalar field and publishes its output for the selected x. The small-field playground above tests assignments against the fixed public output 35.</p>
         <div class="prose">
-          <p>The playground above used a toy field so you could read every number. This panel runs the production stack on the same statement <span class="mono-inline">x³ + x + 5 = out</span>: a <a href="zk/cubic.circom" target="_blank" rel="noopener noreferrer">circom circuit</a> compiled to a witness generator, proven over the BN254 curve using the checked-in proving and verification keys. The original setup execution and ceremony trust are not independently verified.</p>
+          <p>The <a href="zk/cubic.circom" target="_blank" rel="noopener noreferrer">Circom circuit</a> is compiled to a witness generator. The prover and verifier use the shipped keys for this circuit. The original setup execution and ceremony trust are unverified.</p>
           <p><strong>Real proving; unverified ceremony provenance.</strong> The README documents a local setup with one contribution in each phase and the strings <span class="mono-inline">-e="random"</span> and <span class="mono-inline">-e="random2"</span>. Published entropy strings alone do not establish leaked toxic waste: <a href="https://github.com/iden3/snarkjs/blob/9a8f1c0083d18b9b5e18f526cfd729e7259423be/src/misc.js" target="_blank" rel="noopener noreferrer">snarkjs also mixes fresh random bytes</a>. This repository lacks authenticated original setup records, contribution transcripts and secret-destruction evidence. Passing proof examples do not certify setup soundness. These keys are demo-only, not production trust material; production requires a verified ceremony and appropriate security assumptions.</p>
           <p>The artifacts — the witness-generator WASM (34 KB), the proving key (3.6 KB), and the verification key — are <strong>static files shipped with the page</strong>. That is precisely why a real SNARK works on GitHub Pages with no backend: proving and verifying are pure client-side computation.</p>
         </div>

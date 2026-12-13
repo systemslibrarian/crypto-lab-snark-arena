@@ -212,8 +212,9 @@ test('playground: the roots sentence reports the field, not the integers', async
   expect(roots.filter((r) => r <= 9)).toEqual([3]); // only one is reachable on the slider
 });
 
-test('playground: forging the v2 wire is caught by a multiplication gate', async ({ page }) => {
-  await page.locator('#play-cheat').click();
+test('playground: changing v2 fails both affected equations and moves keyboard focus', async ({ page }) => {
+  await page.locator('#play-cheat').press('Enter');
+  await expect(page.locator('#play-reset')).toBeFocused();
 
   const cells = await readWitness(page);
   expect(cells.v2, 'the wire really was forged').not.toBe(witnessFor(3).v2);
@@ -222,27 +223,32 @@ test('playground: forging the v2 wire is caught by a multiplication gate', async
   const verdict = page.locator('#play-verdict');
   await expect(verdict).toHaveClass(/pv-bad/);
   const text = await verdict.innerText();
-  expect(text).toContain('Caught cheating');
+  expect(text).toContain('Assignment rejected');
   expect(numAfter(text, 'v2 =')).toBe(cells.v2);
-  expect(text, 'the multiplication constraint is named').toContain('C2');
-  expect(text).toContain('multiplication gate');
+  expect(text).toContain('C2 and C3');
+  expect(text).toContain('checks the displayed equations directly');
 
   const byLabel = Object.fromEntries((await readConstraints(page)).map((r) => [r.label, r]));
   expect(byLabel.C1.ok, 'x·x = v1 is untouched by the forgery').toBe(true);
   expect(byLabel.C2.ok, 'v1·x = v2 must break').toBe(false);
+  expect(byLabel.C3.ok, 'the changed wire must also disagree with out').toBe(false);
   // C2 prints  v1 · x = <true product> ≠ <forged v2>
   const [a, b, product, claimed] = nums(byLabel.C2.evalText);
   expect(m(a * b, R1CS_P)).toBe(product);
   expect(product).not.toBe(claimed);
   expect(claimed).toBe(cells.v2);
 
-  await expect(page.locator('#play-cheat-note')).toContainText('forged');
+  await expect(page.locator('#play-cheat-note')).toContainText('differs from the computed value');
+  const audit = await new AxeBuilder({ page }).include('#playground')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(audit.violations).toEqual([]);
 });
 
 test('playground: leaving cheat mode restores the valid witness', async ({ page }) => {
   await page.locator('#play-cheat').click();
   await expect(page.locator('#play-verdict')).toHaveClass(/pv-bad/);
-  await page.locator('#play-reset').click();
+  await page.locator('#play-reset').press('Enter');
+  await expect(page.locator('#play-cheat')).toBeFocused();
   await expect(page.locator('#play-verdict')).toHaveClass(/pv-ok/);
   expect((await readWitness(page)).v2).toBe(witnessFor(3).v2);
   await expect(page.locator('#play-witness .wv-forged')).toHaveCount(0);
@@ -272,6 +278,8 @@ async function prove(page: Page, x: number): Promise<string> {
 }
 
 test('real proof: the public output the proof commits to is x^3 + x + 5', async ({ page }) => {
+  await expect(page.locator('#exhibit-realproof .objective')).toContainText('fixed public output 35');
+  await expect(page.locator('#exhibit-realproof .objective')).toContainText('BN254 scalar field');
   for (const x of [3, 7, 20]) {
     const text = await prove(page, x);
     const expected = BigInt(x) ** 3n + BigInt(x) + 5n;

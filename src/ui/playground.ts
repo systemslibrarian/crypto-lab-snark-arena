@@ -61,12 +61,13 @@ function renderVerdict(host: HTMLElement, report: WitnessReport, cheating: boole
     host.innerHTML = `<strong>✓ Valid witness.</strong> Every constraint holds and the output wire equals the public statement (${PUBLIC_OUT}). Over this slider's 0–9 range, the public statement already identifies x = ${report.x}. A SNARK can prove knowledge without additional witness disclosure, but cannot hide that public inference. ${rootsSentence()}`;
     return;
   }
-  const failed = report.results.find((r) => !r.holds)!;
   host.className = 'play-verdict pv-bad';
   if (cheating) {
-    host.innerHTML = `<strong>✗ Caught cheating.</strong> Forcing v2 = ${FORGED_V2} breaks constraint <strong>${failed.constraint.label}</strong> (${failed.constraint.human}). A multiplication gate can't be faked — the prover is rejected.`;
+    const failedLabels = report.results.filter((r) => !r.holds).map((r) => r.constraint.label).join(' and ');
+    host.innerHTML = `<strong>✗ Assignment rejected.</strong> Setting v2 = ${FORGED_V2} breaks <strong>${failedLabels}</strong>. This playground checks the displayed equations directly. A separate proof verifier checks the relation encoded in its circuit.`;
     return;
   }
+  const failed = report.results.find((r) => !r.holds)!;
   host.innerHTML = `<strong>✗ Not a satisfying witness.</strong> The multiplication wires are consistent, but x = ${report.x} gives x³ + x + 5 = ${report.computedOut}, so constraint <strong>${failed.constraint.label}</strong> can't equal the public output ${PUBLIC_OUT}. ${rootsSentence()}`;
 }
 
@@ -111,13 +112,25 @@ export function initPlayground(): void {
     if (resetBtn) resetBtn.hidden = !cheating;
     if (cheatNote) {
       cheatNote.textContent = cheating
-        ? 'The v2 wire is forged. Notice a multiplication constraint now fails — soundness in action.'
+        ? 'The v2 wire now differs from the computed value. Compare the failed equations above.'
         : '';
     }
   }
 
-  cheatBtn?.addEventListener('click', () => { cheating = true; toggleCheatUI(); update(); });
-  resetBtn?.addEventListener('click', () => { cheating = false; toggleCheatUI(); update(); });
+  cheatBtn?.addEventListener('click', () => {
+    const hadFocus = document.activeElement === cheatBtn;
+    cheating = true;
+    toggleCheatUI();
+    update();
+    if (hadFocus) resetBtn?.focus();
+  });
+  resetBtn?.addEventListener('click', () => {
+    const hadFocus = document.activeElement === resetBtn;
+    cheating = false;
+    toggleCheatUI();
+    update();
+    if (hadFocus) cheatBtn?.focus();
+  });
 
   update();
 }

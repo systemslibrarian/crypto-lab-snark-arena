@@ -1,6 +1,6 @@
 // Real, in-browser Groth16 proving and verification via snarkjs. This is NOT
-// simulated: it generates a genuine BN254 proof for the SAME circuit as the
-// transparent playground (x^3 + x + 5 = out), using artifacts produced by a
+// simulated: it generates a genuine BN254 proof for the same polynomial as the
+// playground. Its public output is computed from x. The artifacts come from a
 // local setup with unverified original ceremony provenance. Every file is static, served
 // from /zk/ — which is exactly why this works on GitHub Pages with no backend.
 
