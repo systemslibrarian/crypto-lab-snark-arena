@@ -41,3 +41,20 @@ test('deployment cards separate proof statements from application policy', async
     .analyze();
   expect(axe.violations).toEqual([]);
 });
+
+test('the format comparison separates proof equations from circuit tooling', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./#exhibit-4');
+  const comparison = page.getByRole('table', { name: 'Comparison of Groth16 and PLONK proving systems' });
+  const equations = comparison.getByRole('row', { name: /How the circuit becomes equations/ });
+  await expect(equations.getByRole('cell')).toHaveText([
+    'Multiplication constraints encoded as a quadratic arithmetic program (QAP)',
+    'Arithmetic gate equations and permutation constraints that connect their wires',
+  ]);
+  await expect(comparison.getByRole('row', { name: /Setup type/ })).toContainText('supported degree bound');
+  await expect(page.locator('#exhibit-4 .decision-tree')).toContainText('Halo2 is a separate PLONK-style implementation');
+
+  const { violations } = await new AxeBuilder({ page }).include('#exhibit-4')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(violations).toEqual([]);
+});

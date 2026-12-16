@@ -476,12 +476,11 @@
                 <tr><th scope="col">Property</th><th scope="col">Groth16</th><th scope="col">PLONK</th></tr>
               </thead>
               <tbody>
-                <tr><th scope="row">Setup type</th><td>Per-circuit</td><td>Universal (once)</td></tr>
+                <tr><th scope="row">Setup type</th><td>Circuit-specific material</td><td>Reusable within the supported degree bound</td></tr>
                 <tr><th scope="row">Proof size (BN254, uncompressed)</th><td>256 bytes of affine coordinates</td><td>768 bytes in the snarkjs exporter’s proof argument</td></tr>
                 <tr><th scope="row">Runtime</th><td colspan="2">Depends on the circuit, public inputs and verifier implementation.</td></tr>
-                <tr><th scope="row">Circuit language</th><td>R1CS / circom</td><td>PLONKish / Halo2</td></tr>
+                <tr><th scope="row">How the circuit becomes equations</th><td>Multiplication constraints encoded as a quadratic arithmetic program (QAP)</td><td>Arithmetic gate equations and permutation constraints that connect their wires</td></tr>
                 <tr><th scope="row">Trusted setup risk</th><td>Circuit-specific</td><td>Universal SRS</td></tr>
-                <tr><th scope="row">Recursive SNARKs</th><td>Complex</td><td>Native in Halo2 variants</td></tr>
                 <tr><th scope="row">Post-quantum safe</th><td>No (pairing-based)</td><td>No (pairing-based)</td></tr>
                 <tr><th scope="row">Used in</th><td>Zcash Sapling, Semaphore</td><td>Aztec; Polygon zkEVM (2023–2026, wound down)</td></tr>
               </tbody>
@@ -491,9 +490,9 @@
         <div class="panel">
           <h3 class="ph">Decision Tree</h3>
           <div class="pb decision-tree">
-            <p>I need smallest proof for fixed circuit → <strong>Groth16</strong>.</p>
+            <p>I need a compact proof for a fixed circuit → <strong>Groth16</strong>.</p>
             <p>I need circuit flexibility without new ceremonies → <strong>PLONK</strong>.</p>
-            <p>I need recursive composition → <strong>Halo2</strong>.</p>
+            <p>I need recursive composition → <strong>compare implementations that can verify another proof inside a circuit</strong>. Halo2 is a separate PLONK-style implementation, with its own circuit API and commitment choices.</p>
             <p>I need transparent setup → <strong>Zcash Halo2 with IPA, or a transparent STARK</strong>. Halo2 with KZG uses a structured reference string.</p>
             <p>I need a post-quantum design → <strong>consider a suitable hash-based STARK</strong>. Halo2 with IPA still relies on elliptic-curve assumptions.</p>
             <div class="vl" style="margin-top:10px"><strong>Cross-link:</strong> Groth16 and the original KZG-based PLONK shown here rely on pairing-based assumptions. Other PLONK-style variants depend on their choice of commitment scheme. For a hash-based design, see STARK Tower.</div>
