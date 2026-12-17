@@ -14,13 +14,14 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
       - name: Verify the authorized source
         run: |
           set -euo pipefail
           [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main && "$GITHUB_RUN_ATTEMPT" == 1 ]]
-          [[ "$(git rev-parse HEAD^)" = '1da97b57793658cf7022e08486b50d1b5c1e96f6' ]]
+          [[ "$(git rev-parse HEAD^)" = 'f8d9bedeccfb93caf63a66f25dd512c91c9ef7f7' ]]
+          [[ "$(git rev-parse HEAD^^)" = '1da97b57793658cf7022e08486b50d1b5c1e96f6' ]]
           source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
           test "$source" = '083a6f4718860fe82e39a15a6c2d7b39bfcbae748bde01aa3257dfe315522575'
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
@@ -33,6 +34,8 @@ jobs:
           set -euo pipefail
           npx vitest run src/crypto/field.test.ts src/crypto/public-output.test.ts
           npx vitest run src/crypto/setup.test.ts -t "combined tau|incomplete or extra deletion"
+          git show 1da97b57793658cf7022e08486b50d1b5c1e96f6:.github/workflows/deploy.yml > .github/workflows/deploy.yml
+          test "$(git hash-object .github/workflows/deploy.yml)" = "99b47a295654cb92d0934e6a752e49adc8cebbf1"
           npm run build
           npx playwright install chromium
           npx playwright test e2e/ceremony-history.spec.ts e2e/student-review.spec.ts e2e/claims.spec.ts --grep 'ceremony timeline|setup descriptions|rerunning the setup simulation|honest proof|combined secret' --workers=1
