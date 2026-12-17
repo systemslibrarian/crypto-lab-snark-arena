@@ -180,7 +180,7 @@ export function initRealProof(): void {
       out.className = 'calc-box cb-bad';
       const outcome = ok
         ? 'The verifier unexpectedly accepted the changed public output. Treat this check as failed.'
-        : 'The verifier rejects this proof for the changed output. Whether a witness exists for that output is a separate question. The demo keys still have unverified setup provenance.';
+        : 'The Groth16 pairing check rejects the proof for this changed output. Whether a witness exists for that output is a separate question. That rejection gives no evidence of secret destruction or trustworthy setup for these demo keys, whose setup provenance remains unverified.';
       out.innerHTML = `<div class="calc-verdict pv-bad">✗ groth16.verify → ${ok}</div>
         <div class="calc-line">We submitted the original proof with a changed public output (${faked} ≠ ${realOut}). ${outcome}</div>`;
     } catch (err) {
