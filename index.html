@@ -377,7 +377,7 @@
             </div>
             <p id="groth16-chain-status" class="hint" role="status" aria-live="polite">This simulation shows one setup phase. A real two-phase Groth16 setup needs an honest contribution and secret erasure in each required phase.</p>
             <div class="vl" style="margin-top:10px"><strong>One honest participant assumption:</strong> for each required phase, verify the update chain and rely on at least one honest contributor who erased their secret. The contributors can differ between phases. The animation shows one phase and cannot establish those conditions for a real setup. <a href="#exhibit-5">See the toy math and its limits in Exhibit 05 ↓</a></div>
-            <p class="hint">Examples: Zcash&rsquo;s two-phase ceremony — Powers of Tau (phase 1, 87 contributions, Nov 2017&ndash;Apr 2018) followed by the Sapling MPC (phase 2, over 90 contributions, May&ndash;Aug 2018); Hermez (214 participants, 2021); Semaphore (open participation, thousands of contributors).</p>
+            <p class="hint">The <a href="#ceremony-history">ceremony timeline</a> shows how projects documented their setup phases and counted contributions.</p>
           </div>
         </div>
         <div class="vl">
@@ -547,14 +547,15 @@
           </div>
         </div>
 
-        <div class="panel">
+        <div class="panel" id="ceremony-history">
           <h3 class="ph">Ceremony Timeline</h3>
           <div class="pb">
-            <p>Zcash Sprout (2016): 6 collocated participants.</p>
-            <p>Zcash Sapling: two phases, not one. Powers of Tau (phase 1, circuit-independent) accepted <strong>87 contributions</strong> between November 2017 and April 2018; the Sapling MPC (phase 2, circuit-specific) accepted <strong>over 90 contributions</strong> from May to early August 2018.</p>
-            <p>Hermez 1.0 (2021): 214 participants.</p>
-            <p>Semaphore: open participation, thousands of contributors.</p>
-            <p>Ethereum KZG Ceremony for EIP-4844 (2023): approximately 141,000 contributors.</p>
+            <p>The 2016 Zcash Sprout ceremony had six participants working in separate locations. See the <a href="https://github.com/zcash/mpc#zcash-ceremony">project record</a> and <a href="https://openzcash.org/ceremony/road">ceremony archive</a>.</p>
+            <p>Zcash Sapling used a circuit-independent <a href="https://zfnd.org/conclusion-of-the-powers-of-tau-ceremony/">Powers of Tau</a> phase with <strong>87 contributions</strong> in 2017–2018. The circuit-specific <a href="https://zodl.com/completion-of-the-sapling-mpc/">Sapling MPC</a> accepted <strong>over 90 contributions</strong> from May to early August 2018.</p>
+            <p>The <a href="https://hackmd.io/@jbaylina/S1XuzpJXw">Hermez selection record</a> specifies reusing the first 54 contributions from the BN254 Perpetual Powers of Tau and applying a public beacon.</p>
+            <p><a href="https://docs.semaphore.pse.dev/#trusted-setup-ceremony">Semaphore&rsquo;s documented ceremony</a> finished on 13 July 2024 with more than 400 participants.</p>
+            <p>The 2023 <a href="https://blog.ethereum.org/2024/01/23/kzg-wrap">Ethereum KZG ceremony for EIP-4844</a> logged 141,416 contributions.</p>
+            <p class="hint">Counts describe the published records. Review the transcript and trust assumptions for each setup phase separately.</p>
           </div>
         </div>
         <div class="vl">
