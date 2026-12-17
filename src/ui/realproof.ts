@@ -170,8 +170,8 @@ export function initRealProof(): void {
     verifyBtn.disabled = true;
     tamperBtn.setAttribute('aria-disabled', 'true');
     const realOut = snap.publicSignals[0];
-    const faked = String(BigInt(realOut) + 1n); // claim a false public output (big-int safe)
-    setBusy(out, `Claiming a false public output (${faked} instead of ${realOut}) and re-verifying… `);
+    const faked = String(BigInt(realOut) + 1n); // Change the claim supplied with this proof.
+    setBusy(out, `Checking this proof against a changed public output (${faked} instead of ${realOut})… `);
     try {
       const snarkjs = await loadSnarkjs();
       const vk = await ensureVkey();
@@ -180,7 +180,7 @@ export function initRealProof(): void {
       out.className = 'calc-box cb-bad';
       const outcome = ok
         ? 'The verifier unexpectedly accepted the changed public output. Treat this check as failed.'
-        : 'The pairing check rejects the proof for this changed output. That rejection gives no evidence of secret destruction or trustworthy setup for these demo keys.';
+        : 'The verifier rejects this proof for the changed output. Whether a witness exists for that output is a separate question. The demo keys still have unverified setup provenance.';
       out.innerHTML = `<div class="calc-verdict pv-bad">✗ groth16.verify → ${ok}</div>
         <div class="calc-line">We submitted the original proof with a changed public output (${faked} ≠ ${realOut}). ${outcome}</div>`;
     } catch (err) {

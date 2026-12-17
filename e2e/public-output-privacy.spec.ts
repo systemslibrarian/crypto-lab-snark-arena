@@ -149,6 +149,7 @@ test('checking a changed public output keeps keyboard focus through the verdict'
   await page.keyboard.press('Enter');
   await expect(output).toContainText('groth16.verify → false', { timeout: 60_000 });
   await expect(output).toContainText('(36 ≠ 35)');
+  await expect(output).toContainText('Whether a witness exists for that output is a separate question.');
   await expect(tamper).toBeFocused();
   await expect(tamper).toBeEnabled();
   const scan = await new AxeBuilder({ page }).include('#realproof').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
