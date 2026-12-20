@@ -22,9 +22,9 @@ jobs:
       - name: Verify reviewed parent and changed files
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = "be1cf5fb32b0d14a9b957f11199e0650777bc81d"
+          test "$(git rev-parse HEAD^)" = "edc4fdb9df06c2d903f03e9c552fec51227ccaa0"
           git diff --name-only HEAD^ HEAD | LC_ALL=C sort > /tmp/snark-student-reviewed-paths
-          printf '%s\n' .github/workflows/deploy.yml e2e/claims.spec.ts src/ui/realproof.ts | diff - /tmp/snark-student-reviewed-paths
+          printf '%s\n' .github/workflows/deploy.yml | diff - /tmp/snark-student-reviewed-paths
           test "$(git rev-parse HEAD:e2e/claims.spec.ts)" = "f844b999c4e64bb21ae2815dfa8983cb850603bc"
           test "$(git rev-parse HEAD:src/ui/realproof.ts)" = "491150661f8d1b368fe2d54919e1cfb433f0554d"
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
@@ -36,7 +36,18 @@ jobs:
       - run: npm exec -- vite build
       - run: npm exec -- playwright install --with-deps chromium --only-shell
       - run: |
-          npm exec -- playwright test e2e/claims.spec.ts e2e/public-output-privacy.spec.ts e2e/proof-asset-retry.spec.ts --grep 'reported size is counted|groth16.verify returns true|proof mechanics disclose|temporary verification-key failure' --workers=1
+          cat > playwright.reviewed.config.ts <<'CONFIG'
+          import { defineConfig } from '@playwright/test';
+          import base from './playwright.config';
+          export default defineConfig({
+            ...base,
+            webServer: {
+              ...base.webServer,
+              command: 'npm run preview -- --port 4303 --strictPort',
+            },
+          });
+          CONFIG
+          npm exec -- playwright test --config playwright.reviewed.config.ts e2e/claims.spec.ts e2e/public-output-privacy.spec.ts e2e/proof-asset-retry.spec.ts --grep 'reported size is counted|groth16.verify returns true|proof mechanics disclose|temporary verification-key failure' --workers=1
       - name: Verify reviewed production assets
         run: |
           set -euo pipefail
