@@ -49,10 +49,10 @@ const QUESTIONS: Question[] = [
     explain: 'A genuine opening needs (f − y) to be divisible by (x − z), which only happens when y = f(z). For a lie the remainder is nonzero, so no SRS combination yields the proof — unless you know τ and divide in the exponent directly.',
   },
   {
-    q: 'Why are Groth16 and the original KZG-based PLONK comparison vulnerable to quantum computers?',
+    q: 'Why are Groth16 and the original KZG-based PLONK comparison vulnerable to a sufficiently large, fault-tolerant quantum computer?',
     options: [
       'They use hash functions',
-      'They rely on pairing-based (discrete-log) assumptions a quantum computer could break',
+      'They rely on pairing-based (discrete-log) assumptions such a machine could undermine',
       'Their proofs are too small',
       'They require interaction',
     ],
