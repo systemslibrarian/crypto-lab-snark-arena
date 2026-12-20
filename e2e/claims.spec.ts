@@ -302,6 +302,14 @@ test('real proof: the reported size is counted from the proof object and matches
   expect(bytes, 'Groth16 A + B + C, uncompressed').toBe(256);
   expect(text).toContain('uncompressed affine encoding');
   expect(text).toContain('not the JSON length');
+  await expect(page.locator('#rp-out')).toContainText(
+    'The third coordinate shown for each point is a projective coordinate used by the API. The affine size counts the first two coordinates only, with two base-field elements per G2 coordinate.',
+  );
+  const pointDisplays = page.locator('#rp-out .rp-pt');
+  await expect(pointDisplays).toHaveCount(3);
+  for (const point of await pointDisplays.all()) {
+    await expect(point.locator('br')).toHaveCount(2);
+  }
 
   // Exhibit 02 quotes the same uncompressed figure in prose; they must agree.
   expect(await page.locator('#exhibit-2').innerText()).toContain(`${bytes} bytes (BN254, uncompressed)`);
