@@ -5,14 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run typecheck && npm run test:maintenance && vite build",
+    "build": "npm run reading:check && npm run typecheck && npm run test:maintenance && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:a11y": "playwright test",
     "test:mutations": "node scripts/mutations.mjs --circom zkbuild/circom",
-    "test:maintenance": "node --test tests/maintenance-controls.node.mjs"
+    "test:maintenance": "node --test tests/maintenance-controls.node.mjs",
+    "reading:write": "node scripts/reading-sync.mjs write",
+    "reading:check": "node scripts/reading-sync.mjs check"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",

@@ -1,0 +1,10 @@
+[
+  {
+    "label": "Groth16 construction",
+    "citation": "Jens Groth. On the Size of Pairing-Based Non-interactive Arguments. Advances in Cryptology – EUROCRYPT 2016, 2016, pp. 305-326.",
+    "doi": "10.1007/978-3-662-49896-5_11",
+    "catalogId": "CL240",
+    "checkedUtc": "2026-12-21",
+    "note": "The original publication defining the pairing-based proof construction."
+  }
+]
