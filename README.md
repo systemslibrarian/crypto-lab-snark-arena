@@ -30,6 +30,8 @@ The **New York Times** reported on 7 December that an unnamed source described a
 
 SNARK Arena runs genuine Groth16 proving and verification (Groth, EUROCRYPT 2016) and compares original PLONK (Gabizon et al., 2019) in conceptual panels. The setup visualizers use illustrative finite-field arithmetic. Both are succinct non-interactive arguments of knowledge: under their security assumptions, they prove knowledge of a witness satisfying a circuit without disclosing additional information beyond the public statement, in small proofs. That statement can itself reveal the witness. Computational soundness concerns false statements, for which no valid witness exists. Knowledge soundness adds an extraction requirement for a successful prover. The verifier does not perform that extraction. See [Groth (2016), §2.2](https://doi.org/10.1007/978-3-662-49896-5_11). Groth16 produces 128-byte proofs on BN254 with per-circuit trusted setup — that is the compressed encoding; the same three group elements occupy 256 bytes in a fixed-width uncompressed affine encoding. The browser API returns an object and the snarkjs CLI writes JSON. Groth16 verification also does work per public signal. The original PLONK comparison uses an illustrative size and a universal trusted setup reusable within its circuit-size bound. Both rely on pairing-based assumptions and are not post-quantum secure.
 
+At the end of the page, a Python **Challenge** asks you to write the constraint-gap attack yourself: build an assignment that the weak XOR relation accepts and the repaired relation rejects, and measure how often your program wins. See [Challenge](#challenge-make-the-weak-xor-relation-claim-a-phantom-output) below.
+
 ## When to Use It
 
 - ✅ Groth16: stable circuits where compact proofs and low verification cost matter, such as Zcash Sapling and Semaphore-style deployments.
@@ -72,9 +74,19 @@ git clone https://github.com/systemslibrarian/crypto-lab-snark-arena
 cd crypto-lab-snark-arena
 npm install
 npm run dev      # dev server
-npm test         # crypto-core unit tests (Vitest)
+npm test         # Python kit tests, then the Vitest unit tests
 npm run build && npm run test:a11y   # production build + WCAG a11y gate
 ```
+
+## Build & Verify
+
+| Command | What it checks |
+| --- | --- |
+| `npm test` | the Python kit's 9 tests (`python/tests`), then 70 Vitest cases in 8 files: 62 in `src/crypto/*.test.ts` and 8 for the Challenge game in `src/challenge/phantom-output.test.ts` |
+| `npm run build` | the reading list, the type check, 9 maintenance tests (`tests/maintenance-controls.node.mjs`) and the production build |
+| `npm run test:a11y` | 80 Playwright tests in 14 files against the production build, including the WCAG gate and the 13 Challenge tests in `e2e/challenge.spec.ts` |
+| `npm run test:challenge-mutations` | 41 deliberate mistakes in the Challenge game (`scripts/challenge-mutations.mjs`); each must make its named unit test fail |
+| `npm run test:mutations` | the focused mutation of the repaired XOR circuit; needs the circom compiler built by `scripts/verify-cubic-wasm.py` |
 
 ## Curve status sources
 
@@ -103,10 +115,21 @@ npm run build && npm run test:a11y   # production build + WCAG a11y gate
 4. **Head-to-head** comparison on the same circuit, with a decision tree.
 5. **The trusted-setup problem in depth** — a **small-field powers-of-tau model** showing the combined secret `τ = τ₁·τ₂·…·τₙ` as a running product (toggle who deletes their toxic waste), and a **toy KZG opening exercise** illustrating how disclosure of a setup value changes the assurance behind a verification result.
 6. **Production deployments** in Zcash, WorldID/Semaphore, and zkLogin, with Polygon zkEVM kept as a historical case (wound down in 2026).
+7. **Challenge** — write the constraint-gap attack yourself in Python and measure how often it works (see below).
+
+## Challenge: make the weak XOR relation claim a phantom output
+
+The last panel on the page runs your own Python in the browser (Pyodide). Kind: Build. Level: Advanced.
+
+- **What your program receives.** `def build_input(oracle) -> dict:` gets an oracle with one free method, `oracle.info()`, at most 8 calls per game. It returns `{"a": ..., "out": ..., "r": ...}` as decimal text: a public input `a` that is not a bit (drawn fresh from the BN254 scalar field, never 0, 1 or (r + 1)/2), a claimed XOR output `out` (a fresh 0 or 1), and the field size `r`.
+- **What it must return.** The whole public assignment `{"a": ..., "b": ..., "out": ...}`, three decimal texts of whole numbers from 0 to r − 1 (digits only, no sign, no leading zeros). Anything else stops the run as an error.
+- **How a game is won.** The assignment keeps the game's `a` and `out`; the lab's `weakXorRelation` accepts it (out = a + b − 2ab mod r); `intendedXor` has no output for it, because a and b are not both bits; and the lab's `repairedXorRelation`, which also checks a(a − 1) = 0 and b(b − 1) = 0, rejects it. The game judges with these relation functions from `src/crypto/constraint-gap.ts`. It does not make a Groth16 proof in every game; the case study above it shows the real proofs.
+- **Predicted results.** The worked solution solves the linear equation for b in the field, b = (out − a)(1 − 2a)⁻¹ mod r, and wins every game. The starter returns b = 0 and wins none, because a is never 0 or 1. The control, which divides as whole numbers instead of in the field, also gets b = 0 and wins none. A program that does not solve the equation wins a game with probability at most 1/r.
+- **Python kit.** The page offers `snark-arena-python-kit.zip`, built from `python/`: the starter, the worked solution, `oracle.py` (a separate standard-library version of both relations and the game rules), `run_game.py`, a fixture computed with Python integers from the field order in EIP-197, and the kit's own tests. Run `python3 run_game.py starters/phantom_output.py` with Python 3.10 or newer.
 
 ## Real math, not mock-ups
 
-The interactive panels run genuine finite-field arithmetic in the browser (`src/crypto/`): the R1CS witness check, modular inverse/exponentiation, polynomial division, the powers-of-tau SRS, KZG commit/open/verify, and the weak/repaired XOR relation over the BN254 scalar field. The R1CS playground uses the toy field `F₈₁₉₁`; the ceremony and KZG exhibits use `F₁₇` with a group of order 17 encoded mod 103, so every value is small enough to verify by hand. Real systems use the same constructions on 254-bit curves. The cryptographic core has no UI dependencies and is unit-tested in isolation: `npm test` runs 51 Vitest cases (`src/crypto/*.test.ts`) — field KATs and homomorphism/Fermat properties, the powers-of-tau product and SRS encodings, KZG commit/open/verify round-trips, verify-rejects-a-lie, the leaked-`τ` forgery, R1CS witness checks, and independent XOR-domain/residue/public-signal checks.
+The interactive panels run genuine finite-field arithmetic in the browser (`src/crypto/`): the R1CS witness check, modular inverse/exponentiation, polynomial division, the powers-of-tau SRS, KZG commit/open/verify, and the weak/repaired XOR relation over the BN254 scalar field. The R1CS playground uses the toy field `F₈₁₉₁`; the ceremony and KZG exhibits use `F₁₇` with a group of order 17 encoded mod 103, so every value is small enough to verify by hand. Real systems use the same constructions on 254-bit curves. The cryptographic core has no UI dependencies and is unit-tested in isolation: `npm run test:unit` runs 62 Vitest cases in `src/crypto/*.test.ts` — field KATs and homomorphism/Fermat properties, the powers-of-tau product and SRS encodings, KZG commit/open/verify round-trips, verify-rejects-a-lie, the leaked-`τ` forgery, R1CS witness checks, and independent XOR-domain/residue/public-signal checks.
 
 **The verification inputs.** A KZG verifier checks `e(C·g⁻ʸ, g) = e(π, g^(τ−z))` using the commitment `C`, proof `π`, public claim `(z, y)`, and public setup points. The setup includes an encoded point for `τ`. The verifier has no access to the scalar `τ`. The browser calculates the related exponent equality `f(τ)−y = q(τ)(τ−z)` directly in its toy field. [Kate, Zaverucha and Goldberg §3.2, VerifyEval](https://cacr.uwaterloo.ca/techreports/2010/cacr2010-10.pdf).
 

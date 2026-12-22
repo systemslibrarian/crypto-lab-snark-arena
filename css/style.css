@@ -679,3 +679,50 @@ button { font-family: var(--mono); font-size: 12px; padding: 10px 15px; border-r
 #further-reading ul { padding-left: 1.25rem; list-style: disc; }
 #further-reading li + li { margin-top: 0.9rem; }
 #further-reading a { color: var(--tx); text-decoration: underline; text-underline-offset: 0.12em; }
+
+/* ── Student Challenge (the shared panel brings its own stylesheet) ── */
+/* The shared stylesheet draws the callout, its link and the two badges with --accent. */
+.challenge-callout, #challenge { --accent: var(--acc2); }
+.challenge-callout { background: var(--overlay-c); margin: 0 0 12px; }
+.challenge-callout a { font-weight: 700; }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--acc);
+  --student-accent-hover: var(--acc2);
+  --student-accent-ink: #fff;
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--elev);
+  --student-surface: var(--surf);
+  --student-surface-2: var(--elev);
+  --student-surface-3: var(--bord);
+  --student-border: var(--bord);
+  --student-border-strong: var(--tx3);
+  --student-text: var(--tx);
+  --student-text-dim: var(--tx2);
+  --student-text-muted: var(--tx3);
+  --student-neutral: var(--tx2);
+  --student-neutral-bg: var(--elev);
+  --student-ok: var(--ok);
+  --student-ok-bg: color-mix(in srgb, var(--ok) 12%, var(--surf));
+  --student-ok-ink: var(--tx);
+  --student-warning: var(--warn);
+  --student-warning-bg: color-mix(in srgb, var(--warn) 12%, var(--surf));
+  --student-alarm: var(--err);
+  --student-alarm-bg: color-mix(in srgb, var(--err) 12%, var(--surf));
+  --student-alarm-ink: var(--tx);
+  --student-mono: var(--mono);
+  --student-display: var(--sans);
+  margin: 0 0 26px;
+  padding: 17px 18px;
+  border: 1px solid var(--bord);
+  border-radius: 6px;
+  /* Clears the sticky site bar and the exhibit menu when a link scrolls here. */
+  scroll-margin-top: 7.5rem;
+}
+/* White on the lab's accent stays readable when the pointer is over the primary button. */
+#challenge .action-btn.primary:hover { background-color: color-mix(in srgb, var(--acc) 85%, #000); }
+/* Many code fonts join -> and == into one sign that a beginner cannot type. */
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+@media (max-width: 640px) {
+  #challenge { padding: 14px 12px; }
+}

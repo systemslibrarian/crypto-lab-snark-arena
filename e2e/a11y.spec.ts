@@ -4,14 +4,15 @@ import { boot, driveAllStates, expectBaselineNotStale, NARROW } from './gate';
 /**
  * WCAG A/AA regression gate for SNARK Arena.
  *
- * Twenty-three states per theme at desktop and phone width: the R1CS playground
+ * Twenty-five states per theme at desktop and phone width: the R1CS playground
  * satisfying, unsatisfying and forged; the REAL snarkjs Groth16 proof
  * generated, verified and tampered (an exhibit the previous gate never drove at
  * all); the constraint-gap baseline, retired state, phantom-output comparison
  * and proof-tampering control; the ceremony chain; the live ceremony with an honest deleter, with
  * nobody deleting and re-randomised; the KZG opening honest and forged; the
- * quiz answered wrong and then completed; and the scrolled state where
- * `#to-top` and the scroll-spy chip exist.
+ * quiz answered wrong and then completed; the scrolled state where
+ * `#to-top` and the scroll-spy chip exist; and the Challenge with a finished
+ * batch and with a run that stopped on an error.
  *
  * See `gate.ts` for why nothing is injected into the page, why each scan
  * asserts its content first, and why `violations` is not the whole oracle.

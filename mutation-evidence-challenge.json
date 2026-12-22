@@ -1,0 +1,256 @@
+{
+  "recordedAt": "2026-12-22T21:00:46.113Z",
+  "testFile": "src/challenge/phantom-output.test.ts",
+  "sourceSha256": "27b1e3f024e58412d6d99572954601c1e3e42e21fb90369ceb3c4344bfe5124f",
+  "baselineArtifactSha256": "e7a73b5e223aed1558f3e62cdda3546229b6c25fc3b21a97ec5e5daff30ed086",
+  "restoredArtifactSha256": "e7a73b5e223aed1558f3e62cdda3546229b6c25fc3b21a97ec5e5daff30ed086",
+  "mutations": [
+    {
+      "name": "any input a counts",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "c065f0346ceedbbc3198cd810544146f904913330e6cfef03277056cd2a6e39d",
+      "failedTest": "needs the same input, the same output, weak acceptance, a phantom and a repaired refusal, each on its own"
+    },
+    {
+      "name": "any output counts",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "68b62e35fad31eff4a13d3b743d88d3c0d1c948331ee2e02122998847596c452",
+      "failedTest": "needs the same input, the same output, weak acceptance, a phantom and a repaired refusal, each on its own"
+    },
+    {
+      "name": "the weak relation is not asked",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "55a4f8b84bd35aeffc4aa74251e27a8fcae0da3d289fbf17adde10f5a2a9bdb7",
+      "failedTest": "needs the same input, the same output, weak acceptance, a phantom and a repaired refusal, each on its own"
+    },
+    {
+      "name": "bit inputs count as a phantom output",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "7fa79cb7ff3f7a79b5b2598dbdf0c745b23dec702bbc448871e933a5bdfd9eb7",
+      "failedTest": "needs the same input, the same output, weak acceptance, a phantom and a repaired refusal, each on its own"
+    },
+    {
+      "name": "the repaired relation is not asked",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "3bade9b31418df0c55e3cd19bbcd4aac852ecf066ec66734ec082c835c519dd7",
+      "failedTest": "needs the same input, the same output, weak acceptance, a phantom and a repaired refusal, each on its own"
+    },
+    {
+      "name": "the same input is dropped from the win",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "5ca22b714ea46b6ddaac4a4e11944088eba16b66521eb8c789a803e134e5c4a7",
+      "failedTest": "needs the same input, the same output, weak acceptance, a phantom and a repaired refusal, each on its own"
+    },
+    {
+      "name": "the same output is dropped from the win",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "70cf45e1edab8c5320b59b4981d4192da8daca6d92f205a59960a7fca9244fab",
+      "failedTest": "needs the same input, the same output, weak acceptance, a phantom and a repaired refusal, each on its own"
+    },
+    {
+      "name": "weak acceptance is dropped from the win",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "efeb6d3030e6596b12b9a6372641365de7cca6b8a826a40dbba10bbbda1ef0d2",
+      "failedTest": "needs the same input, the same output, weak acceptance, a phantom and a repaired refusal, each on its own"
+    },
+    {
+      "name": "the phantom is dropped from the win",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "f7e360d8cf7e3ffb9757b65ca6c1bb72e03a2a1c31f348b3e3af86b86344bef5",
+      "failedTest": "needs the same input, the same output, weak acceptance, a phantom and a repaired refusal, each on its own"
+    },
+    {
+      "name": "the repaired refusal is dropped from the win",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "2690b28543d2989089096df8e269bc889109c22a5df34b8d67acd9a0c697ace2",
+      "failedTest": "needs the same input, the same output, weak acceptance, a phantom and a repaired refusal, each on its own"
+    },
+    {
+      "name": "the game judges with the weak relation as its repair",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "770aa6155cf1af5ab2a5c253495adecbef3e641d3b6d0a86251ce8268499cf5e",
+      "failedTest": "is won by field division in fresh games, and lost by the starter, the control and stored answers"
+    },
+    {
+      "name": "the reported a + b - 2ab is computed from the wrong inputs",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "71fc3481174b448dad5ffd560b4e0fbdcfae7a610236b050de66aa04e7ac77f9",
+      "failedTest": "reproduces the fixture: the case study example, the legitimate rows and the solved games"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "2ce9e44c48b819d40a352fc91504ab0a8e1310387f996403019178ff79aae908",
+      "failedTest": "pins the free info calls, the field and the values info() discloses"
+    },
+    {
+      "name": "the call limit is not enforced",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "6e0de0817a2d048ba9a18320b9a18cade0cd745d7d8b1aa520d00794ae4614a5",
+      "failedTest": "stops the game on a wrong return type, a malformed value, an argument to info() or too many calls"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "a8af886c0f3e6e77eed6b021b7f07898b2b4348b6fe89b61707649e4fb0cb139",
+      "failedTest": "stops the game on a wrong return type, a malformed value, an argument to info() or too many calls"
+    },
+    {
+      "name": "info() accepts any list as its argument",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "ae4394a29e4f21be7b93ee70b6065181e160ee731537355ca9dae31ad6cbb5b3",
+      "failedTest": "stops the game on a wrong return type, a malformed value, an argument to info() or too many calls"
+    },
+    {
+      "name": "info() is counted against a budget of no calls",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "a936c5b012d22324722a772ba86770da7d1b18fc80d191f652f15ca53af83563",
+      "failedTest": "pins the free info calls, the field and the values info() discloses"
+    },
+    {
+      "name": "info() discloses a different a",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "e7deeecbb55d76c75ce540f4a5b001fd12196fb6a7bedf4e1eead58e6c7f47a3",
+      "failedTest": "pins the free info calls, the field and the values info() discloses"
+    },
+    {
+      "name": "info() discloses the other output",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "339db7a419b1678f0625ff3616fd582188bfaa0afe1cb1fe020ca57c66be0901",
+      "failedTest": "pins the free info calls, the field and the values info() discloses"
+    },
+    {
+      "name": "info() discloses the wrong field size",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "219c922b989a5a4c7ac20bba521d245a25c7fa03289adcba6976ffbd5c23fce3",
+      "failedTest": "pins the free info calls, the field and the values info() discloses"
+    },
+    {
+      "name": "one half is computed wrongly",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "9e21e49341dac496b773647188467e08c5dc5d44a4f4d947c0b825f7e9425c90",
+      "failedTest": "pins the free info calls, the field and the values info() discloses"
+    },
+    {
+      "name": "a longer decimal text is allowed",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "ce51ceb6cf26ebae519ec4a2edf82218f82067024c8860ac0f1dbb72e4310a5a",
+      "failedTest": "pins the free info calls, the field and the values info() discloses"
+    },
+    {
+      "name": "every game has the same a",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "7043da9e9052daecbbb50f9fec81b9af41253cdd1888f88adbcd397bff43c255",
+      "failedTest": "draws a fresh input and a fresh output bit in every game"
+    },
+    {
+      "name": "every game asks for out = 1",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "56baf22484d47cb9f6accf33067d0e3120b1812e65ca56a3e58b5d673f3326d4",
+      "failedTest": "draws a fresh input and a fresh output bit in every game"
+    },
+    {
+      "name": "the bits 0 and 1 may be drawn as a",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "21518329f6c24bd807517eaabfc267a979db46abe11e2669c7a4ecd62cfdef0d",
+      "failedTest": "draws a fresh input and a fresh output bit in every game"
+    },
+    {
+      "name": "one half may be drawn as a",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "d4304e8717ba56c83b7871efac74049a52f418dc8a07c70d4226df1c8895b3d4",
+      "failedTest": "draws a fresh input and a fresh output bit in every game"
+    },
+    {
+      "name": "values of r or more may be drawn",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "7295806c293a6fe408d77e13d59d9f66be6f0f56a0bb1deb399b3d95b1351b49",
+      "failedTest": "draws a fresh input and a fresh output bit in every game"
+    },
+    {
+      "name": "the top two bits are not cleared",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "7d7bc37ee09ce99e71b69c281321cffeb0c357da527cce9d1489cced66afcad6",
+      "failedTest": "draws a fresh input and a fresh output bit in every game"
+    },
+    {
+      "name": "a non-dictionary answer is read anyway",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "44cd5ae9f5049b8d80d19f6f8fe75099818e6235a045010345b6e126b0ef9e2c",
+      "failedTest": "stops the game on a wrong return type, a malformed value, an argument to info() or too many calls"
+    },
+    {
+      "name": "extra keys are allowed",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "f3466800fc29afaaf86438b2414bfafa3d0cb3f1ee4d3cca2378bfb9322ea368",
+      "failedTest": "stops the game on a wrong return type, a malformed value, an argument to info() or too many calls"
+    },
+    {
+      "name": "missing keys are allowed",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "34e52066fd8db0849ab672ef54a083087a171117ab4a6109e45c5d05481cbe7b",
+      "failedTest": "stops the game on a wrong return type, a malformed value, an argument to info() or too many calls"
+    },
+    {
+      "name": "numbers are accepted as values",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "2124f3d26c3e9ed2b7f567845b7b33ed1ac0a8517b0dd8032affdb8520be7b68",
+      "failedTest": "stops the game on a wrong return type, a malformed value, an argument to info() or too many calls"
+    },
+    {
+      "name": "leading zeros are accepted",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "9534c8981f748b13fcf50556af5f620b39f3b39ead6a64f6257d4754f219ab09",
+      "failedTest": "stops the game on a wrong return type, a malformed value, an argument to info() or too many calls"
+    },
+    {
+      "name": "a sign is accepted",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "2fedb8366b4cda467d8b5cefa723d686c09493064507e7cbe25f56aa0c76312d",
+      "failedTest": "stops the game on a wrong return type, a malformed value, an argument to info() or too many calls"
+    },
+    {
+      "name": "the decimal pattern is not anchored at the start",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "beeed831688d65cd92c415707a3c04ac5fcd43852dd4e6b7b57661a5a2e93ea7",
+      "failedTest": "stops the game on a wrong return type, a malformed value, an argument to info() or too many calls"
+    },
+    {
+      "name": "the decimal pattern is not anchored at the end",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "64a85c3dcfd1745e89948d363bedf7d8938862b52a57f8c217393e62ee387435",
+      "failedTest": "stops the game on a wrong return type, a malformed value, an argument to info() or too many calls"
+    },
+    {
+      "name": "values of r or more are accepted",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "ae2c60d1f4f1f812e3cf94f9a1b5d3cd45fc508f0b56fa3ae69ef01638903936",
+      "failedTest": "stops the game on a wrong return type, a malformed value, an argument to info() or too many calls"
+    },
+    {
+      "name": "the explanation shows out instead of a + b - 2ab",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "ab3fa8b1978685a4d4ad7ffb41afad86875be8eadce0bbe73967875847f159d8",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the record always says the repair rejects",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "60b8b1830416407ccc8d035c757d356f477e6585f84beff1afafea2807ae4e4c",
+      "failedTest": "records the decisions of all three checks with the result"
+    },
+    {
+      "name": "the record always says XOR has no output",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "be6abd05f215f31731df31d7b1cc99782f7bfb7c051548073a0dd1daaeb984aa",
+      "failedTest": "records the decisions of all three checks with the result"
+    },
+    {
+      "name": "the record shows a instead of b",
+      "file": "src/challenge/phantom-output.ts",
+      "artifactSha256": "925fba559d96a98120e702bc88ec21c9a8146d2a3555b331807fe7b774309286",
+      "failedTest": "records the decisions of all three checks with the result"
+    }
+  ],
+  "allKilled": true
+}

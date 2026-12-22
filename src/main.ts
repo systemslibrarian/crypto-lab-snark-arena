@@ -9,6 +9,7 @@ import { initQuiz } from './ui/quiz';
 import { initNav } from './ui/nav';
 import { initCurveStatus } from './ui/curve-status';
 import { runCeremony, SCALAR_R } from './crypto/setup';
+import { mountSnarkArenaChallenge } from './student-challenge';
 
 // Dark is the only theme. index.html's boot script pins data-theme with a
 // literal before first paint and overwrites any stored preference, so there is
@@ -154,6 +155,24 @@ function init() {
   initCeremonyAudit();
   initKzg();
   initQuiz();
+  initChallenge();
+}
+
+/** Mount the Challenge after every exhibit has been drawn, so links to it land in the right place. */
+function initChallenge() {
+  const challenge = document.getElementById('challenge');
+  if (!challenge) return;
+  mountSnarkArenaChallenge(challenge);
+
+  // Earlier Challenge links in the Crypto Lab catalog used these two names.
+  const openOldLinks = (): void => {
+    if (location.hash !== '#student-adversary' && location.hash !== '#attack-challenge') return;
+    history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+    challenge.scrollIntoView({ block: 'start' });
+  };
+  if (location.hash === '#challenge') challenge.scrollIntoView({ block: 'start' });
+  openOldLinks();
+  window.addEventListener('hashchange', openOldLinks);
 }
 
 if (document.readyState === 'loading') {
