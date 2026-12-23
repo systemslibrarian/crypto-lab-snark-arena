@@ -1,0 +1,7 @@
+[
+  { "id": "stark-tower", "title": "STARK Tower" },
+  { "id": "zk-arena", "title": "ZK Arena" },
+  { "id": "bulletproofs", "title": "Bulletproofs" },
+  { "id": "zk-proof-lab", "title": "ZK Proof Lab" },
+  { "id": "mpcith-sign", "title": "MPCitH Sign" }
+]

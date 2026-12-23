@@ -657,13 +657,34 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Defining-construction and implementation specifications for the components named below.</p>
-    <ul>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
       <li><strong>Groth16 construction.</strong> Jens Groth. On the Size of Pairing-Based Non-interactive Arguments. Advances in Cryptology – EUROCRYPT 2016, 2016, pp. 305-326. <a href="https://doi.org/10.1007/978-3-662-49896-5_11" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-49896-5_11</a>. The original publication defining the pairing-based proof construction.</li>
+      <li><strong>Computation-constraint mismatches in ZKP programs.</strong> Arman Kolozyan, Bram Vandenbogaerde, Janwillem Swalens, Lode Hoste, Stefanos Chaliasos, Coen De Roover. Language-Agnostic Detection of Computation-Constraint Inconsistencies in ZKP Programs via Value Inference. 2026 IEEE Symposium on Security and Privacy (SP), 2026, pp. 3091-3110. <a href="https://doi.org/10.1109/sp63933.2026.00207" target="_blank" rel="noopener noreferrer">doi:10.1109/sp63933.2026.00207</a>. Models how the computation that produces a witness and the constraints the verifier checks can disagree, sorts the resulting vulnerabilities into a taxonomy and reports 15 previously unknown ones in six ZKP projects; the constraint-gap case study and the Challenge adapt this paper&#39;s XOR example and its phantom output.</li>
+      <li><strong>Underconstrained circuits.</strong> Shankara Pailoor, Yanju Chen, Franklyn Wang, Clara Rodríguez-Núñez, Jacob Van Geffen, Jason Morton, Michael A. Chu, Brian Gu, Yu Feng, Işıl Dillig. Automated Detection of Under-Constrained Circuits in Zero-Knowledge Proofs. Proceedings of the ACM on Programming Languages 7 (PLDI), 2023, pp. 1510-1532. <a href="https://doi.org/10.1145/3591282" target="_blank" rel="noopener noreferrer">doi:10.1145/3591282</a>. Explains how a circuit compiled from a ZKP language such as Circom can be underconstrained, admitting more than one witness for the same input so that a malicious prover gets a proof accepted that should be rejected, and finds such circuits automatically with SMT solving (QED²): the wider class of bug behind the lab&#39;s warning on under-constrained relations.</li>
+      <li><strong>Original KZG commitment paper.</strong> Aniket Kate, Gregory M. Zaverucha, Ian Goldberg. Constant-Size Commitments to Polynomials and Their Applications. Advances in Cryptology – ASIACRYPT 2010, 2010, pp. 177-194. <a href="https://doi.org/10.1007/978-3-642-17373-8_11" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-17373-8_11</a>. Defines the constant-size polynomial commitment that PLONK builds on; Exhibit 05&#39;s toy KZG opening follows its verification check, and the exhibit&#39;s forgery shows what a disclosed setup value τ does to that check.</li>
+      <li><strong>Multi-party setup with one honest party.</strong> Eli Ben-Sasson, Alessandro Chiesa, Matthew Green, Eran Tromer, Madars Virza. Secure Sampling of Public Parameters for Succinct Zero Knowledge Proofs. 2015 IEEE Symposium on Security and Privacy, 2015, pp. 287-304. <a href="https://doi.org/10.1109/sp.2015.25" target="_blank" rel="noopener noreferrer">doi:10.1109/sp.2015.25</a>. Explains why leaked setup randomness lets a malicious party make convincing proofs of false statements, and generates zk-SNARK parameters with a multi-party protocol that stays secure if at least one party is honest: the trust model of Exhibit 05&#39;s powers-of-tau ceremony.</li>
+      <li><strong>Extended tower number field sieve.</strong> Taechan Kim, Razvan Barbulescu. Extended Tower Number Field Sieve: A New Complexity for the Medium Prime Case. Advances in Cryptology – CRYPTO 2016, 2016, pp. 543-571. <a href="https://doi.org/10.1007/978-3-662-53018-4_20" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-53018-4_20</a>. Extends the tower number field sieve to a faster discrete-logarithm algorithm in finite fields of medium prime characteristic (exTNFS); its §§6–7 call for revised pairing key sizes, including for Barreto–Naehrig curves, the published reason behind the lab&#39;s BN254 security note.</li>
+      <li><strong>Updated pairing key sizes.</strong> Razvan Barbulescu, Sylvain Duquesne. Updating Key Size Estimations for Pairings. Journal of Cryptology 32(4), 2019, pp. 1298-1336. <a href="https://doi.org/10.1007/s00145-018-9280-5" target="_blank" rel="noopener noreferrer">doi:10.1007/s00145-018-9280-5</a>. Updates key-size estimates for pairing-based cryptography; its §6.2 puts its 256-bit BN example at 99.69 bits, the historical figure behind the approximately 100-bit estimate in the lab&#39;s BN254 security note.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-stark-tower/">STARK Tower</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-zk-arena/">ZK Arena</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-bulletproofs/">Bulletproofs</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/">ZK Proof Lab</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-mpcith-sign/">MPCitH Sign</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 
   </div>

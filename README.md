@@ -97,14 +97,6 @@ npm run build && npm run test:a11y   # production build + WCAG a11y gate
 - [CFRG Pairing-Friendly Curves, draft-16 §1.3](https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-pairing-friendly-curves-16#section-1.3) — the draft's approximately 100-bit historical estimate for BN254; work in progress.
 - [EIP-2537](https://eips.ethereum.org/EIPS/eip-2537) — BLS12-381 operations used in Ethereum.
 
-## Related Demos
-
-- [crypto-lab-stark-tower](https://systemslibrarian.github.io/crypto-lab-stark-tower/) — zk-STARKs, the transparent, post-quantum alternative to pairing-based SNARKs.
-- [crypto-lab-zk-arena](https://systemslibrarian.github.io/crypto-lab-zk-arena/) — side-by-side comparison of zk-SNARK and zk-STARK proof systems.
-- [crypto-lab-bulletproofs](https://systemslibrarian.github.io/crypto-lab-bulletproofs/) — short range proofs and inner-product arguments with no trusted setup.
-- [crypto-lab-zk-proof-lab](https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/) — Schnorr commitments and the Fiat-Shamir transform that underpins non-interactive proofs.
-- [crypto-lab-mpcith-sign](https://systemslibrarian.github.io/crypto-lab-mpcith-sign/) — MPC-in-the-Head, a post-quantum signature built from zero-knowledge proofs.
-
 ## The Exhibits
 
 1. **What a zk-SNARK is** — plus an **interactive R1CS circuit playground**: drag the private input `x` and watch the three constraints `(A·s)(B·s) = (C·s)` recompute over the toy field. The displayed witness vector contains the constant, private input, public output and intermediate wires. At `x = 3` the assignment `[1, 3, 35, 9, 27]` satisfies all three constraints. The wire control demonstrates how a changed wire can violate a multiplication constraint.
@@ -192,8 +184,28 @@ The advanced ceremony panel checks final power-vector consistency, every retaine
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Groth16 construction.** Jens Groth. On the Size of Pairing-Based Non-interactive Arguments. Advances in Cryptology – EUROCRYPT 2016, 2016, pp. 305-326. [doi:10.1007/978-3-662-49896-5_11](https://doi.org/10.1007/978-3-662-49896-5_11). The original publication defining the pairing-based proof construction.
+- **Computation-constraint mismatches in ZKP programs.** Arman Kolozyan, Bram Vandenbogaerde, Janwillem Swalens, Lode Hoste, Stefanos Chaliasos, Coen De Roover. Language-Agnostic Detection of Computation-Constraint Inconsistencies in ZKP Programs via Value Inference. 2026 IEEE Symposium on Security and Privacy (SP), 2026, pp. 3091-3110. [doi:10.1109/sp63933.2026.00207](https://doi.org/10.1109/sp63933.2026.00207). Models how the computation that produces a witness and the constraints the verifier checks can disagree, sorts the resulting vulnerabilities into a taxonomy and reports 15 previously unknown ones in six ZKP projects; the constraint-gap case study and the Challenge adapt this paper's XOR example and its phantom output.
+- **Underconstrained circuits.** Shankara Pailoor, Yanju Chen, Franklyn Wang, Clara Rodríguez-Núñez, Jacob Van Geffen, Jason Morton, Michael A. Chu, Brian Gu, Yu Feng, Işıl Dillig. Automated Detection of Under-Constrained Circuits in Zero-Knowledge Proofs. Proceedings of the ACM on Programming Languages 7 (PLDI), 2023, pp. 1510-1532. [doi:10.1145/3591282](https://doi.org/10.1145/3591282). Explains how a circuit compiled from a ZKP language such as Circom can be underconstrained, admitting more than one witness for the same input so that a malicious prover gets a proof accepted that should be rejected, and finds such circuits automatically with SMT solving (QED²): the wider class of bug behind the lab's warning on under-constrained relations.
+- **Original KZG commitment paper.** Aniket Kate, Gregory M. Zaverucha, Ian Goldberg. Constant-Size Commitments to Polynomials and Their Applications. Advances in Cryptology – ASIACRYPT 2010, 2010, pp. 177-194. [doi:10.1007/978-3-642-17373-8_11](https://doi.org/10.1007/978-3-642-17373-8_11). Defines the constant-size polynomial commitment that PLONK builds on; Exhibit 05's toy KZG opening follows its verification check, and the exhibit's forgery shows what a disclosed setup value τ does to that check.
+- **Multi-party setup with one honest party.** Eli Ben-Sasson, Alessandro Chiesa, Matthew Green, Eran Tromer, Madars Virza. Secure Sampling of Public Parameters for Succinct Zero Knowledge Proofs. 2015 IEEE Symposium on Security and Privacy, 2015, pp. 287-304. [doi:10.1109/sp.2015.25](https://doi.org/10.1109/sp.2015.25). Explains why leaked setup randomness lets a malicious party make convincing proofs of false statements, and generates zk-SNARK parameters with a multi-party protocol that stays secure if at least one party is honest: the trust model of Exhibit 05's powers-of-tau ceremony.
+- **Extended tower number field sieve.** Taechan Kim, Razvan Barbulescu. Extended Tower Number Field Sieve: A New Complexity for the Medium Prime Case. Advances in Cryptology – CRYPTO 2016, 2016, pp. 543-571. [doi:10.1007/978-3-662-53018-4_20](https://doi.org/10.1007/978-3-662-53018-4_20). Extends the tower number field sieve to a faster discrete-logarithm algorithm in finite fields of medium prime characteristic (exTNFS); its §§6–7 call for revised pairing key sizes, including for Barreto–Naehrig curves, the published reason behind the lab's BN254 security note.
+- **Updated pairing key sizes.** Razvan Barbulescu, Sylvain Duquesne. Updating Key Size Estimations for Pairings. Journal of Cryptology 32(4), 2019, pp. 1298-1336. [doi:10.1007/s00145-018-9280-5](https://doi.org/10.1007/s00145-018-9280-5). Updates key-size estimates for pairing-based cryptography; its §6.2 puts its 256-bit BN example at 99.69 bits, the historical figure behind the approximately 100-bit estimate in the lab's BN254 security note.
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [STARK Tower](https://systemslibrarian.github.io/crypto-lab-stark-tower/)
+- [ZK Arena](https://systemslibrarian.github.io/crypto-lab-zk-arena/)
+- [Bulletproofs](https://systemslibrarian.github.io/crypto-lab-bulletproofs/)
+- [ZK Proof Lab](https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/)
+- [MPCitH Sign](https://systemslibrarian.github.io/crypto-lab-mpcith-sign/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

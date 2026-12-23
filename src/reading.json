@@ -6,5 +6,53 @@
     "catalogId": "CL240",
     "checkedUtc": "2026-12-21",
     "note": "The original publication defining the pairing-based proof construction."
+  },
+  {
+    "label": "Computation-constraint mismatches in ZKP programs",
+    "citation": "Arman Kolozyan, Bram Vandenbogaerde, Janwillem Swalens, Lode Hoste, Stefanos Chaliasos, Coen De Roover. Language-Agnostic Detection of Computation-Constraint Inconsistencies in ZKP Programs via Value Inference. 2026 IEEE Symposium on Security and Privacy (SP), 2026, pp. 3091-3110.",
+    "doi": "10.1109/sp63933.2026.00207",
+    "catalogId": "CL098",
+    "checkedUtc": "2026-12-23",
+    "note": "Models how the computation that produces a witness and the constraints the verifier checks can disagree, sorts the resulting vulnerabilities into a taxonomy and reports 15 previously unknown ones in six ZKP projects; the constraint-gap case study and the Challenge adapt this paper's XOR example and its phantom output."
+  },
+  {
+    "label": "Underconstrained circuits",
+    "citation": "Shankara Pailoor, Yanju Chen, Franklyn Wang, Clara Rodríguez-Núñez, Jacob Van Geffen, Jason Morton, Michael A. Chu, Brian Gu, Yu Feng, Işıl Dillig. Automated Detection of Under-Constrained Circuits in Zero-Knowledge Proofs. Proceedings of the ACM on Programming Languages 7 (PLDI), 2023, pp. 1510-1532.",
+    "doi": "10.1145/3591282",
+    "catalogId": "EP2023-0512",
+    "checkedUtc": "2026-12-23",
+    "note": "Explains how a circuit compiled from a ZKP language such as Circom can be underconstrained, admitting more than one witness for the same input so that a malicious prover gets a proof accepted that should be rejected, and finds such circuits automatically with SMT solving (QED²): the wider class of bug behind the lab's warning on under-constrained relations."
+  },
+  {
+    "label": "Original KZG commitment paper",
+    "citation": "Aniket Kate, Gregory M. Zaverucha, Ian Goldberg. Constant-Size Commitments to Polynomials and Their Applications. Advances in Cryptology – ASIACRYPT 2010, 2010, pp. 177-194.",
+    "doi": "10.1007/978-3-642-17373-8_11",
+    "catalogId": "CL16010",
+    "checkedUtc": "2026-12-23",
+    "note": "Defines the constant-size polynomial commitment that PLONK builds on; Exhibit 05's toy KZG opening follows its verification check, and the exhibit's forgery shows what a disclosed setup value τ does to that check."
+  },
+  {
+    "label": "Multi-party setup with one honest party",
+    "citation": "Eli Ben-Sasson, Alessandro Chiesa, Matthew Green, Eran Tromer, Madars Virza. Secure Sampling of Public Parameters for Succinct Zero Knowledge Proofs. 2015 IEEE Symposium on Security and Privacy, 2015, pp. 287-304.",
+    "doi": "10.1109/sp.2015.25",
+    "catalogId": "CL18435",
+    "checkedUtc": "2026-12-23",
+    "note": "Explains why leaked setup randomness lets a malicious party make convincing proofs of false statements, and generates zk-SNARK parameters with a multi-party protocol that stays secure if at least one party is honest: the trust model of Exhibit 05's powers-of-tau ceremony."
+  },
+  {
+    "label": "Extended tower number field sieve",
+    "citation": "Taechan Kim, Razvan Barbulescu. Extended Tower Number Field Sieve: A New Complexity for the Medium Prime Case. Advances in Cryptology – CRYPTO 2016, 2016, pp. 543-571.",
+    "doi": "10.1007/978-3-662-53018-4_20",
+    "catalogId": "EP2015-1027",
+    "checkedUtc": "2026-12-23",
+    "note": "Extends the tower number field sieve to a faster discrete-logarithm algorithm in finite fields of medium prime characteristic (exTNFS); its §§6–7 call for revised pairing key sizes, including for Barreto–Naehrig curves, the published reason behind the lab's BN254 security note."
+  },
+  {
+    "label": "Updated pairing key sizes",
+    "citation": "Razvan Barbulescu, Sylvain Duquesne. Updating Key Size Estimations for Pairings. Journal of Cryptology 32(4), 2019, pp. 1298-1336.",
+    "doi": "10.1007/s00145-018-9280-5",
+    "catalogId": "EP2017-0334",
+    "checkedUtc": "2026-12-23",
+    "note": "Updates key-size estimates for pairing-based cryptography; its §6.2 puts its 256-bit BN example at 99.69 bits, the historical figure behind the approximately 100-bit estimate in the lab's BN254 security note."
   }
 ]

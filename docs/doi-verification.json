@@ -22,6 +22,112 @@
       "catalogId": "CL240",
       "catalogRowAtCheck": 346,
       "citation": "Jens Groth. On the Size of Pairing-Based Non-interactive Arguments. EUROCRYPT 2016, pp. 305–326, 2016."
+    },
+    {
+      "doi": "10.1109/sp63933.2026.00207",
+      "title": "Language-Agnostic Detection of Computation-Constraint Inconsistencies in ZKP Programs via Value Inference",
+      "authors": [
+        "Arman Kolozyan",
+        "Bram Vandenbogaerde",
+        "Janwillem Swalens",
+        "Lode Hoste",
+        "Stefanos Chaliasos",
+        "Coen De Roover"
+      ],
+      "year": 2026,
+      "publisher": "IEEE Computer Society",
+      "venue": "2026 IEEE Symposium on Security and Privacy (SP), pp. 3091–3110",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp63933.2026.00207",
+      "catalogId": "CL098",
+      "citation": "Arman Kolozyan, Bram Vandenbogaerde, Janwillem Swalens, Lode Hoste, Stefanos Chaliasos, Coen De Roover. Language-Agnostic Detection of Computation-Constraint Inconsistencies in ZKP Programs via Value Inference. 2026 IEEE Symposium on Security and Privacy (SP), 2026, pp. 3091-3110.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1145/3591282",
+      "title": "Automated Detection of Under-Constrained Circuits in Zero-Knowledge Proofs",
+      "authors": [
+        "Shankara Pailoor",
+        "Yanju Chen",
+        "Franklyn Wang",
+        "Clara Rodríguez-Núñez",
+        "Jacob Van Geffen",
+        "Jason Morton",
+        "Michael A. Chu",
+        "Brian Gu",
+        "Yu Feng",
+        "Işıl Dillig"
+      ],
+      "year": 2023,
+      "publisher": "Association for Computing Machinery",
+      "venue": "Proceedings of the ACM on Programming Languages 7 (PLDI), pp. 1510–1532",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3591282",
+      "catalogId": "EP2023-0512",
+      "citation": "Shankara Pailoor, Yanju Chen, Franklyn Wang, Clara Rodríguez-Núñez, Jacob Van Geffen, Jason Morton, Michael A. Chu, Brian Gu, Yu Feng, Işıl Dillig. Automated Detection of Under-Constrained Circuits in Zero-Knowledge Proofs. Proceedings of the ACM on Programming Languages 7 (PLDI), 2023, pp. 1510-1532.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/978-3-642-17373-8_11",
+      "title": "Constant-Size Commitments to Polynomials and Their Applications",
+      "authors": [
+        "Aniket Kate",
+        "Gregory M. Zaverucha",
+        "Ian Goldberg"
+      ],
+      "year": 2010,
+      "publisher": "Springer",
+      "venue": "ASIACRYPT 2010, pp. 177–194",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-17373-8_11",
+      "catalogId": "CL16010",
+      "citation": "Aniket Kate, Gregory M. Zaverucha, Ian Goldberg. Constant-Size Commitments to Polynomials and Their Applications. Advances in Cryptology – ASIACRYPT 2010, 2010, pp. 177-194.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1109/sp.2015.25",
+      "title": "Secure Sampling of Public Parameters for Succinct Zero Knowledge Proofs",
+      "authors": [
+        "Eli Ben-Sasson",
+        "Alessandro Chiesa",
+        "Matthew Green",
+        "Eran Tromer",
+        "Madars Virza"
+      ],
+      "year": 2015,
+      "publisher": "IEEE Computer Society",
+      "venue": "2015 IEEE Symposium on Security and Privacy, pp. 287–304",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp.2015.25",
+      "catalogId": "CL18435",
+      "citation": "Eli Ben-Sasson, Alessandro Chiesa, Matthew Green, Eran Tromer, Madars Virza. Secure Sampling of Public Parameters for Succinct Zero Knowledge Proofs. 2015 IEEE Symposium on Security and Privacy, 2015, pp. 287-304.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/978-3-662-53018-4_20",
+      "title": "Extended Tower Number Field Sieve: A New Complexity for the Medium Prime Case",
+      "authors": [
+        "Taechan Kim",
+        "Razvan Barbulescu"
+      ],
+      "year": 2016,
+      "publisher": "Springer",
+      "venue": "CRYPTO 2016, pp. 543–571",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-53018-4_20",
+      "catalogId": "EP2015-1027",
+      "citation": "Taechan Kim, Razvan Barbulescu. Extended Tower Number Field Sieve: A New Complexity for the Medium Prime Case. Advances in Cryptology – CRYPTO 2016, 2016, pp. 543-571.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/s00145-018-9280-5",
+      "title": "Updating Key Size Estimations for Pairings",
+      "authors": [
+        "Razvan Barbulescu",
+        "Sylvain Duquesne"
+      ],
+      "year": 2019,
+      "publisher": "Springer",
+      "venue": "Journal of Cryptology 32(4), pp. 1298–1336",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s00145-018-9280-5",
+      "catalogId": "EP2017-0334",
+      "citation": "Razvan Barbulescu, Sylvain Duquesne. Updating Key Size Estimations for Pairings. Journal of Cryptology 32(4), 2019, pp. 1298-1336.",
+      "checkedUtc": "2026-12-23"
     }
   ]
 }
