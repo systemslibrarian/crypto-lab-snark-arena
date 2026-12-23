@@ -1,4 +1,4 @@
-// Sticky table-of-contents with scroll-spy, plus a back-to-top button.
+// The exhibit strip marks the section being read (scroll-spy), plus a back-to-top button.
 
 export function initNav(): void {
   const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc-link'));
@@ -20,8 +20,6 @@ export function initNav(): void {
           active.classList.add('toc-active');
           active.setAttribute('aria-current', 'true');
           links.filter((l) => l !== active).forEach((l) => l.removeAttribute('aria-current'));
-          // keep the active chip visible in the horizontal scroller
-          active.scrollIntoView({ block: 'nearest', inline: 'nearest' });
         }
       });
     },

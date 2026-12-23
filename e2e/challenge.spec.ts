@@ -51,7 +51,9 @@ test('the control really differs from the solution, and the quick reference name
 
 test('the menu, #challenge, an earlier link and a shared link land on the panel below the sticky bars', async ({ page, context }) => {
   await page.goto('.');
-  await expect(page.locator('#toc .toc-link').last()).toHaveText('Challenge');
+  // The strip's cell shows a number above the title; the number is aria-hidden, so the link's name is the title alone.
+  await expect(page.locator('#toc .toc-link').last()).toHaveAccessibleName('Challenge');
+  await expect(page.locator('#toc .toc-link').last().locator('.exhibit-strip-num')).toHaveText('11');
   await page.locator('#toc .toc-link').last().click();
   await expect(page).toHaveURL(/#challenge$/);
   await page.locator('#student-share').click();
@@ -63,7 +65,7 @@ test('the menu, #challenge, an earlier link and a shared link land on the panel 
     const other = await context.newPage();
     await other.goto(url);
     await expect(other.locator('#challenge h2').first()).toBeInViewport();
-    // The panel's top is not hidden under the sticky site bar or the exhibit menu.
+    // The panel's top lies below the sticky site bar and below the exhibit strip, which no longer sticks.
     await expect.poll(() => other.evaluate(() => {
       const top = document.querySelector('#challenge')!.getBoundingClientRect().top;
       const bars = [...document.querySelectorAll('.cl-topbar, #toc')].map((bar) => bar.getBoundingClientRect().bottom);
