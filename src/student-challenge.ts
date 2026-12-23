@@ -102,6 +102,19 @@ export function mountSnarkArenaChallenge(panel: HTMLElement): StudentWorkspace {
     pythonKit: { href: 'snark-arena-python-kit.zip', label: 'Download the Python kit' },
     exportFilename: 'snark-arena-challenge.json',
     onMount: (mounted) => {
+      const downloadLinks = mounted.querySelectorAll('#student-python-kit a, #student-python-fallback a')
+      if (downloadLinks.length > 0) {
+        const notice = document.createElement('p')
+        notice.id = 'student-native-kit-notice'
+        notice.className = 'scope-note'
+        notice.textContent = 'Native Python kit: Run only your own or trusted Python files. The kit runs them with your local account’s permissions.'
+        const downloadGroup = mounted.querySelector('#student-python-kit')
+        downloadGroup?.before(notice)
+        downloadLinks.forEach(link => {
+          const descriptions = link.getAttribute('aria-describedby')?.split(/\s+/).filter(Boolean) ?? []
+          link.setAttribute('aria-describedby', [...descriptions, notice.id].join(' '))
+        })
+      }
       for (const item of mounted.querySelectorAll('#student-python-reference li')) {
         const text = item.textContent ?? '';
         if (text.includes('serialized bytes')) item.innerHTML = QUICK_REFERENCE;

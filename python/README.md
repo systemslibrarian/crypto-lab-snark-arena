@@ -6,6 +6,9 @@ on your own computer. You need Python 3.10 or newer. There is nothing to install
 
 ## Start here
 
+Run only your own or trusted Python files. The native kit runs them with your local account’s
+permissions, including access to files and the network available to that account.
+
 1. Open `starters/phantom_output.py` and read it. It already reads the game's values for you.
 2. Run it. It sets b to 0, so it wins no games yet.
 
