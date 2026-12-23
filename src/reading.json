@@ -29,7 +29,7 @@
     "doi": "10.1007/978-3-642-17373-8_11",
     "catalogId": "CL16010",
     "checkedUtc": "2026-12-23",
-    "note": "Defines the constant-size polynomial commitment that PLONK builds on; Exhibit 05's toy KZG opening follows its verification check, and the exhibit's forgery shows what a disclosed setup value τ does to that check."
+    "note": "Defines the constant-size polynomial commitment that PLONK builds on; the toy KZG opening in the Trusted setup exhibit follows its verification check, and that exhibit's forgery shows what a disclosed setup value τ does to that check."
   },
   {
     "label": "Multi-party setup with one honest party",
@@ -37,7 +37,7 @@
     "doi": "10.1109/sp.2015.25",
     "catalogId": "CL18435",
     "checkedUtc": "2026-12-23",
-    "note": "Explains why leaked setup randomness lets a malicious party make convincing proofs of false statements, and generates zk-SNARK parameters with a multi-party protocol that stays secure if at least one party is honest: the trust model of Exhibit 05's powers-of-tau ceremony."
+    "note": "Explains why leaked setup randomness lets a malicious party make convincing proofs of false statements, and generates zk-SNARK parameters with a multi-party protocol that stays secure if at least one party is honest: the trust model of the powers-of-tau ceremony in the Trusted setup exhibit."
   },
   {
     "label": "Extended tower number field sieve",
