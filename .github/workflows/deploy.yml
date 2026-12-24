@@ -14,17 +14,18 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
       - name: Verify exact source and reviewed parent
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = "f207b11cc246e6b16c2b01a24f10cbd2dde71201"
-          git diff --name-only HEAD^ HEAD | LC_ALL=C sort > /tmp/snark-changed-paths
+          test "$(git rev-parse HEAD^)" = "5b8c07a30230d8475ca25d2ca96ad12989cd76d3"
+          test "$(git rev-parse HEAD^^)" = "f207b11cc246e6b16c2b01a24f10cbd2dde71201"
+          git diff --name-only HEAD^^ HEAD | LC_ALL=C sort > /tmp/snark-changed-paths
           printf "%s\n" .github/workflows/deploy.yml e2e/skip-to-lesson.spec.ts index.html | diff - /tmp/snark-changed-paths
           test "$(git rev-parse HEAD:e2e/skip-to-lesson.spec.ts)" = "c092ed635777347160c60eed491cc91efbf6accb"
           test "$(git rev-parse HEAD:index.html)" = "560ed1f6be5cf39222d6c3bfcf848dbf58984f1b"
-          git show HEAD^:.github/workflows/deploy.yml > .github/workflows/deploy.yml
+          git show HEAD^^:.github/workflows/deploy.yml > .github/workflows/deploy.yml
           test "$(git hash-object .github/workflows/deploy.yml)" = "99b47a295654cb92d0934e6a752e49adc8cebbf1"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
@@ -34,7 +35,8 @@ jobs:
       - run: npm run build
       - run: npm exec -- playwright install --with-deps chromium --only-shell
       - name: Verify ordinary lesson keyboard focus
-        run: npm exec -- playwright test e2e/skip-to-lesson.spec.ts e2e/student-review.spec.ts e2e/claims.spec.ts --project=chromium -g "skip to content focuses|quiz distinguishes a private|student review: the lesson scopes|real proof: groth16.verify returns true" --workers=2 --retries=0
+        run: |-
+          npm exec -- playwright test e2e/skip-to-lesson.spec.ts e2e/student-review.spec.ts e2e/claims.spec.ts --project=chromium -g "skip to content focuses|quiz distinguishes a private|student review: the lesson scopes|real proof: groth16.verify returns true" --workers=2 --retries=0
       - name: Record and verify exact Pages payload
         run: |
           set -euo pipefail
