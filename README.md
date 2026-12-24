@@ -82,7 +82,7 @@ npm run build && npm run test:a11y   # production build + WCAG a11y gate
 
 | Command | What it checks |
 | --- | --- |
-| `npm test` | the Python kit's 9 tests (`python/tests`), then 70 Vitest cases in 8 files: 62 in `src/crypto/*.test.ts` and 8 for the Challenge game in `src/challenge/phantom-output.test.ts` |
+| `npm test` | the Python kit's 16 tests (`python/tests`), then 70 Vitest cases in 8 files: 62 in `src/crypto/*.test.ts` and 8 for the Challenge game in `src/challenge/phantom-output.test.ts` |
 | `npm run build` | the reading list, the type check, 9 maintenance tests (`tests/maintenance-controls.node.mjs`) and the production build |
 | `npm run test:a11y` | 80 Playwright tests in 14 files against the production build, including the WCAG gate and the 13 Challenge tests in `e2e/challenge.spec.ts` |
 | `npm run test:challenge-mutations` | 41 deliberate mistakes in the Challenge game (`scripts/challenge-mutations.mjs`); each must make its named unit test fail |
