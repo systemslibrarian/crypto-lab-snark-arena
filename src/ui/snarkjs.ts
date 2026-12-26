@@ -30,8 +30,8 @@ export function loadSnarkjs(): Promise<any> {
   return snarkjsPromise;
 }
 
-export async function fetchVerificationKey(url: string): Promise<any> {
-  const response = await fetch(url);
+export async function fetchVerificationKey(url: string, cache?: RequestCache): Promise<any> {
+  const response = await fetch(url, { cache });
   if (!response.ok) throw new Error(`verification-key request failed (${response.status})`);
   return response.json();
 }

@@ -38,3 +38,28 @@ test('a temporary verification-key failure preserves the current proof for retry
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(scan.violations).toEqual([]);
 });
+
+test('a temporary incomplete verification key is fetched again without losing the proof', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.route('**/zk/verification_key.json', route => route.fulfill({
+    status: 200,
+    json: { protocol: 'groth16', curve: 'bn128', nPublic: 1 },
+  }), { times: 1 });
+  await page.goto('.');
+  const result = page.locator('#rp-out');
+  const verify = page.locator('#rp-verify');
+  await page.locator('#rp-prove').click();
+  await expect(result).toContainText('Proof generated in', { timeout: 20000 });
+  await verify.press('Enter');
+  await expect(result).toContainText('Verification error');
+  await expect(result).toContainText('The proof is still available. Retry Verify');
+  await expect(result).not.toContainText('groth16.verify → true');
+  await expect(verify).toBeEnabled();
+  await verify.press('Enter');
+  await expect(result).toContainText('groth16.verify → true', { timeout: 7000 });
+  await expect(result).toContainText('public output (35)');
+  await expect(verify).toBeFocused();
+  const scan = await new AxeBuilder({ page }).include('#realproof')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
+});

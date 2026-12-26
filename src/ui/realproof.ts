@@ -134,9 +134,9 @@ export function initRealProof(): void {
     }
   });
 
-  async function ensureVkey(): Promise<any> {
-    vkey ??= await fetchVerificationKey(VKEY_URL);
-    return vkey;
+  async function getVkey(): Promise<any> {
+    // Revalidate the HTTP response until an ordinary proof verifies with this key.
+    return vkey ?? fetchVerificationKey(VKEY_URL, 'no-cache');
   }
 
   verifyBtn.addEventListener('click', async () => {
@@ -149,16 +149,21 @@ export function initRealProof(): void {
     setBusy(out, 'Verifying the proof against the verification key… ');
     try {
       const snarkjs = await loadSnarkjs();
-      const vk = await ensureVkey();
+      const vk = await getVkey();
       const ok = await snarkjs.groth16.verify(vk, snap.publicSignals, snap.proof);
       if (requestVersion !== evidenceVersion) return;
+      vkey = ok ? vk : null;
       out.className = `calc-box ${ok ? 'cb-ok' : 'cb-bad'}`;
       out.innerHTML = `<div class="calc-verdict ${ok ? 'pv-ok' : 'pv-bad'}">${ok ? '✓' : '✗'} groth16.verify → ${ok}</div>
         <div class="calc-line">The verifier checked the pairing equation using only the public output (${snap.publicSignals[0]}), the proof, and the verification key. It never saw x as an input, but the public output still identifies x over the slider range 0–20. Zero knowledge hides no information already implied by that statement.</div>`;
     } catch (err) {
       if (requestVersion !== evidenceVersion) return;
+      vkey = null;
       out.className = 'calc-box cb-bad';
-      out.innerHTML = `<div class="calc-line">Verification error: ${String(err)}</div>`;
+      const message = document.createElement('div');
+      message.className = 'calc-line';
+      message.textContent = `Verification error: ${String(err)}. The proof is still available. Retry Verify when the verification key is available.`;
+      out.replaceChildren(message);
     } finally {
       if (requestVersion === evidenceVersion && last === snap) lockVerify(false);
     }
@@ -175,7 +180,7 @@ export function initRealProof(): void {
     setBusy(out, `Checking this proof against a changed public output (${faked} instead of ${realOut})… `);
     try {
       const snarkjs = await loadSnarkjs();
-      const vk = await ensureVkey();
+      const vk = await getVkey();
       const ok = await snarkjs.groth16.verify(vk, [faked], snap.proof);
       if (requestVersion !== evidenceVersion) return;
       out.className = 'calc-box cb-bad';
