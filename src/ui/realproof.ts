@@ -126,7 +126,10 @@ export function initRealProof(): void {
     } catch (err) {
       if (requestVersion !== evidenceVersion) return;
       out.className = 'calc-box cb-bad';
-      out.innerHTML = `<div class="calc-line">Proving failed: ${String(err)}. To recover from a connection problem, try Generate Proof again when the files are available.</div>`;
+      const message = document.createElement('div');
+      message.className = 'calc-line';
+      message.textContent = `Proving failed: ${String(err)}. To recover from a connection problem, try Generate Proof again when the files are available.`;
+      out.replaceChildren(message);
     } finally {
       proveBtn.removeAttribute('aria-busy');
       proveBtn.removeAttribute('aria-disabled');
@@ -154,8 +157,11 @@ export function initRealProof(): void {
       if (requestVersion !== evidenceVersion) return;
       vkey = ok ? vk : null;
       out.className = `calc-box ${ok ? 'cb-ok' : 'cb-bad'}`;
+      const explanation = ok
+        ? `The verifier checked the pairing equation using only the public output (${snap.publicSignals[0]}), the proof, and the verification key. It never saw x as an input, but the public output still identifies x over the slider range 0–20. Zero knowledge hides no information already implied by that statement.`
+        : 'The verification library rejected this proof and public input. This result does not identify which check failed. The proof is still available if you want to retry Verify.';
       out.innerHTML = `<div class="calc-verdict ${ok ? 'pv-ok' : 'pv-bad'}">${ok ? '✓' : '✗'} groth16.verify → ${ok}</div>
-        <div class="calc-line">The verifier checked the pairing equation using only the public output (${snap.publicSignals[0]}), the proof, and the verification key. It never saw x as an input, but the public output still identifies x over the slider range 0–20. Zero knowledge hides no information already implied by that statement.</div>`;
+        <div class="calc-line">${explanation}</div>`;
     } catch (err) {
       if (requestVersion !== evidenceVersion) return;
       vkey = null;

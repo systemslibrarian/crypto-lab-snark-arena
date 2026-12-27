@@ -1,6 +1,48 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
+test('ordinary proof rejection reports no failed check and a prover error stays literal', async ({ page }) => {
+  await page.goto('.');
+  const result = page.locator('#rp-out');
+  const prove = page.locator('#rp-prove');
+  const verify = page.locator('#rp-verify');
+  await page.locator('#rp-x').fill('4');
+  await prove.press('Enter');
+  await expect(result).toContainText('out = 73', { timeout: 25_000 });
+  await page.evaluate(() => {
+    const host = window as unknown as { snarkjs: { groth16: { verify: () => Promise<boolean> } } };
+    const original = host.snarkjs;
+    host.snarkjs = { ...original, groth16: { ...original.groth16, verify: async () => {
+      host.snarkjs = original;
+      return false;
+    } } };
+  });
+  await verify.press('Enter');
+  await expect(result).toContainText('groth16.verify → false');
+  await expect(result).toContainText('This result does not identify which check failed');
+  await expect(result).not.toContainText('The verifier checked the pairing equation');
+  await expect(verify).toBeFocused();
+  await verify.press('Enter');
+  await expect(result).toContainText('groth16.verify → true', { timeout: 25_000 });
+  await expect(result).toContainText('public output (73)');
+
+  await page.evaluate(() => {
+    const host = window as unknown as { snarkjs: { groth16: { fullProve: () => Promise<unknown> } } };
+    const original = host.snarkjs;
+    host.snarkjs = { ...original, groth16: { ...original.groth16, fullProve: async () => {
+      host.snarkjs = original;
+      throw new Error('Expected <artifact> to load');
+    } } };
+  });
+  await prove.press('Enter');
+  await expect(result).toContainText('Expected <artifact> to load');
+  await expect(result.locator('artifact')).toHaveCount(0);
+  await expect(verify).toBeDisabled();
+  const scan = await new AxeBuilder({ page }).include('#realproof')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
+});
+
 test('a temporary proof-library failure can be retried without reloading', async ({ page }) => {
   await page.route('**/vendor/snarkjs.min.js', route => route.abort(), { times: 1 });
   await page.goto('.');
